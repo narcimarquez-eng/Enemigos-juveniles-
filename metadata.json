@@ -1,0 +1,6 @@
+{
+  "name": "Forja de Bestias 3D",
+  "description": "Editor 3D de enemigos para juegos action-adventure estilo Zelda con personalización de ataques, comportamientos de IA en vivo y estadísticas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

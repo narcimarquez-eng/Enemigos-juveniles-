@@ -1,0 +1,219 @@
+export type CreatureCategory = 'infantil' | 'juvenil' | 'oscuro';
+
+export type EnemyArchetype =
+  // 30 Infantil
+  | 'puffy_dragon'
+  | 'shroom_knight'
+  | 'deku_sprout'
+  | 'octorok_plush'
+  | 'boo_lantern'
+  | 'ajolote_burbuja'
+  | 'ranita_bardo'
+  | 'pingu_escudo'
+  | 'osito_miel'
+  | 'conejito_luna'
+  | 'tortuga_isla'
+  | 'cactus_sonriente'
+  | 'gatito_nube'
+  | 'abejita_real'
+  | 'calabacita_luz'
+  | 'ovejita_algodon'
+  | 'pollito_sol'
+  | 'caracol_arcoiris'
+  | 'koala_hoja'
+  | 'patito_marinero'
+  | 'erizo_estrella'
+  | 'perrito_brisa'
+  | 'medusa_estrella'
+  | 'estrellita_luz'
+  | 'bellotita_bosque'
+  | 'pastelito_fresa'
+  | 'foquita_nieve'
+  | 'hamster_nuez'
+  | 'perezoso_flor'
+  | 'unicornio_nube'
+  // 40 Juvenil
+  | 'volt_kitsune'
+  | 'slime_samurai'
+  | 'crystal_golem'
+  | 'sky_griffin'
+  | 'ember_beetle'
+  | 'lobo_tempestad'
+  | 'tiburon_oleaje'
+  | 'buho_astral'
+  | 'tigre_llama'
+  | 'ciervo_bosque'
+  | 'halcon_rayo'
+  | 'mantis_jade'
+  | 'panda_monje'
+  | 'cangrejo_coral'
+  | 'delfin_cometa'
+  | 'camaleon_neon'
+  | 'fennix_brasa'
+  | 'golem_arena'
+  | 'mecha_chibi'
+  | 'escorpion_zafiro'
+  | 'draco_caballero'
+  | 'cobra_relampago'
+  | 'rinoceronte_hierro'
+  | 'gorila_trueno'
+  | 'tucan_selva'
+  | 'flamenco_brisa'
+  | 'pavo_prisma'
+  | 'morsa_glaciar'
+  | 'murcielago_sonico'
+  | 'cocodrilo_rio'
+  | 'carnero_roca'
+  | 'samurai_flama'
+  | 'golem_vapor'
+  | 'anguila_voltio'
+  | 'chacal_solar'
+  | 'tortuga_canon'
+  | 'yeti_peluche'
+  | 'caracol_magma'
+  | 'golem_estelar'
+  | 'serpiente_nube'
+  // 30 Oscuro
+  | 'darknut'
+  | 'lynel'
+  | 'gleeok'
+  | 'bokoblin'
+  | 'sentinel'
+  | 'wizzrobe'
+  | 'chuchu'
+  | 'parca_ceniza'
+  | 'gargola_obsidiana'
+  | 'arana_malicia'
+  | 'minotauro_abismo'
+  | 'hidra_pantano'
+  | 'oni_carmesi'
+  | 'espectro_hielo'
+  | 'caballero_espectral'
+  | 'ojo_abisal'
+  | 'cuervo_plaga'
+  | 'manticora_abismo'
+  | 'cerbero_ceniza'
+  | 'wendigo_escarcha'
+  | 'vampiro_carmesi'
+  | 'kraken_sombra'
+  | 'basilisco_malicia'
+  | 'monolito_vacio'
+  | 'bufon_maldito'
+  | 'wyrm_ceniza'
+  | 'demonio_cuerno'
+  | 'espantapajaros_gris'
+  | 'automata_maldito'
+  | 'jinete_abismo';
+
+export type ElementType = 'physical' | 'fire' | 'ice' | 'lightning' | 'shadow';
+
+export type WeaponType = 'sword' | 'axe' | 'spear' | 'staff' | 'bow' | 'none';
+
+export type AttackPattern = 'melee_arc' | 'thrust' | 'projectile' | 'radial_aoe' | 'beam';
+
+export type StatusEffect = 'none' | 'burn' | 'freeze' | 'shock' | 'heavy_knockback';
+
+export type PatrolPattern = 'guard' | 'circle' | 'back_and_forth' | 'wander';
+
+export type CombatStyle = 'aggressive' | 'tactical' | 'defensive' | 'ranged' | 'ambush';
+
+export type ParryReaction = 'stagger' | 'counter' | 'retreat';
+
+export type AffinityModifier = 'weak' | 'normal' | 'resist' | 'immune';
+
+export type LootDrop =
+  | 'green_rupee'
+  | 'blue_rupee'
+  | 'red_rupee'
+  | 'heart'
+  | 'arrows'
+  | 'ancient_core';
+
+export type CameraPreset = 'hero' | 'front' | 'tactical' | 'closeup';
+
+export type WorkspaceMode = 'studio' | 'hero' | 'arena';
+
+export type SceneAtmosphere = 'sanctuary' | 'studio' | 'sunset';
+
+export type AIStateName =
+  | 'Patrulla'
+  | 'Alerta'
+  | 'Persecución'
+  | 'Flanqueo'
+  | 'Telegrafía'
+  | 'Ataque'
+  | 'Recuperación'
+  | 'Aturdido'
+  | 'Retirada';
+
+export interface EnemyAppearance {
+  archetype: EnemyArchetype;
+  element: ElementType;
+  primaryColor: string;
+  secondaryColor: string;
+  accentColor: string;
+  scale: number; // 0.65 - 1.75
+  weapon: WeaponType;
+  hasShield: boolean;
+  hasCrest: boolean;
+  hasWings: boolean;
+  hasTail: boolean;
+  corruption: number; // 0 - 100 Malice/Gloom vein intensity
+}
+
+export interface EnemyAttack {
+  id: string;
+  name: string;
+  pattern: AttackPattern;
+  damageHearts: number; // 0.5 to 6.0 Zelda hearts
+  range: number; // meters (1.5 - 12)
+  arcDegrees: number; // 20 - 360
+  windupSec: number; // 0.25 - 2.0
+  cooldownSec: number; // 0.8 - 8.0
+  element: ElementType;
+  statusEffect: StatusEffect;
+}
+
+export interface EnemyAI {
+  patrolPattern: PatrolPattern;
+  detectionRadius: number; // 3 - 15m
+  visionAngle: number; // 45 - 360 deg
+  combatStyle: CombatStyle;
+  preferredRange: number; // 1.5 - 9m
+  enrageThresholdPct: number; // 0 - 60% HP
+  fleeThresholdPct: number; // 0 - 40% HP
+  parryReaction: ParryReaction;
+  showOverlays: boolean;
+}
+
+export interface EnemyStats {
+  maxHp: number; // 20 - 600
+  moveSpeed: number; // 1.5 - 8.0 m/s
+  defense: number; // 0 - 40
+  poise: number; // 0 - 100 (stagger resistance)
+  attackCadence: number; // 0.6 - 1.8 multiplier
+  lootDrop: LootDrop;
+  affinities: Record<ElementType, AffinityModifier>;
+}
+
+export interface EnemyConfig {
+  id: string;
+  name: string;
+  rank: 'Común' | 'Élite' | 'Minijefe' | 'Jefe';
+  appearance: EnemyAppearance;
+  stats: EnemyStats;
+  attacks: EnemyAttack[];
+  ai: EnemyAI;
+}
+
+export interface LiveArenaTelemetry {
+  enemyHp: number;
+  enemyMaxHp: number;
+  enraged: boolean;
+  aiState: AIStateName;
+  activeAttackName: string | null;
+  distanceToHero: number;
+  heroHitsTaken: number;
+  lastDamageHearts: number | null;
+  playerDetected: boolean;
+}
