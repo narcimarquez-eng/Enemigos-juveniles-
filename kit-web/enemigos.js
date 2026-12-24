@@ -1,18 +1,27 @@
 // Cargador de enemigos para juegos web con Three.js.
 //
-//   import { loadEnemy } from './enemigos.js';
-//   const wolf = await loadEnemy('glb/hrodulf');      // usa hrodulf_LOD1.glb y hrodulf_LOD2.glb
+//   import { loadCatalog } from './enemigos.js';
+//   const catalog = await loadCatalog();              // fichas de los 100 enemigos
+//   const wolf = await catalog.load('hrodulf');       // descarga sus dos versiones
 //   const e = wolf.spawn();  scene.add(e.root);
-//   e.play('Walk');                                   // Idle, Walk, Attack, Hit, Death, SpecialSkill
-//   e.play('SpecialSkill', { once: true, then: 'Idle' });
+//   e.play('Walk');
+//   e.play('SpecialSkill', { once: true, then: 'Idle' }); // movimiento y partículas a la vez
 //   e.update(dt, camera);                             // en cada fotograma
 //   e.dispose();                                      // al quitarlo de la escena
+//
+// Animaciones de todos: Idle, Walk, Attack, Hit, Death, SpecialSkill.
+// Los realistas añaden JumpBite, StunCombo y Whirlwind.
 //
 // Todas las copias de un enemigo comparten malla y texturas. De cerca se ve la versión
 // Medio (LOD1) y de lejos la Móvil (LOD2); al cambiar, la animación sigue por donde iba.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
+import { SkillFx, SKILL_HIT } from './efectos.js';
+
+/** Ajustes comunes. Baja maxEffects (o apaga effects) si el juego va justo en móviles. */
+export const settings = { effects: true, maxEffects: 12 };
+let activeEffects = 0;
 
 const loader = new GLTFLoader();
 // Las texturas se leen como imagen normal: funciona también en páginas que restringen fetch.
@@ -21,19 +30,44 @@ loader.register((parser) => {
   return { name: 'texturas-como-imagen' };
 });
 
-/** Carga un enemigo una sola vez. Después, spawn() crea tantas copias como quieras. */
-export async function loadEnemy(path, { far = 9, levels = ['_LOD1.glb', '_LOD2.glb'] } = {}) {
+/** Lee catalogo.json. `enemies` son las fichas; `load(id)` descarga un enemigo listo para usar. */
+export async function loadCatalog(url = new URL('catalogo.json', import.meta.url).href) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`No se pudo leer ${url} (${res.status})`);
+  const { enemigos } = await res.json(), base = new URL('.', new URL(url, location.href)).href, cache = new Map();
+  return {
+    enemies: enemigos,
+    get: (id) => enemigos.find((x) => x.id === id),
+    load(id, options) {
+      const info = enemigos.find((x) => x.id === id);
+      if (!info) return Promise.reject(new Error(`No existe el enemigo ${id}`));
+      if (!cache.has(id)) {
+        const job = loadEnemy(`${base}glb/${id}`, { skill: info.habilidad, info, ...options });
+        cache.set(id, job);
+        job.catch(() => cache.delete(id)); // permite reintentar si falló la red
+      }
+      return cache.get(id);
+    },
+  };
+}
+
+/** Carga un enemigo por su ruta. Sin `skill` (el campo habilidad de la ficha) no habrá partículas. */
+export async function loadEnemy(path, { far = 9, levels = ['_LOD1.glb', '_LOD2.glb'], skill = null, info = null } = {}) {
   const files = await Promise.all(levels.map((suffix) => loader.loadAsync(path + suffix)));
-  return { files, clips: files[0].animations.map((c) => c.name), spawn: () => new Enemy(files, far) };
+  const kind = { files, far, skill, info, idle: [], clips: files[0].animations.map((c) => c.name) };
+  return { ...kind, spawn: () => new Enemy(kind) };
 }
 
 const here = new THREE.Vector3(), eye = new THREE.Vector3();
 
 class Enemy {
-  constructor(files, far) {
+  constructor(kind) {
     this.root = new THREE.Group();
-    this.files = files;
-    this.far = far;
+    this.kind = kind;
+    this.files = kind.files;
+    this.far = kind.far;
+    this.fx = null; // efecto en marcha
+    this.onHit = null; // se llama en el momento del impacto de SpecialSkill: aplica ahí el daño
     this.forced = null; // 0 = siempre Medio, 1 = siempre Móvil, null = según la distancia
     this.bodies = [];
     this.level = -1;
@@ -41,7 +75,7 @@ class Enemy {
     this.time = Math.random() * 2; // para que un grupo no se mueva a la vez
     this.once = false;
     this.next = null;
-    this.setLevel(files.length - 1);
+    this.setLevel(this.files.length - 1);
   }
 
   /** Cambia de animación con un fundido corto. */
@@ -54,6 +88,8 @@ class Enemy {
     to.clampWhenFinished = once;
     to.play();
     if (from && from !== to) from.crossFadeTo(to, 0.18, false);
+    this.stopEffect();
+    if (name === 'SpecialSkill') { this.hitDone = false; this.startEffect(); }
   }
 
   get duration() { return this.bodies[this.level].actions[this.clip].getClip().duration; }
@@ -68,7 +104,31 @@ class Enemy {
     this.setLevel(Math.min(level, this.files.length - 1));
     this.time += dt;
     this.bodies[this.level].mixer.update(dt);
+    if (this.clip === 'SpecialSkill') {
+      const u = this.time / this.duration;
+      if (this.fx) { if (u < 1) this.fx.update(u); else this.stopEffect(); }
+      if (!this.hitDone && u >= SKILL_HIT) { this.hitDone = true; this.onHit?.(this); }
+    }
     if (this.once && this.next && this.time >= this.duration - 0.18) this.play(this.next);
+  }
+
+  /** Los efectos se reutilizan entre copias: crearlos es lo caro, moverlos no. */
+  startEffect() {
+    const { skill, idle } = this.kind;
+    if (!skill || !settings.effects || activeEffects >= settings.maxEffects) return;
+    this.fx = idle.pop() ?? new SkillFx({ layers: skill.capas }, new THREE.Vector3(...skill.origen));
+    this.fx.group.scale.setScalar(skill.escala);
+    this.root.add(this.fx.group);
+    activeEffects++;
+  }
+
+  stopEffect() {
+    if (!this.fx) return;
+    this.fx.update(-1);
+    this.fx.group.removeFromParent();
+    this.kind.idle.push(this.fx);
+    this.fx = null;
+    activeEffects--;
   }
 
   setLevel(level) {
@@ -91,6 +151,7 @@ class Enemy {
   }
 
   dispose() {
+    this.stopEffect();
     this.root.removeFromParent();
     for (const b of this.bodies) if (b) {
       b.mixer.stopAllAction();

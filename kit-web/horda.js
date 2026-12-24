@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { loadEnemy } from './enemigos.js';
+import { loadCatalog, settings } from './enemigos.js';
 
 const KINDS = ['hrodulf', 'leonzo', 'asteron', 'bandu', 'tharrox', 'zumbi', 'mordek', 'medusina', 'sobekar', 'tornilin', 'velkara', 'rexito'];
 const STEPS = [10, 25, 50, 100], EDGE = 13, CENTER = 2.6;
@@ -29,8 +29,9 @@ async function start() {
   };
   new ResizeObserver(resize).observe(stage); resize(); camera.position.set(0, 8, 15);
 
+  const catalog = await loadCatalog();
   let ready = 0; say(`Cargando enemigos: 0 de ${KINDS.length}`);
-  const kinds = await Promise.all(KINDS.map(async (k) => { const e = await loadEnemy('glb/' + k, { far: 13 }); say(`Cargando enemigos: ${++ready} de ${KINDS.length}`); return e; }));
+  const kinds = await Promise.all(KINDS.map(async (k) => { const e = await catalog.load(k, { far: 13 }); say(`Cargando enemigos: ${++ready} de ${KINDS.length}`); return e; }));
   say('');
 
   const horde = []; let forced = null, seq = 0;
@@ -93,6 +94,8 @@ async function start() {
     forced = b.dataset.l === '' ? null : +b.dataset.l; for (const m of horde) m.e.forced = forced;
     document.querySelectorAll('[data-l]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   }));
+
+  $('fx').addEventListener('click', () => { settings.effects = !settings.effects; $('fx').setAttribute('aria-pressed', String(settings.effects)); });
 
   setCount(25);
   let last = performance.now(), frames = 0, since = last;
