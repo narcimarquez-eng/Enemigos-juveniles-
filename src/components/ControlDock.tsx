@@ -11,6 +11,7 @@ import {
   Shield,
   Sun,
   Swords,
+  Sparkles,
   Trash2,
 } from 'lucide-react';
 import {
@@ -269,6 +270,7 @@ export function ControlDock({
     return true;
   });
 
+  const skillAttack = enemy.attacks.find((a) => a.skill);
   const activeAttack =
     enemy.attacks.find((a) => a.id === selectedAttackId) || enemy.attacks[0] || null;
 
@@ -435,6 +437,17 @@ export function ControlDock({
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Probar ataque</span>
                 </button>
+                {skillAttack && (
+                  <button
+                    type="button"
+                    onClick={() => onTriggerTestAttack(skillAttack.id)}
+                    title={skillAttack.name}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1b1203] bg-[#fbbf24] hover:bg-[#fcd34d] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Habilidad especial</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={onSaveToBestiary}

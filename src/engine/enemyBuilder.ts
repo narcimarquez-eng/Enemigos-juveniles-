@@ -24,6 +24,9 @@ export interface EnemyRig {
   maliceVeinMaterials: THREE.MeshStandardMaterial[];
   hitFlashMaterials: THREE.MeshStandardMaterial[];
   baseHeight: number;
+  /** Solo esculturas V2: nodo que mueve el cuerpo entero (saltos y giros) y giro Z de los brazos en reposo. */
+  skillRoot?: THREE.Object3D;
+  armRestZ?: number;
   dispose: () => void;
 }
 

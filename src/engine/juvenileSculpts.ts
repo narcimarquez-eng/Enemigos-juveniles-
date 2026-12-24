@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { EnemyAppearance } from '../types/enemy';
+import { buildJuvenileCrew } from './juvenileCrew';
 import {
   PaintFn, PartBuffer, Prim, SculptSpec, SculptedBody, SkinPoint, V3,
   castOnPrims, clamp01, detailNormalMap, eyeGeometry, eyeTexture, fbm3, mirrored, noise3, rng, smooth, tiledCells,
@@ -26,12 +27,12 @@ export interface JuvenileSculpt {
   textures: THREE.Texture[];
 }
 
-const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-const C = (h: string) => new THREE.Color(h);
+export const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+export const C = (h: string) => new THREE.Color(h);
 
 const sculpted = new Map<string, SculptedBody>();
 /** Esculpir es lo caro y solo depende de la silueta: al cambiar colores o equipo se reutiliza la piel y se repinta. */
-function sculptOnce(ap: EnemyAppearance, spec: SculptSpec): SculptedBody {
+export function sculptOnce(ap: EnemyAppearance, spec: SculptSpec): SculptedBody {
   const key = `${ap.archetype}|${ap.hasCrest}|${ap.hasTail}`;
   let body = sculpted.get(key);
   if (!body) {
@@ -43,7 +44,7 @@ function sculptOnce(ap: EnemyAppearance, spec: SculptSpec): SculptedBody {
 }
 
 /** Surco de boca trazado sobre la superficie ya esculpida, a partir de una curva en el plano frontal. */
-function carveMouth(prims: Prim[], curve: (t: number) => [number, number], n: number, r: (t: number) => number, reg: number): V3[] {
+export function carveMouth(prims: Prim[], curve: (t: number) => [number, number], n: number, r: (t: number) => number, reg: number): V3[] {
   const pts: V3[] = [];
   for (let i = 0; i <= n; i++) {
     const [x, y] = curve(i / n);
@@ -54,7 +55,7 @@ function carveMouth(prims: Prim[], curve: (t: number) => [number, number], n: nu
   return pts;
 }
 
-function mouthDistance(pts: V3[], x: number, y: number, z: number): number {
+export function mouthDistance(pts: V3[], x: number, y: number, z: number): number {
   let best = 9;
   for (let i = 0; i < pts.length - 1; i++) {
     const a = pts[i], b = pts[i + 1];
@@ -65,14 +66,14 @@ function mouthDistance(pts: V3[], x: number, y: number, z: number): number {
   return best;
 }
 
-function fang(buf: PartBuffer, base: V3, len: number, r: number, skin: SkinPoint, lean = 0) {
+export function fang(buf: PartBuffer, base: V3, len: number, r: number, skin: SkinPoint, lean = 0) {
   buf.sweep({
     pts: [v(base[0], base[1], base[2] - 0.012), v(base[0] + lean * 0.4, base[1] + len * 0.55, base[2] + 0.012), v(base[0] + lean, base[1] + len, base[2] + 0.004)],
     segs: 12, rings: 10, r: (t) => r * Math.sqrt(1 - t * t * 0.985), color: () => C('#fff6e2'), skin,
   });
 }
 
-function toyClaws(buf: PartBuffer, body: SculptedBody, list: Array<{ p: V3; d: V3; r: number; l: number; bone: string }>, col: THREE.Color) {
+export function toyClaws(buf: PartBuffer, body: SculptedBody, list: Array<{ p: V3; d: V3; r: number; l: number; bone: string }>, col: THREE.Color) {
   for (const c of list)
     for (const s of [1, -1]) {
       const p = v(c.p[0] * s, c.p[1], c.p[2]), d = v(c.d[0] * s, c.d[1], c.d[2]).normalize();
@@ -83,7 +84,7 @@ function toyClaws(buf: PartBuffer, body: SculptedBody, list: Array<{ p: V3; d: V
     }
 }
 
-const softGrain = () => detailNormalMap((a, b) => smooth(0, 0.4, tiledCells(a, b, 40)[0]) * 0.35, 1.2);
+export const softGrain = () => detailNormalMap((a, b) => smooth(0, 0.4, tiledCells(a, b, 40)[0]) * 0.35, 1.2);
 
 // ============================================================ BRASKO, el dragonzuelo de brasa
 
@@ -398,7 +399,7 @@ function buildMusgo(ap: EnemyAppearance): JuvenileSculpt {
 }
 
 export function buildJuvenileSculpt(ap: EnemyAppearance, elementHex: string): JuvenileSculpt | null {
-  const s = ap.archetype === 'brasko_v2' ? buildBrasko(ap, elementHex) : ap.archetype === 'musgo_v2' ? buildMusgo(ap) : null;
+  const s = ap.archetype === 'brasko_v2' ? buildBrasko(ap, elementHex) : ap.archetype === 'musgo_v2' ? buildMusgo(ap) : buildJuvenileCrew(ap, elementHex);
   s?.body.paint(s.paint);
   return s;
 }

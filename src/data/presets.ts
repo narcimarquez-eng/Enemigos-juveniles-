@@ -12,7 +12,7 @@ import {
   StatusEffect,
   WeaponType,
 } from '../types/enemy';
-import {
+import { skillAttacks,
   EXTRA_ARCHETYPE_LABELS,
   EXTRA_CREATURE_SPECS,
   EXTRA_PRESETS,
@@ -54,6 +54,16 @@ export const INFANTIL_ARCHETYPES: EnemyArchetype[] = [
 export const JUVENIL_ARCHETYPES: EnemyArchetype[] = [
   'brasko_v2',
   'musgo_v2',
+  'chispin_v2',
+  'tundrin_v2',
+  'pufo_v2',
+  'noctul_v2',
+  'petrin_v2',
+  'gelino_v2',
+  'tortugo_v2',
+  'kuro_v2',
+  'tenazas_v2',
+  'calabrujo_v2',
   'volt_kitsune',
   'slime_samurai',
   'crystal_golem',
@@ -1575,8 +1585,12 @@ export function normalizeEnemyConfig(raw: EnemyConfig): EnemyConfig {
   const arch = raw.appearance?.archetype || 'volt_kitsune';
   const isCharming = isCharmingArchetype(arch);
   const extraSpec = EXTRA_CREATURE_SPECS[arch];
+  // Brasko y Musgo se guardaron antes de existir las habilidades especiales
+  const needsSkill =
+    (raw.id === 'preset-brasko_v2' || raw.id === 'preset-musgo_v2') && !raw.attacks.some((a) => a.skill);
   return {
     ...raw,
+    attacks: needsSkill ? [...raw.attacks, ...skillAttacks(arch, raw.appearance.element)] : raw.attacks,
     appearance: {
       ...raw.appearance,
       archetype: arch,

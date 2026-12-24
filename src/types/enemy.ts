@@ -32,9 +32,19 @@ export type EnemyArchetype =
   | 'hamster_nuez'
   | 'perezoso_flor'
   | 'unicornio_nube'
-  // 42 Juvenil (los 2 primeros, esculpidos V2)
+  // 52 Juvenil (los 12 primeros, esculpidos V2)
   | 'brasko_v2'
   | 'musgo_v2'
+  | 'chispin_v2'
+  | 'tundrin_v2'
+  | 'pufo_v2'
+  | 'noctul_v2'
+  | 'petrin_v2'
+  | 'gelino_v2'
+  | 'tortugo_v2'
+  | 'kuro_v2'
+  | 'tenazas_v2'
+  | 'calabrujo_v2'
   | 'volt_kitsune'
   | 'slime_samurai'
   | 'crystal_golem'
@@ -174,6 +184,8 @@ export interface EnemyAttack {
   cooldownSec: number; // 0.8 - 8.0
   element: ElementType;
   statusEffect: StatusEffect;
+  /** Habilidad especial: clave de JUVENILE_SKILLS. */
+  skill?: EnemyArchetype;
 }
 
 export interface EnemyAI {

@@ -109,6 +109,8 @@ export function buildSculptedJuvenile(
     maliceVeinMaterials: ctx.maliceVeinMaterials,
     hitFlashMaterials: ctx.hitFlashMaterials,
     baseHeight: sculpt.height * ap.scale,
+    skillRoot: groups.root,
+    armRestZ: sculpt.armRestZ,
     dispose: () => {
       for (const g of ctx.geometries) g.dispose();
       for (const m of ctx.materials) m.dispose();

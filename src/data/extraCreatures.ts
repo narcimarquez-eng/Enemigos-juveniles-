@@ -12,6 +12,8 @@ import {
   WeaponType,
 } from '../types/enemy';
 
+import { JUVENILE_CREW_LIST } from './juvenileCrew';
+import { JUVENILE_SKILLS } from './juvenileSkills';
 import { MORE_CREATURE_LIST } from './moreCreatures';
 
 export type ParametricBodyStyle =
@@ -1461,6 +1463,7 @@ export const SCULPTED_CREATURE_LIST: ParametricCreatureSpec[] = [
 
 export const ALL_EXTRA_CREATURES: ParametricCreatureSpec[] = [
   ...SCULPTED_CREATURE_LIST,
+  ...JUVENILE_CREW_LIST,
   ...EXTRA_CREATURE_LIST,
   ...MORE_CREATURE_LIST,
 ];
@@ -1495,6 +1498,17 @@ function buildAffinities(el: ElementType, cat: CreatureCategory): EnemyConfig['s
   return base;
 }
 
+/** La habilidad especial, como un ataque más del enemigo (vacío si no tiene). */
+export function skillAttacks(arch: EnemyArchetype, element: ElementType): EnemyConfig['attacks'] {
+  const k = JUVENILE_SKILLS[arch];
+  if (!k) return [];
+  const h = k.hit;
+  return [{
+    id: `atk-${arch}-sp`, name: k.name, skill: arch, pattern: h.pattern, damageHearts: h.dmg, range: h.range,
+    arcDegrees: h.arc, windupSec: h.windup, cooldownSec: 7.5, element, statusEffect: h.status,
+  }];
+}
+
 export const EXTRA_PRESETS: EnemyConfig[] = ALL_EXTRA_CREATURES.map((s) => ({
   id: `preset-${s.archetype}`,
   name: s.name,
@@ -1522,7 +1536,7 @@ export const EXTRA_PRESETS: EnemyConfig[] = ALL_EXTRA_CREATURES.map((s) => ({
     lootDrop: s.loot,
     affinities: buildAffinities(s.element, s.category),
   },
-  attacks: s.attacks.map((a, idx) => ({
+  attacks: [...s.attacks.map((a, idx) => ({
     id: `atk-${s.archetype}-${idx + 1}`,
     name: a.name,
     pattern: a.pattern,
@@ -1533,7 +1547,7 @@ export const EXTRA_PRESETS: EnemyConfig[] = ALL_EXTRA_CREATURES.map((s) => ({
     cooldownSec: a.cd,
     element: s.element,
     statusEffect: a.status,
-  })),
+  })), ...skillAttacks(s.archetype, s.element)],
   ai: {
     patrolPattern: s.patrol,
     detectionRadius: s.rank === 'Jefe' ? 12.0 : s.rank === 'Minijefe' ? 10.2 : 9.0,

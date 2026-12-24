@@ -14,6 +14,9 @@ import { ArenaObjects } from './arenaBuilder';
 import { sfx } from './audio';
 import { EnemyRig } from './enemyBuilder';
 import { HeroRig } from './heroBuilder';
+import { JUVENILE_SKILLS } from '../data/juvenileSkills';
+import { endJuvenileSkill, poseJuvenileSkill } from './juvenileSkillPose';
+import { SKILL_HIT, SkillFx } from './skillFx';
 
 // Pre-allocated scratch math objects (zero GC in render loop)
 const _v1 = new THREE.Vector3();
@@ -62,6 +65,8 @@ export class CombatSimulation {
   private strafeDir = 1;
   private activeAttack: EnemyAttack | null = null;
   private attackCooldowns = new Map<string, number>();
+  private skillFx: SkillFx | null = null;
+  private skillU = 0;
   private attackExecutedInCycle = false;
   private enemyHitFlash = 0;
   private heroHitFlash = 0;
@@ -151,6 +156,7 @@ export class CombatSimulation {
   }
 
   public setEnemyRig(rig: EnemyRig) {
+    this.endSkill();
     this.enemyRig = rig;
     this.syncPositions();
   }
@@ -206,6 +212,7 @@ export class CombatSimulation {
     this.stateTimer = 0;
     this.activeAttack = null;
     this.attackCooldowns.clear();
+    for (const a of this.config.attacks) if (a.skill) this.attackCooldowns.set(a.id, 4); // no abre el combate con la especial
     this.heroHitsTaken = 0;
     this.lastDamageHearts = null;
     this.playerDetected = false;
@@ -242,6 +249,7 @@ export class CombatSimulation {
     this.stateTimer = atk.windupSec / Math.max(0.5, this.config.stats.attackCadence);
     this.attackExecutedInCycle = false;
     this.buildTelegraph(atk);
+    this.beginSkill(atk);
     sfx.playWindup(atk.element);
     this.emitTelemetry(true);
   }
@@ -494,6 +502,42 @@ export class CombatSimulation {
     this.telegraphGroup.rotation.y = this.enemyYaw;
   }
 
+  /** Prepara los efectos de la habilidad especial; se reproducen desde la telegrafía. */
+  private beginSkill(attack: EnemyAttack) {
+    this.endSkill();
+    const spec = attack.skill && JUVENILE_SKILLS[attack.skill];
+    if (!spec) return;
+    const h = this.enemyRig.baseHeight / this.enemyRig.root.scale.y;
+    this.skillFx = new SkillFx(spec, new THREE.Vector3(0, h * 0.58, 0.42));
+    this.enemyRig.root.add(this.skillFx.group);
+    this.skillU = 0;
+  }
+
+  private endSkill() {
+    if (!this.skillFx) return;
+    this.skillFx.dispose();
+    this.skillFx = null;
+    endJuvenileSkill(this.enemyRig);
+  }
+
+  private updateSkill(dt: number) {
+    if (!this.skillFx) return;
+    if (this.aiState === 'Telegrafía' && this.activeAttack?.skill) {
+      const total = this.activeAttack.windupSec / Math.max(0.5, this.config.stats.attackCadence);
+      this.skillU = Math.min(SKILL_HIT - 0.02, SKILL_HIT * (1 - this.stateTimer / Math.max(0.1, total)));
+    } else if (this.aiState === 'Ataque' || this.skillU >= SKILL_HIT) {
+      this.skillU = Math.max(SKILL_HIT, this.skillU) + dt / this.skillFx.spec.seconds;
+    } else return this.endSkill(); // parada o aturdido antes del golpe
+    if (this.skillU >= 1) return this.endSkill();
+    this.skillFx.update(this.skillU);
+    poseJuvenileSkill(this.enemyRig, this.skillFx.spec.pose, this.skillU, dt);
+  }
+
+  /** Duración del estado de ataque: la especial aguanta la pose hasta que acaban sus efectos. */
+  private attackSeconds(attack: EnemyAttack): number {
+    return attack.skill && this.skillFx ? this.skillFx.spec.seconds * (1 - SKILL_HIT) * 0.9 : 0.36;
+  }
+
   private executeAttack(attack: EnemyAttack) {
     this.clearTelegraph();
     sfx.playAttack(attack.pattern, attack.element);
@@ -504,6 +548,12 @@ export class CombatSimulation {
     const dist = Math.hypot(dx, dz);
     const angleToHero = Math.atan2(dx, dz);
     const angleDiff = Math.abs(this.normalizeAngle(angleToHero - this.enemyYaw));
+
+    if (attack.skill && this.skillFx) {
+      const inArc = attack.pattern === 'radial_aoe' || angleDiff <= THREE.MathUtils.degToRad(attack.arcDegrees) * 0.55;
+      if (inArc && dist <= attack.range + 0.4) this.applyHeroHit(attack.damageHearts, elemHex);
+      return;
+    }
 
     if (attack.pattern === 'melee_arc') {
       const arcRad = THREE.MathUtils.degToRad(Math.max(40, attack.arcDegrees));
@@ -741,6 +791,7 @@ export class CombatSimulation {
     // Procedural body/limb animations & hit flashes
     if (this.mode !== 'hero') {
       this.animateRig(clampedDt);
+      this.updateSkill(clampedDt);
     }
     this.animateHeroRig(clampedDt);
 
@@ -801,7 +852,7 @@ export class CombatSimulation {
       this.updateTelegraphProgress(this.activeAttack);
       if (this.stateTimer <= 0) {
         this.aiState = 'Ataque';
-        this.stateTimer = 0.36;
+        this.stateTimer = this.attackSeconds(this.activeAttack);
         this.executeAttack(this.activeAttack);
       }
     } else if (this.aiState === 'Ataque') {
@@ -868,7 +919,7 @@ export class CombatSimulation {
       this.stateTimer -= dt;
       if (this.stateTimer <= 0) {
         this.aiState = 'Ataque';
-        this.stateTimer = 0.36;
+        this.stateTimer = this.attackSeconds(this.activeAttack);
         this.attackExecutedInCycle = false;
       }
       return;
@@ -924,16 +975,18 @@ export class CombatSimulation {
     this.enemyYaw += this.normalizeAngle(angleToHero - this.enemyYaw) * Math.min(1, dt * 6.5);
 
     // Check if any off-cooldown attack is in range
-    const readyAttack = this.config.attacks.find((atk) => {
+    const ready = this.config.attacks.filter((atk) => {
       const cd = this.attackCooldowns.get(atk.id) || 0;
       return cd <= 0 && dist <= atk.range * 0.95;
     });
+    const readyAttack = ready.find((atk) => atk.skill) ?? ready[0];
 
     if (readyAttack && (this.aiState !== 'Flanqueo' || this.stateTimer <= 0 || this.config.ai.combatStyle === 'aggressive')) {
       this.activeAttack = readyAttack;
       this.aiState = 'Telegrafía';
       this.stateTimer = readyAttack.windupSec / Math.max(0.5, cadenceMult);
       this.buildTelegraph(readyAttack);
+      this.beginSkill(readyAttack);
       sfx.playWindup(readyAttack.element);
       this.emitTelemetry(true);
       return;
@@ -1523,6 +1576,7 @@ export class CombatSimulation {
   }
 
   private clearAllVfx() {
+    this.endSkill();
     for (const fx of this.vfxList) {
       this.scene.remove(fx.mesh);
       fx.geometries.forEach((g) => g.dispose());
