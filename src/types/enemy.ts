@@ -32,7 +32,9 @@ export type EnemyArchetype =
   | 'hamster_nuez'
   | 'perezoso_flor'
   | 'unicornio_nube'
-  // 40 Juvenil
+  // 42 Juvenil (los 2 primeros, esculpidos V2)
+  | 'brasko_v2'
+  | 'musgo_v2'
   | 'volt_kitsune'
   | 'slime_samurai'
   | 'crystal_golem'

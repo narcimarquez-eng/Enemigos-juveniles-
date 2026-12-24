@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { EXTRA_CREATURE_SPECS } from '../data/extraCreatures';
 import { ELEMENT_META, isCharmingArchetype } from '../data/presets';
 import { EnemyAppearance, WeaponType } from '../types/enemy';
+import { buildSculptedJuvenile } from './juvenileRig';
 import { buildParametricCreature } from './parametricBuilder';
 import { ProceduralTextureSet } from './textures';
 
@@ -853,6 +854,9 @@ export function buildEnemyModel(
   };
 
   const elem = ELEMENT_META[appearance.element];
+  const sculpted = buildSculptedJuvenile(ctx, appearance, elem);
+  if (sculpted) return sculpted;
+
   const isCharming = isCharmingArchetype(appearance.archetype);
   const corruptionNorm = THREE.MathUtils.clamp((appearance.corruption ?? (isCharming ? 0 : 75)) / 100, 0, 1);
 

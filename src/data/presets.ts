@@ -52,6 +52,8 @@ export const INFANTIL_ARCHETYPES: EnemyArchetype[] = [
 ];
 
 export const JUVENIL_ARCHETYPES: EnemyArchetype[] = [
+  'brasko_v2',
+  'musgo_v2',
   'volt_kitsune',
   'slime_samurai',
   'crystal_golem',
