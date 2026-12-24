@@ -1,4 +1,4 @@
-# Catálogo de los 166 enemigos
+# Catálogo de los 300 enemigos
 
 Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es Medio + Móvil.
 
@@ -80,6 +80,36 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `brack` | Brack, Marinero Ahogado | Elite Nv.43 | Abisal | bípedo | Shield Wall Tank | 2.06 | **Llamada de la Fosa**: Hunde el ancla y el mar sube por las grietas. | 5 | 1343 |
 | `celaeno` | Celaeno, Arpía de los Riscos | Elite Nv.42 | Arcano | bípedo | Aerial Breath Sweeper | 2.37 | **Canto del Precipicio**: Un canto agudo que arranca las rocas del risco. | 5.4 | 1534 |
 | `drogath` | Drogath, Orco de Guerra | Mini-Boss Nv.45 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.26 | **Grito de la Horda**: Alza el hacha y la tierra jura con él. | 5 | 1479 |
+| `sabrak` | Sabrak, Tigre Dientes de Sable | Elite Nv.40 | Salvaje / Físico | cuadrúpedo | Ambush Stalker | 1.33 | **Mordisco del Hielo Viejo**: Cae con los sables por delante y el suelo salta en astillas. | 4.6 | 1282 |
+| `ankor` | Ankor, Anquilosaurio Acorazado | Mini-Boss Nv.43 | Salvaje / Físico | cuadrúpedo | Shield Wall Tank | 1.14 | **Maza Sísmica**: La cola golpea y las rocas suben en círculo. | 4.8 | 1548 |
+| `tyrakh` | Tyrakh, Rey Tirano | Raid Boss Nv.56 | Salvaje / Físico | cuadrúpedo | Boss Multi-Phase | 2.23 | **Rugido del Valle**: Un bramido que dobla los árboles y abre la tierra. | 6 | 1467 |
+| `gastor` | Gastor, Ave del Terror | Elite Nv.37 | Salvaje / Físico | cuadrúpedo | Pack Alpha Predator | 2.41 | **Hachazo de Pico**: Tres picotazos en línea y una nube de plumas. | 5 | 1554 |
+| `megath` | Megath, Perezoso Colosal | Mini-Boss Nv.44 | Veneno | bípedo | Shield Wall Tank | 2.15 | **Abrazo del Bosque Dormido**: Se deja caer y las raíces brotan a su alrededor. | 3.4 | 1355 |
+| `chimaeron` | Chimaeron, Quimera Trifauce | Raid Boss Nv.52 | Fuego Solar | cuadrúpedo | Boss Multi-Phase | 2.01 | **Triple Aliento**: Fuego del león, humo de la cabra y veneno de la serpiente. | 5.4 | 1377 |
+| `formik` | Formik, Hormiga Soldado | Elite Nv.35 | Veneno | cuadrúpedo | Pack Alpha Predator | 1.26 | **Alarma de la Colonia**: Rocía ácido y la tierra se llena de tenazas. | 5 | 1162 |
+| `kronvar` | Kronvar, Centauro Lancero | Mini-Boss Nv.46 | Salvaje / Físico | cuadrúpedo | Aggressive Berserker | 2.4 | **Carga de la Estepa**: Galopa lanza en ristre y deja un surco de polvo. | 6 | 1405 |
+| `hydrax` | Hydrax, Hidra del Lodazal | Raid Boss Nv.57 | Veneno | cuadrúpedo | Boss Multi-Phase | 2.3 | **Diluvio Ponzoñoso**: Las tres cabezas escupen a la vez. | 5.2 | 1652 |
+| `manthrax` | Manthrax, Mantícora | Mini-Boss Nv.50 | Veneno | cuadrúpedo | Aerial Breath Sweeper | 2.18 | **Lluvia de Aguijones**: Sacude la cola y el cielo se llena de púas. | 5 | 1481 |
+| `anhur` | Anhur, Guardián Chacal | Mini-Boss Nv.49 | Abisal | bípedo | Shield Wall Tank | 2.39 | **Juicio de la Balanza**: Un sello dorado pesa a todos los que pisa. | 5.8 | 1378 |
+| `horakh` | Horakh, Guardián Halcón | Mini-Boss Nv.50 | Fuego Solar | bípedo | Aggressive Berserker | 2.45 | **Llamarada del Mediodía**: El disco solar se abre y el cielo cae en rayos. | 5.4 | 1453 |
+| `cryon` | Cryon, Gólem del Glaciar | Raid Boss Nv.52 | Escarcha | bípedo | Shield Wall Tank | 2.36 | **Era de Hielo**: Golpea y el suelo se convierte en glaciar. | 5 | 1781 |
+| `magmor` | Magmor, Coloso de Lava | Raid Boss Nv.55 | Fuego Solar | bípedo | Boss Multi-Phase | 2.35 | **Erupción**: La montaña revienta por la espalda y llueve roca. | 4.6 | 1719 |
+| `airavan` | Airavan, Guerrero Elefante | Raid Boss Nv.51 | Salvaje / Físico | bípedo | Shield Wall Tank | 2.19 | **Estampida Sagrada**: La maza cae y el eco sacude el templo. | 5.6 | 1602 |
+| `thalor` | Thalor, Tritón del Abismo | Mini-Boss Nv.47 | Escarcha | bípedo | Arcane Artillery | 2.38 | **Tridente de la Marea**: Llama a una columna de agua y la lanza al frente. | 5.4 | 1579 |
+| `silvan` | Silvan, Sátiro del Bosque Negro | Elite Nv.34 | Arcano | bípedo | Pack Alpha Predator | 2.17 | **Danza de la Hiedra**: Baila en círculo y las raíces siguen el compás. | 4 | 1510 |
+| `arakhne` | Arakhne, la Tejedora | Raid Boss Nv.53 | Veneno | cuadrúpedo | Boss Multi-Phase | 2.32 | **Telar de la Viuda**: Teje una red en el suelo y tira de los hilos. | 5.2 | 1287 |
+| `ocelotl` | Ocelotl, Guerrero Jaguar | Mini-Boss Nv.45 | Salvaje / Físico | bípedo | Ambush Stalker | 2.53 | **Salto de la Noche**: Un salto, una maza y plumas de quetzal. | 4.8 | 1386 |
+| `dionae` | Dionae, Planta Carnívora | Elite Nv.39 | Veneno | bípedo | Ambush Stalker | 2.05 | **Néctar Ácido**: Abre las fauces y escupe jugo que lo derrite todo. | 5.2 | 1228 |
+| `leonid` | Leonid, Hoplita de la Última Falange | Mini-Boss Nv.44 | Salvaje / Físico | bípedo | Shield Wall Tank | 2.36 | **Muro de la Falange**: Clava el escudo y lanzas de bronce salen a su lado. | 5 | 1456 |
+| `ragnvald` | Ragnvald, Berserker del Fiordo | Mini-Boss Nv.46 | Escarcha | bípedo | Aggressive Berserker | 2.17 | **Furia del Fiordo**: Gira con las dos hachas en medio de la ventisca. | 4.8 | 1499 |
+| `aldric` | Aldric, Cruzado Caído | Mini-Boss Nv.48 | Abisal | bípedo | Shield Wall Tank | 2.12 | **Penitencia**: Hunde el mandoble y una cruz de fuego parte el suelo. | 5.8 | 1309 |
+| `kagero` | Kagero, Sombra de la Luna Roja | Elite Nv.40 | Abisal | bípedo | Ambush Stalker | 2.1 | **Mil Cortes de la Luna Roja**: Desaparece en humo y las hojas llegan antes que él. | 5.4 | 1386 |
+| `morgath` | Morgath, Bruja del Pantano | Elite Nv.42 | Veneno | bípedo | Arcane Artillery | 2.46 | **Aquelarre del Pantano**: El caldero hierve sin caldero y los fuegos fatuos bailan. | 5 | 1486 |
+| `brunhild` | Brunhild, Valquiria Caída | Raid Boss Nv.54 | Arcano | bípedo | Aerial Breath Sweeper | 2.5 | **Descenso del Valhalla**: Baja del cielo entre rayos y plumas de plata. | 5 | 1555 |
+| `durgrim` | Durgrim, Enano de la Forja | Mini-Boss Nv.47 | Fuego Solar | bípedo | Shield Wall Tank | 2.11 | **Golpe de Yunque**: Un martillazo, y el metal al rojo salta en chispas. | 4.4 | 1540 |
+| `malthor` | Malthor, Nigromante | Raid Boss Nv.55 | Abisal | bípedo | Arcane Artillery | 2.25 | **Levantar a los Caídos**: Lee una línea y las manos de hueso salen de la tierra. | 5 | 1488 |
+| `gaspar` | Gaspar, Payaso de la Feria Vacía | Elite Nv.38 | Arcano | bípedo | Ambush Stalker | 2.26 | **Gran Final**: Globos, confeti y un mazazo que no hace gracia. | 5 | 1509 |
+| `gruben` | Gruben, Minero Sepultado | Elite Nv.36 | Arcano | bípedo | Aggressive Berserker | 2.14 | **Derrumbe**: Un golpe de pico y se viene abajo toda la galería. | 5.4 | 1451 |
 
 ## Juveniles
 
@@ -159,6 +189,36 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `fenixin` | Fenixín, Polluelo de Fénix | Minijefe | fire | hover | ranged | 2 | **Renacer**: Se envuelve en llamas y estalla como nuevo. | 4.94 | 437 |
 | `bombin` | Bombín, Bomba Nerviosa | Élite | fire | bounce | aggressive | 1.92 | **¡Bum!**: Tiembla, se hincha y explota sin despeinarse. | 5.28 | 425 |
 | `espantin` | Espantín, Espantapájaros | Minijefe | shadow | athletic | ambush | 2.21 | **Cosecha de Medianoche**: Silba, y el campo entero echa a volar. | 4.83 | 439 |
+| `mariquin` | Mariquín, Mariquita Tozuda | Común | physical | bounce | aggressive | 0.82 | Pisable (1). **Lluvia de Lunares**: Sacude el caparazón y los lunares salen volando. | 3.36 | 414 |
+| `bellotin` | Bellotín, Bellota Traviesa | Común | physical | bounce | aggressive | 0.98 | Pisable (1). **Otoño Repentino**: Salta y caen todas las bellotas del roble. | 2.8 | 408 |
+| `nuecin` | Nuecín, Nuez Dura | Élite | physical | heavy | defensive | 0.92 | Pisable (2). **Cascanueces**: Se golpea contra el suelo y lo parte en trozos. | 2.38 | 402 |
+| `donutin` | Donutín, Rosquilla Glaseada | Común | physical | bounce | tactical | 0.69 | Pisable (1). **Glaseado Total**: Gira y lo deja todo pringado de azúcar. | 2.88 | 418 |
+| `hamburguin` | Hamburguín, Doble con Queso | Élite | fire | heavy | aggressive | 1.03 | Pisable (2). **Menú Gigante**: Cae del cielo con todos los ingredientes. | 3.61 | 422 |
+| `quesin` | Quesín, Queso Disfrazado | Común | shadow | bounce | ambush | 0.98 | Pisable (1). **Fondue**: Se derrite un rato y el suelo burbujea. | 3.06 | 413 |
+| `tamborin` | Tamborín, Tambor de Feria | Común | lightning | bounce | tactical | 0.84 | Pisable (3). **Solo de Tambor**: Un redoble que se nota en los pies. | 3.74 | 418 |
+| `cojinin` | Cojinín, Cojín Dormilón | Común | physical | bounce | defensive | 1.07 | Pisable (3). **Guerra de Almohadas**: Se sacude y todo se llena de plumas. | 2.98 | 396 |
+| `muellin` | Muellín, Caja de Sorpresas | Élite | lightning | bounce | ambush | 1.01 | Pisable (3). **¡Sorpresa!**: Se encoge del todo y sale disparado. | 3.23 | 411 |
+| `cajin` | Cajín, Caja Mordedora | Común | physical | heavy | ambush | 0.92 | Pisable (1). **Carga Mal Estibada**: Vuelca el almacén entero encima. | 3.78 | 427 |
+| `barrilin` | Barrilín, Barril Corsario | Élite | fire | heavy | aggressive | 1.02 | Pisable (2). **Rueda, Barril, Rueda**: Se tumba y pasa por encima de todo. | 4.94 | 410 |
+| `teterin` | Teterín, Tetera Estirada | Común | fire | bounce | ranged | 1.08 | Pisable (1). **La Hora del Té**: Hierve, silba y suelta el vapor. | 3.91 | 408 |
+| `macaronin` | Macaronín, Macarrón Coqueto | Común | physical | bounce | ranged | 0.84 | Pisable (1). **Caja Surtida**: Lanza una docena de todos los colores. | 3.3 | 407 |
+| `flanin` | Flanín, Flan Tembloroso | Común | physical | bounce | defensive | 0.96 | Pisable (2). **Terremoto de Flan**: Tiembla tanto que contagia al suelo. | 3.15 | 407 |
+| `escarabin` | Escarabín, Escarabajo Faraón | Minijefe | fire | heavy | defensive | 1.03 | Pisable (3). **Rueda del Sol**: Empuja un sol ardiente por encima de la arena. | 5.67 | 416 |
+| `cochinin` | Cochinín, Bichobola | Común | physical | heavy | defensive | 0.73 | Pisable (1). **Partida de Bolos**: Se hace bola y rueda sin mirar. | 4.42 | 409 |
+| `orugin` | Orugín, Oruga Tragona | Común | physical | crawl | aggressive | 0.84 | Pisable (2). **Merienda de Hojas**: Se come el jardín y lo que sobra lo escupe. | 2.98 | 387 |
+| `almejin` | Almejín, Almeja Tímida | Élite | ice | bounce | defensive | 0.88 | Pisable (2). **Marea Baja**: Abre la concha y se escapa el mar. | 4.08 | 392 |
+| `zumbon` | Zumbón, Abejorro Gruñón | Común | lightning | hover | aggressive | 1.12 | Pisable (1). **Vuelo Rasante**: Da mil vueltas y suelta polen eléctrico. | 3.15 | 421 |
+| `globin` | Globín, Globo Asustadizo | Común | physical | hover | ranged | 1.22 | Pisable (1). **Aire a Presión**: Se desinfla dando tumbos por todas partes. | 3.74 | 399 |
+| `platillin` | Platillín, Platillo Volante | Élite | lightning | hover | ranged | 0.95 | Pisable (2). **Abducción**: Baja un haz de luz y se lleva las vacas. | 4.68 | 389 |
+| `sushin` | Sushín, Nigiri Sereno | Común | ice | bounce | tactical | 0.78 | Pisable (1). **Barra Libre**: Un bol de wasabi para toda la mesa. | 2.8 | 407 |
+| `latoncin` | Latoncín, Lata Agitada | Élite | ice | bounce | ranged | 1.21 | Pisable (2). **Agítese Antes de Abrir**: Se sacude, tira de la anilla y fuuush. | 3.51 | 406 |
+| `armadin` | Armadín, Armadillo Bolita | Élite | physical | heavy | defensive | 0.95 | Pisable (2). **Bola Rápida**: Se enrosca y bota contra las paredes. | 5.13 | 414 |
+| `patatin` | Patatín, Patata Perezosa | Común | physical | heavy | defensive | 0.97 | Pisable (2). **Patatas Bravas**: Se enfada, y pica más de lo que parece. | 3.06 | 403 |
+| `tomatin` | Tomatín, Tomate Furioso | Común | fire | bounce | aggressive | 0.89 | Pisable (1). **Tomatina**: Revienta de rabia y salpica a todos. | 3.52 | 411 |
+| `babosin` | Babosín, Babosa Resbalona | Común | shadow | crawl | tactical | 0.81 | Pisable (1). **Pista de Patinaje**: Deja el suelo tan baboso que nadie se tiene. | 4.25 | 377 |
+| `huchin` | Huchín, Hucha Avariciosa | Élite | physical | bounce | defensive | 1.05 | Pisable (3). **Lluvia de Monedas**: Sacude el lomo y cae el ahorro de un año. | 3.61 | 423 |
+| `dadin` | Dadín, Dado Tramposo | Élite | lightning | bounce | tactical | 0.9 | Pisable (2). **Seis Seguidos**: Rueda por el aire y siempre sale seis. | 4.14 | 409 |
+| `regalin` | Regalín, Regalo Envenenado | Minijefe | shadow | bounce | ambush | 1.21 | Pisable (3). **Fiesta Sorpresa**: Abre la tapa y sale todo lo que no pediste. | 4.2 | 408 |
 
 ## Demonios
 
@@ -194,3 +254,77 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `demonio_oveja` | Lucera, Oveja Negra | Comun Nv.23 | Sombra | cuadrúpedo | Swarm | 1.68 | **Contar Ovejas**: Una, dos, tres… y la oscuridad. | 2.66 | 1207 |
 | `demonio_cabra` | Bafomar, Macho Cabrío | Raid Boss Nv.56 | Infernal / Arcano | cuadrúpedo alado | Spellcaster | 3.82 | **Misa Negra**: Abre las alas sobre el círculo y pronuncia tu nombre. | 6.05 | 1447 |
 | `demonio_cerdo` | Legión, Cerdo Poseído | Elite Nv.31 | Carne Maldita | cuadrúpedo | Swarm | 2.26 | **Somos Muchos**: Todos los ojos se abren y la carne estalla. | 3.79 | 1074 |
+| `demonio_gato` | Nigromiau, Gato de la Séptima Vida | Elite Nv.30 | Sombra | cuadrúpedo | Ambusher | 1.46 | **Siete Sombras**: Se deshace en humo y araña desde siete sitios. | 3.08 | 1459 |
+| `demonio_persa` | Algodona, Persa del Trono Hueco | Comun Nv.25 | Hielo Oscuro | cuadrúpedo | Spellcaster | 1.52 | **Desprecio Real**: Aparta la mirada y todo se congela. | 2.66 | 1464 |
+| `demonio_siames` | Anubia, Siamesa de la Tumba | Elite Nv.34 | Maldición Solar | cuadrúpedo | Territorial Guard | 1.99 | **Juicio de Arena**: Las arenas de la tumba se levantan con ella. | 3.36 | 1171 |
+| `demonio_noruego` | Freyrik, Gato del Fiordo Negro | Mini-Boss Nv.42 | Tormenta | cuadrúpedo | Berserker | 2.35 | **Rayo del Fiordo**: Ruge y el cielo contesta. | 4.32 | 1419 |
+| `demonio_montes` | Zarpral, Gato Montés Espinado | Comun Nv.27 | Naturaleza Corrupta | cuadrúpedo | Skirmisher | 1.56 | **Zarzal Vivo**: Araña la tierra y brotan zarzas. | 3.22 | 1428 |
+| `demonio_mapache` | Hurtax, Mapache Ladrón de Almas | Comun Nv.23 | Sombra | cuadrúpedo | Trickster | 1.6 | **Mano Larga**: Agarra lo que llevas dentro y sale corriendo. | 3.5 | 1549 |
+| `demonio_tanuki` | Bakedan, Tanuki de las Mil Caras | Elite Nv.32 | Fuego Fatuo | cuadrúpedo | Trickster | 1.95 | **Desfile de Disfraces**: Una nube de hojas y ya no sabes a quién pegas. | 2.8 | 1408 |
+| `demonio_chacal` | Sethar, Chacal de las Arenas Rojas | Mini-Boss Nv.44 | Muerte | cuadrúpedo | Pack Hunter | 2.93 | **Peso del Corazón**: Abre la tierra roja y espera el veredicto. | 4.6 | 1242 |
+| `demonio_collie` | Pastora, Collie de los Perdidos | Elite Nv.33 | Espectral | cuadrúpedo | Pack Hunter | 1.92 | **Reunir a los Perdidos**: Corre en círculo y arrastra a los espíritus. | 3.32 | 1429 |
+| `demonio_teckel` | Salchimuerte, Teckel del Túnel Infinito | Comun Nv.21 | Fuego Infernal | cuadrúpedo | Ambusher | 1.62 | **Salida de Emergencia**: Cava, y lo que sale es fuego. | 3.22 | 1239 |
+| `demonio_bernes` | Lawinor, Boyero del Alud | Raid Boss Nv.51 | Hielo Oscuro | cuadrúpedo | Defensive Bruiser | 3.43 | **Rescate Imposible**: La montaña entera baja a buscarte. | 6.7 | 1748 |
+| `demonio_terrier` | Mordisk, Terrier Sin Correa | Comun Nv.18 | Sangre | cuadrúpedo | Swarm | 1.71 | **No Sueltes**: Muerde, y no hay manera de que abra la boca. | 2.94 | 1451 |
+| `demonio_labrador` | Fidel, Labrador del Dueño Muerto | Elite Nv.31 | Espectral / Pena | cuadrúpedo | Territorial Guard | 2.03 | **Lealtad Eterna**: Aúlla en la puerta hasta que se abre. | 4.1 | 1209 |
+| `demonio_toro` | Moloch, Toro de Bronce Ardiente | Raid Boss Nv.55 | Fuego Infernal | cuadrúpedo | Relentless Charger | 3.98 | **Horno de Bronce**: Abre el pecho y sale lo que lleva ardiendo siglos. | 8.1 | 1153 |
+| `demonio_bufalo` | Lodrak, Búfalo de la Ciénaga | Mini-Boss Nv.43 | Veneno | cuadrúpedo | Defensive Bruiser | 3.37 | **Marea de Lodo**: Pisa y la ciénaga reclama el terreno. | 6.2 | 1104 |
+| `demonio_higland` | Braemor, Vaca del Páramo Embrujado | Mini-Boss Nv.41 | Niebla | cuadrúpedo | Defensive Bruiser | 3.01 | **Bruma del Páramo**: Resopla y el páramo desaparece. | 6.27 | 1391 |
+| `demonio_ternero` | Becerrix, Ternero de Dos Cabezas | Comun Nv.26 | Carne Maldita | cuadrúpedo | Skirmisher | 2.31 | **Pasen y Vean**: Las dos bocas mugen notas distintas. | 3.79 | 1180 |
+| `demonio_gamo` | Palador, Gamo de las Astas de Ámbar | Elite Nv.35 | Ámbar | cuadrúpedo | Territorial Guard | 3.48 | **Prisión de Resina**: Las astas gotean y lo que tocan se queda. | 4.2 | 1246 |
+| `demonio_sika` | Yukiko, Sika del Templo Helado | Comun Nv.28 | Hielo Oscuro | cuadrúpedo | Kiter | 2.75 | **Nieve de Papel**: Caen farolillos y ninguno alumbra. | 3.43 | 1194 |
+| `demonio_percheron` | Panzeros, Percherón de Guerra | Raid Boss Nv.53 | Acero / Fuego | cuadrúpedo | Relentless Charger | 5.44 | **Carga de Asedio**: No esquiva murallas. | 8.37 | 1237 |
+| `demonio_poni` | Dulcinea, Poni de la Feria Quemada | Comun Nv.24 | Fuego Fatuo | cuadrúpedo | Trickster | 3.21 | **Última Vuelta**: El tiovivo arranca solo. | 3.61 | 1329 |
+| `demonio_potro` | Ícaro, Potro de Alas Prestadas | Elite Nv.36 | Tormenta | cuadrúpedo alado | Aerial Striker | 2.89 | **Caída Libre**: Se eleva, duda, y vuelve como un rayo. | 4.6 | 1430 |
+| `demonio_mula` | Terca, Mula del Último Peaje | Comun Nv.27 | Piedra | cuadrúpedo | Territorial Guard | 3.02 | **Aquí No Pasa Nadie**: Se planta, y el suelo con ella. | 5.3 | 1150 |
+| `demonio_carnero` | Arietor, Carnero Rompemundos | Mini-Boss Nv.45 | Piedra / Fuego | cuadrúpedo | Relentless Charger | 2.62 | **Ariete del Fin**: Baja la testa y no hay puerta que valga. | 5.64 | 1248 |
+| `demonio_cordero` | Inocencio, Cordero del Sacrificio | Comun Nv.17 | Sangre | cuadrúpedo | Swarm | 1.33 | **Altar Vacío**: Bala tres veces y el altar aparece. | 2.38 | 1295 |
+| `demonio_llama` | Escupitajo, Llama Literal | Elite Nv.32 | Fuego Infernal | cuadrúpedo | Kiter | 3.6 | **Escupitajo Ígneo**: Carga, apunta y no pide perdón. | 5.6 | 1319 |
+| `demonio_alpaca` | Nubelia, Alpaca de Lana Eterna | Comun Nv.22 | Pesadilla | cuadrúpedo | Spellcaster | 2.44 | **Abrazo de Lana**: Todo se vuelve blando. Demasiado. | 3.08 | 1271 |
+| `demonio_muflon` | Espiral, Muflón de los Ecos | Elite Nv.34 | Sonido | cuadrúpedo | Territorial Guard | 2.22 | **Eco Quebrado**: Un golpe seco que vuelve cinco veces. | 5.1 | 1214 |
+| `demonio_boer` | Agares, Cabra del Contrato | Elite Nv.33 | Infernal / Arcano | cuadrúpedo | Spellcaster | 3.03 | **Cláusula Final**: Lee en voz alta y el sello arde. | 4.59 | 1336 |
+| `demonio_mangalica` | Rizopork, Mangalica de las Brasas | Elite Nv.31 | Fuego Infernal | cuadrúpedo | Berserker | 2.16 | **Mecha Corta**: Chisporrotea, gruñe y revienta. | 3.12 | 1269 |
+| `demonio_vietnamita` | Tragón, Cerdo de la Panza Sin Fondo | Comun Nv.26 | Abisal | cuadrúpedo | Defensive Bruiser | 1.93 | **Hambre Sin Fondo**: Abre la boca y todo rueda hacia ella. | 2.8 | 995 |
+| `demonio_erizo` | Puntiagudo, Erizo de las Mil Agujas | Comun Nv.20 | Acero | cuadrúpedo | Defensive Bruiser | 1.39 | **Mil Agujas**: Se encoge. Mala señal. | 3.5 | 1072 |
+| `demonio_topo` | Subterro, Topo de la Mina Olvidada | Comun Nv.22 | Piedra | cuadrúpedo | Ambusher | 2.84 | **Derrumbe Dorado**: Da un zarpazo y la galería cede. | 3.08 | 1427 |
+| `demonio_liron` | Morfeo, Lirón del Sueño Pesado | Comun Nv.16 | Pesadilla | cuadrúpedo | Kiter | 2.71 | **Siesta Mortal**: Bosteza, y el que lo ve bosteza también. | 3.08 | 1603 |
+| `demonio_raton` | Pestilio, Ratón de la Plaga | Comun Nv.15 | Veneno | cuadrúpedo | Swarm | 1.21 | **Plaga**: Chilla, y contestan las paredes. | 2.38 | 1176 |
+| `demonio_musarana` | Taquicardia, Musaraña Eléctrica | Comun Nv.19 | Tormenta | cuadrúpedo | Skirmisher | 2.62 | **Taquicardia**: Mil latidos por minuto en todas direcciones. | 2.52 | 1428 |
+| `demonio_marta` | Sanguina, Marta de los Tejados | Comun Nv.25 | Sangre | cuadrúpedo alado | Ambusher | 1.72 | **Vuelo de Tejado**: Planea en silencio y cae con todo. | 3.08 | 1467 |
+| `demonio_turon` | Mefítico, Turón del Azufre | Comun Nv.24 | Azufre | cuadrúpedo | Kiter | 1.99 | **Nube de Azufre**: Levanta la cola. Corre. | 2.8 | 1429 |
+| `demonio_armino` | Regio, Armiño del Manto Real | Elite Nv.30 | Hielo Oscuro | cuadrúpedo | Spellcaster | 3.15 | **Decreto de Invierno**: Firma con la garra y nieva. | 3.22 | 1402 |
+| `demonio_castor` | Dentral, Castor del Dique de Huesos | Elite Nv.32 | Muerte | cuadrúpedo | Defensive Bruiser | 2.14 | **Dique Roto**: Da un coletazo y suelta lo que guardaba. | 3.64 | 1280 |
+| `demonio_coipu` | Fangor, Coipú de Colmillo Naranja | Comun Nv.21 | Veneno | cuadrúpedo | Berserker | 1.78 | **Vertido**: Abre el bidón que lleva dentro. | 3.22 | 969 |
+| `demonio_almizclera` | Niebluz, Rata de las Marismas | Comun Nv.20 | Fuego Fatuo | cuadrúpedo | Trickster | 1.77 | **Luz Engañosa**: Una lucecita, y luego el agua al cuello. | 2.52 | 1272 |
+| `demonio_hamster` | Ruedor, Hámster de la Rueda Eterna | Comun Nv.14 | Magma | cuadrúpedo | Swarm | 2.66 | **Rueda de Fuego**: Echa a rodar y deja surco. | 2.52 | 1244 |
+| `demonio_gigante` | Leporón, Conejo Gigante de las Pascuas Negras | Elite Nv.35 | Pesadilla | cuadrúpedo | Berserker | 4.64 | **Pascua Negra**: Los huevos se abren todos a la vez. | 4.7 | 1286 |
+| `demonio_buho` | Strixar, Búho del Tribunal Nocturno | Mini-Boss Nv.44 | Sombra | ave voladora | Aerial Striker | 2.37 | **Veredicto Nocturno**: Abre las alas y se apaga la luna. | 4.26 | 1115 |
+| `demonio_lechuza` | Velaria, Lechuza de la Cara Blanca | Elite Nv.33 | Espectral | ave voladora | Aerial Striker | 1.77 | **Siseo Blanco**: Un siseo que atraviesa las paredes. | 3.78 | 985 |
+| `demonio_busardo` | Carroñak, Busardo del Campo de Batalla | Comun Nv.29 | Muerte | ave voladora | Aerial Striker | 1.57 | **Banquete**: Baja en círculos. Nunca tiene prisa. | 3.5 | 1100 |
+| `demonio_halcon` | Fulgor, Halcón del Rayo Negro | Elite Nv.36 | Tormenta | ave voladora | Aerial Striker | 1.67 | **Picado de Rayo**: Se vuelve una línea entre el cielo y tú. | 3.78 | 1105 |
+| `demonio_milano` | Ascuar, Milano de Cola Ardiente | Elite Nv.32 | Fuego Infernal | ave voladora | Aerial Striker | 1.85 | **Lluvia de Ascuas**: Bate las alas y el cielo se pone a arder. | 3.36 | 1122 |
+| `demonio_ciguena` | Cunaria, Cigüeña de los No Nacidos | Elite Nv.34 | Pesadilla | ave voladora | Spellcaster | 2.86 | **Entrega Especial**: Suelta el hatillo. No lo abras. | 3.22 | 925 |
+| `demonio_garza` | Estigia, Garza del Río de los Muertos | Elite Nv.35 | Agua Maldita | ave voladora | Aerial Striker | 2.87 | **Pesca de Almas**: Clava el pico en la sombra de su presa. | 3.92 | 1004 |
+| `demonio_gaviota` | Salitrox, Gaviota del Barco Hundido | Comun Nv.23 | Agua Maldita | ave voladora | Swarm | 1.16 | **Grito del Naufragio**: Grita, y sube la marea. | 3.5 | 953 |
+| `demonio_martin` | Zafirón, Martín Pescador de Cristal | Comun Nv.22 | Arcano | ave voladora | Skirmisher | 1.04 | **Espejo Roto**: Atraviesa el aire y el aire se agrieta. | 3.64 | 824 |
+| `demonio_cuervo` | Corvax, Cuervo de las Dos Lenguas | Mini-Boss Nv.42 | Sombra | ave voladora | Trickster | 2.11 | **Parlamento Negro**: Cien cuervos contestan a la vez. | 3.85 | 1205 |
+| `demonio_urraca` | Brillantina, Urraca del Tesoro Maldito | Comun Nv.24 | Arcano | ave voladora | Trickster | 1.75 | **Botín**: Suelta el tesoro, afilado y a traición. | 2.59 | 1043 |
+| `demonio_paloma` | Plomiza, Paloma de la Paz Rota | Comun Nv.16 | Veneno | ave voladora | Swarm | 1.22 | **Bombardeo**: Lo de siempre, pero corrosivo. | 2.38 | 1120 |
+| `demonio_cisne` | Odilia, Cisne Negro del Lago Muerto | Raid Boss Nv.52 | Sombra / Agua | ave voladora | Aerial Striker | 3.22 | **Último Acto**: El lago se abre y empieza la música. | 4.93 | 1258 |
+| `demonio_carpintero` | Tictac, Carpintero de Ataúdes | Comun Nv.21 | Muerte | ave voladora | Skirmisher | 1.17 | **Clavar la Tapa**: Toc, toc, toc. Listo. | 3.5 | 1056 |
+| `demonio_murcielago` | Noctifer, Murciélago Primordial | Raid Boss Nv.54 | Sangre / Sombra | murciélago | Aerial Striker | 2.16 | **Eclipse de Sangre**: Se envuelve en sus alas y las abre de golpe. | 5.64 | 901 |
+| `demonio_gallo` | Basilor, Gallo que Canta de Noche | Elite Nv.33 | Piedra / Veneno | ave de corral alada | Territorial Guard | 1.68 | **Tercer Canto**: Canta, y lo que lo oye se vuelve piedra. | 3.78 | 1073 |
+| `demonio_gallina` | Clueca, Gallina de los Huevos Podridos | Comun Nv.17 | Veneno | ave de corral | Swarm | 1.08 | **Puesta Explosiva**: Cacarea y se aparta. Tú no. | 3.22 | 966 |
+| `demonio_pavo` | Gluton, Pavo de la Cena Final | Elite Nv.31 | Fuego Infernal | ave de corral | Berserker | 1.7 | **Cena Final**: La mesa está puesta y tú eres el plato. | 3.32 | 1100 |
+| `demonio_oca` | Capitolina, Oca de los Tres Cuellos | Mini-Boss Nv.41 | Sonido | ave de corral alada | Territorial Guard | 2.09 | **Triple Graznido**: Tres gargantas, tres tonos, ningún superviviente. | 4.76 | 1303 |
+| `demonio_pato` | Chapoteo, Pato de la Charca Ácida | Comun Nv.15 | Veneno | ave de corral | Kiter | 1.28 | **Cuac**: No hace falta decir más. | 3.08 | 743 |
+| `demonio_pintada` | Lunares, Pintada de los Mil Ojos | Comun Nv.25 | Pesadilla | ave de corral alada | Spellcaster | 1.24 | **Mil Miradas**: Todos los lunares se abren. | 3.5 | 1104 |
+| `demonio_urogallo` | Tamboril, Urogallo del Bosque Quemado | Elite Nv.32 | Fuego Infernal | ave de corral | Territorial Guard | 1.8 | **Cortejo de Cenizas**: Abre la cola y el bosque vuelve a arder. | 3.8 | 1158 |
+| `demonio_lagarto` | Escoriax, Lagarto de la Fragua | Elite Nv.34 | Magma | reptil | Berserker | 1.05 | **Aliento de Fragua**: Traga brasas y devuelve metal. | 3.78 | 1281 |
+| `demonio_vibora` | Aspidra, Víbora de Tres Cabezas | Raid Boss Nv.53 | Veneno | serpiente | Ambusher | 3 | **Letanía Venenosa**: Las tres cabezas escupen a la vez. | 4.06 | 1590 |
+| `demonio_culebra` | Nidhal, Culebra de las Raíces | Mini-Boss Nv.43 | Naturaleza Corrupta | serpiente | Ambusher | 2.2 | **Raíces del Fin**: Tira de una raíz y tiembla el mundo. | 3.22 | 1184 |
+| `demonio_rana` | Croacor, Sapo Rey del Lodazal | Mini-Boss Nv.42 | Agua Maldita | anfibio | Defensive Bruiser | 1.98 | **Salto del Rey**: Cae, y el lodazal salta con él. | 3.8 | 715 |
+| `demonio_ranita` | Toxina, Ranita de Neón | Comun Nv.22 | Veneno | anfibio | Skirmisher | 1.11 | **Sudor de Neón**: Brilla. No la toques. | 3.36 | 632 |
+| `demonio_salamandra` | Ígnea, Salamandra del Primer Fuego | Elite Nv.35 | Fuego Infernal | anfibio | Spellcaster | 0.83 | **Primer Fuego**: Recuerda cómo se encendió el mundo. | 3.08 | 737 |
+| `demonio_caracol` | Catacumbo, Caracol del Mausoleo | Elite Nv.30 | Muerte / Piedra | molusco | Defensive Bruiser | 1.29 | **Mausoleo**: La concha se abre y salen los de dentro. | 2.84 | 814 |
+| `demonio_babosa` | Viscera, Babosa Devoradora | Comun Nv.19 | Carne Maldita | molusco | Relentless Charger | 0.72 | **Rastro Hambriento**: La baba también tiene hambre. | 3.22 | 831 |

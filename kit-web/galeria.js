@@ -5,9 +5,10 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { loadCatalog } from './enemigos.js';
 
 const $ = (id) => document.getElementById(id), stage = $('stage'), say = (t) => { $('note').textContent = t; $('note').hidden = !t; };
-const CLASES = [['', 'Todos'], ['realista', 'Realistas'], ['juvenil', 'Juveniles'], ['demonio', 'Demonios']];
-const GESTO = { Idle: 'Quieto', Walk: 'Andar', Run: 'Correr', Attack: 'Atacar', Hit: 'Recibir golpe', Death: 'Morir', SpecialSkill: 'Habilidad', JumpBite: 'Salto con mordisco', StunCombo: 'Combo', Whirlwind: 'Torbellino' }, BUCLE = ['Idle', 'Walk', 'Run'];
+const CLASES = [['', 'Todos'], ['realista', 'Realistas'], ['juvenil', 'Juveniles'], ['demonio', 'Demonios'], ['pisable', 'Pisables']], es = (e, c) => !c || e.clase === c || (c === 'pisable' && !!e.pisable);
+const GESTO = { Idle: 'Quieto', Walk: 'Andar', Run: 'Correr', Attack: 'Atacar', Hit: 'Recibir golpe', Death: 'Morir', Stomped: 'Pisotón', SpecialSkill: 'Habilidad', JumpBite: 'Salto con mordisco', StunCombo: 'Combo', Whirlwind: 'Torbellino' }, BUCLE = ['Idle', 'Walk', 'Run'];
 const RANGO = { Comun: 'Común', Elite: 'Élite', 'Mini-Boss': 'Minijefe', 'Raid Boss': 'Jefe' }, rango = (e) => RANGO[e.rango] ?? e.rango;
+const ELEM = { physical: 'Físico', fire: 'Fuego', ice: 'Hielo', lightning: 'Rayo', shadow: 'Sombra' }, elem = (e) => ELEM[e.elemento] ?? e.elemento;
 const plano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 async function start() {
@@ -23,7 +24,7 @@ async function start() {
   let clase = new URLSearchParams(location.search).get('clase') ?? '', actual = null, pide = 0;
   const marca = (n) => $('anims').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.a === n)));
   const pinta = () => {
-    const q = plano($('busca').value), l = catalog.enemies.filter((e) => (!clase || e.clase === clase) && plano(`${e.nombre} ${e.elemento} ${rango(e)} ${e.animal ?? ''}`).includes(q));
+    const q = plano($('busca').value), l = catalog.enemies.filter((e) => es(e, clase) && plano(`${e.nombre} ${elem(e)} ${rango(e)} ${e.animal ?? ''}`).includes(q));
     $('clases').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === clase)));
     $('lista').replaceChildren(...l.map((e) => { const li = document.createElement('li'), b = document.createElement('button'), i = new Image(), s = document.createElement('span'); i.loading = 'lazy'; i.alt = ''; i.src = e.archivos.foto; s.textContent = e.nombre.split(',')[0]; b.append(i, s); b.dataset.id = e.id; b.setAttribute('aria-pressed', String(actual?.info.id === e.id)); b.onclick = () => abre(e.id); li.append(b); return li; }));
     if (!l.length) { const li = document.createElement('li'); li.textContent = 'Ninguno coincide. Prueba con otra palabra.'; $('lista').append(li); }
@@ -34,13 +35,13 @@ async function start() {
     if (turno !== pide) return; say('');
     actual?.e.dispose(); const e = kind.spawn(); e.forced = 0; e.update(0, camera); e.root.traverse((m) => { if (m.isMesh) { m.castShadow = !/fuego/.test(m.name); } }); scene.add(e.root); actual = { e, info };
     const k = Math.max(h.alto, Math.hypot(h.ancho, h.fondo) * 0.8); controls.target.set(0, h.alto * 0.48, 0); camera.position.set(k * 1.3, h.alto * 0.48 + k * 0.4, k * 2);
-    $('ficha').hidden = false; $('nombre').textContent = info.nombre; $('datos').textContent = `${info.titulo ? info.titulo + '. ' : ''}${rango(info)} · ${info.elemento} · ${h.alto} m de alto`; $('skill').textContent = `${info.habilidad.nombre}: ${info.habilidad.descripcion}`;
+    $('ficha').hidden = false; $('nombre').textContent = info.nombre; $('datos').textContent = `${info.titulo ? info.titulo + '. ' : ''}${rango(info)} · ${elem(info)} · ${h.alto} m de alto${info.pisable ? ` · se vence con ${info.pisable.golpes} ${info.pisable.golpes > 1 ? 'pisotones' : 'pisotón'}` : ''}`; $('skill').textContent = `${info.habilidad.nombre}: ${info.habilidad.descripcion}`;
     $('anims').replaceChildren(...info.animaciones.map((a) => { const b = document.createElement('button'); b.textContent = GESTO[a] ?? a; b.dataset.a = a; b.onclick = () => { e.play(a, BUCLE.includes(a) ? {} : { once: true, then: a === 'Death' ? null : 'Idle' }); marca(a); }; return b; })); marca('Idle');
     [['d1', 'medio', 'Medio', 0], ['d2', 'movil', 'Móvil', 1]].forEach(([d, f, t, i]) => { $(d).href = info.archivos[f]; $(d).textContent = `Descargar ${t} (${info.archivos.kb[i]} KB)`; });
     $('lista').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
   };
-  $('clases').append(...CLASES.map(([c, t]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.c = c; b.textContent = `${t} ${catalog.enemies.filter((e) => !c || e.clase === c).length}`; b.onclick = () => { clase = c; pinta(); }; return b; }));
-  $('busca').oninput = pinta; pinta(); abre(new URLSearchParams(location.search).get('id') ?? catalog.enemies.find((e) => !clase || e.clase === clase).id);
+  $('clases').append(...CLASES.map(([c, t]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.c = c; b.textContent = `${t} ${catalog.enemies.filter((e) => es(e, c)).length}`; b.onclick = () => { clase = c; pinta(); }; return b; }));
+  $('busca').oninput = pinta; pinta(); abre(new URLSearchParams(location.search).get('id') ?? catalog.enemies.find((e) => es(e, clase)).id);
   let last = performance.now();
   renderer.setAnimationLoop(() => { const now = performance.now(), dt = Math.min((now - last) / 1000, 0.1); last = now; if (actual) { const antes = actual.e.clip; actual.e.update(dt, camera); if (actual.e.clip !== antes) marca(actual.e.clip); } controls.update(); renderer.render(scene, camera); });
 }

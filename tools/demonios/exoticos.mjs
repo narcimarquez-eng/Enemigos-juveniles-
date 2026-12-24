@@ -37,7 +37,7 @@ export class TallerExotico extends Taller {
     } else geo = orig.parts[0].geo;
     geo.computeBoundingBox(); const b = geo.boundingBox, a = orig.anchors, largo = b.max.x - b.min.x, y0 = b.min.y;
     const cab = orig.parts.find((p) => p.part === 'head') ?? orig.parts[0], ojo = a.eyes ? [...a.eyes[1], 0.002] : a.eyeRight ? [...a.eyeRight, orig.span * 0.05] : ojosDe([{ geo: cab.geo, piv: cab === orig.parts[0] ? [0, 0, 0] : lista(cab.pivot) }], orig.span);
-    const w = ojo[2] + ojo[3] * 0.5, A = { skin: trozos ? trozos.length : a.skin, eyes: [[ojo[0], ojo[1], ojo[2]], [ojo[0], ojo[1], -ojo[2]]], ears: a.ears ?? [], exotico: orig.kind, radioOjo: ojo[3] * ({ reptile: 0.55, amphibian: 0.7 }[orig.kind] ?? 1) };
+    const w = ojo[2] + ojo[3] * 0.5, A = { skin: trozos ? trozos.length : a.skin, eyes: [[ojo[0], ojo[1], ojo[2]], [ojo[0], ojo[1], -ojo[2]]], ears: a.ears ?? [], exotico: orig.kind, radioOjo: ojo[3] * ({ reptile: 0.3, amphibian: 0.5 }[orig.kind] ?? 1) };
     const cuerpo = orig.parts.find((p) => p.part === 'body').geo; cuerpo.computeBoundingBox(); const cb = cuerpo.boundingBox, cl = cb.max.x - cb.min.x; let H, cy = 0;
     if (ave) {
       const n = V(...a.beak), t = V(ojo[0] - w * 0.3, ojo[1], 0), d = n.distanceTo(t); H = cl * 0.9; n.sub(t).multiplyScalar(Math.min(1, (w * 3) / d)).add(t); const pie = orig.parts.find((p) => p.part === 'feet').geo; pie.computeBoundingBox();
@@ -57,7 +57,8 @@ export class TallerExotico extends Taller {
     else { const n0 = A.neck[0], n1 = A.head[0]; this.wc = this.piv.map((p) => (Math.abs(p.z) > H * 0.45 && !a.eyes ? 0 : ss(p.x, n0 - H * 0.15, lerp(n0, n1, 0.8)))); }
   }
   pose(act, t, v = 0) {
-    const [modo, incl] = act.split(':'), p = this.mueve(modo, v)({ seconds: t }), B = new T.Matrix4(); let M;
+    const [modo, incl] = act.split(':'); if (this.orig.anchors.snout && modo !== 'hop') t = 0.6 + 0.3 * Math.sin(t * 1.745); // en reposo las ranas darían un salto suelto
+    const p = this.mueve(modo, v)({ seconds: t }), B = new T.Matrix4(); let M;
     if (this.vuela) { const e = incl === undefined ? 0.5 : +incl, alto = -this.y0 + this.H * 0.45 + this.H * 0.05 * Math.sin(t * 3.49); B.makeRotationZ(e).setPosition(0, alto, 0); this.extra = e;
     } else { const f = Taller.anima.orient(this.marco, p.up, p.forward, p.bank ?? 0, p.pitch ?? 0); B.makeBasis(f.forward, f.up, f.across).setPosition(this.orig.kind === 'amphibian' ? 0 : p.position.x - v * t, p.position.y, this.orig.kind === 'amphibian' ? 0 : p.position.z); }
     if (this.trozos) M = this.trozos.map(({ p: q, l, piv }) => { const r = new T.Matrix4().makeTranslation(piv.clone().negate()); let X = p.transforms[q.part];

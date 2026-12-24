@@ -1,15 +1,15 @@
 # Instrucciones para una IA: elegir enemigos y ponerlos en un juego web
 
-Esta carpeta tiene **166 enemigos 3D listos para Three.js** (70 realistas, 70 juveniles y 26 demonios salidos de animales), con esqueleto, animaciones y una habilidad especial con partículas. No hace falta generar ni modelar nada: elige, copia y usa.
+Esta carpeta tiene **300 enemigos 3D listos para Three.js** (100 realistas, 100 juveniles y 100 demonios salidos de animales), con esqueleto, animaciones y una habilidad especial con partículas. No hace falta generar ni modelar nada: elige, copia y usa.
 
 ## 1. Qué hay
 
 | Archivo | Para qué |
 |---|---|
-| `fotos/hoja_realistas.jpg`, `fotos/hoja_juveniles.jpg`, `fotos/hoja_demonios.jpg` | Los 166 de un vistazo, con su `id` (en la hoja de demonios va sin el prefijo: `lobo` es `demonio_lobo`). **Empieza por aquí** si puedes ver imágenes |
+| `fotos/hoja_realistas.jpg`, `fotos/hoja_juveniles.jpg`, `fotos/hoja_demonios.jpg` | Los 300 de un vistazo, con su `id` (en la hoja de demonios va sin el prefijo: `lobo` es `demonio_lobo`). **Empieza por aquí** si puedes ver imágenes |
 | `fotos/habilidades_realistas.jpg`, `fotos/habilidades_juveniles.jpg`, `fotos/habilidades_demonios.jpg` | La habilidad especial de cada uno en pleno efecto |
 | `fotos/<id>.jpg` | Foto de cada enemigo, hecha con el modelo Medio que usarás |
-| `CATALOGO.md` | Tabla legible de los 166 |
+| `CATALOGO.md` | Tabla legible de los 300 |
 | `catalogo.json` | Ficha completa de cada uno: medidas, stats, animaciones, archivos y habilidad |
 | `glb/<id>_LOD1.glb` | Modelo Medio, unos 10.000 triángulos (hasta 18.000 en algún demonio). Realistas y demonios llevan texturas de color y relieve |
 | `glb/<id>_LOD2.glb` | Modelo Móvil, de 2.300 a 5.000 triángulos |
@@ -23,9 +23,10 @@ Esta carpeta tiene **166 enemigos 3D listos para Three.js** (70 realistas, 70 ju
 Mira primero las hojas de fotos y luego confirma los datos en `catalogo.json`. Criterios:
 
 1. **Un solo estilo por juego.** No mezcles `realista` y `juvenil` salvo que lo pida la persona: el acabado y las proporciones no casan. Los `demonio` sí combinan con los `realista`: son animales corrompidos y comparten escala de stats. En su ficha, `animal` dice de cuál salen, por si el juego tiene ese mismo animal en versión normal.
+   **¿Es un juego de plataformas?** Elige entre los 30 juveniles con `pisable` en su ficha: están hechos para saltarles encima (sección 5).
 2. **Encaje con el mundo**: `elemento`, bioma y tono de la partida.
 3. **Papeles distintos**, no diez variantes del mismo. Una base que funciona: 3 o 4 comunes, 1 a distancia, 1 rápido, 1 tanque, 1 o 2 minijefes y 1 jefe. Los rangos de menor a mayor: `Comun`, `Elite`, `Mini-Boss` y `Raid Boss` (en juveniles `Común`, `Élite`, `Minijefe` y `Jefe`). Usa `rango`, `comportamiento`, `stats` y `medidasM`.
-4. **Siluetas distintas**: que se reconozcan de lejos. Combina bípedos, cuadrúpedos, voladores y tamaños.
+4. **Siluetas distintas**: que se reconozcan de lejos. Combina bípedos, cuadrúpedos, voladores y tamaños. Las 14 aves y el murciélago con `vuela: true` van siempre por el aire.
 5. **Habilidades distintas**: compara `habilidad.capas` y `alcanceVisualM` para no repetir el mismo efecto.
 6. **Peso**: cada enemigo descarga sus dos GLB (`archivos.kb`). Para la primera pantalla, mejor entre 6 y 10 enemigos.
 
@@ -69,6 +70,7 @@ Las escenas necesitan luz: al menos una `DirectionalLight` y un entorno (`RoomEn
 | `Hit` | Recibe daño | `once`, `then: 'Idle'` |
 | `Death` | Muere | `{ once: true }`, sin `then`: se queda en el suelo |
 | `SpecialSkill` | Habilidad con partículas | `once`, `then: 'Idle'` |
+| `Stomped` | Lo pisan, **solo juveniles pisables** | con `e.stomp()`, no a mano |
 | `JumpBite`, `StunCombo`, `Whirlwind` | Ataques extra, **solo realistas** | `once`, `then: 'Idle'` |
 
 `e.duration` da los segundos de la animación actual. Pedir una que no existe lanza un error: consulta `animaciones` en la ficha.
@@ -124,17 +126,43 @@ catalog.get('hrodulf').habilidad.capas = [
 
 Pon el golpe fuerte a partir de `t = 0.42`, no pases de 5 capas y mantén `n` por debajo de 400 en partículas y de 30 en objetos. Para usar un efecto suelto (trampas, hechizos del jugador), mira la cabecera de `efectos.js`.
 
-## 5. Cuidado con esto
+## 5. Juegos de plataformas: enemigos pisables
+
+30 juveniles llevan `pisable` en su ficha. Son bajos, anchos y sin pinchos por arriba:
+
+| Campo | Qué es |
+|---|---|
+| `golpes` | Pisotones que aguanta (de 1 a 3) |
+| `reboteMs` | Velocidad vertical con la que sale el jugador, en m/s, pensada para una gravedad de unos 20 m/s² |
+| `efecto` | `aplasta`, `caparazon` (se esconde), `trampolin` (rebote alto), `rompe` o `estalla` |
+| `alturaM`, `radioM` | Dónde se le pisa: altura de la coronilla y radio útil |
+
+```js
+const pisables = catalog.enemies.filter((x) => x.pisable);
+
+// En cada fotograma, después de mover al jugador. `feet` son sus pies en el mundo.
+if (e.stompedBy(feet, player.velocityY)) {        // cae sobre él, no lo toca de lado
+  const { rebound, defeated } = e.stomp();        // anima el pisotón y cuenta los golpes
+  player.velocityY = rebound;                     // ¡no olvides el rebote!
+  if (defeated) setTimeout(() => e.dispose(), 900); // se queda aplastado hasta que lo quitas
+}
+```
+
+Comprueba el pisotón **antes** que el daño por contacto: si se cumple, en ese fotograma el jugador no recibe daño. Mientras `e.squashed` sea verdadero, el enemigo ya está vencido: no lo muevas ni dejes que haga daño. Para jugadores que se mueven muy rápido, sube el tercer parámetro de `stompedBy` (el radio del jugador, 0.25 m de serie).
+
+Reparte los efectos por el nivel: `trampolin` para llegar a sitios altos, `aplasta` para los comunes, y `rompe` o `caparazon` con varios golpes para los que cierran el paso. Los otros 70 juveniles no tienen `pisable`: atácalos de otra forma.
+
+## 6. Cuidado con esto
 
 - **Las stats no son comparables entre clases.** Los realistas y los demonios usan números de RPG (miles de puntos de vida) y los juveniles, escala de acción (vida en cientos, daño en corazones). Ajústalas al juego: no se han equilibrado jugando.
 - `cuerpo` y `movimiento` son orientativos (la naga `ishara` figura como bípeda): manda la foto.
 - Las partículas brillan sumando luz: sobre fondos muy claros casi no se ven. Mejor escenarios medios u oscuros.
 - No clones `kind.files` ni `e.root` a mano: usa `spawn()`, que duplica bien el esqueleto.
-- No cargues todos a la vez: son unos 160 MB. Un realista o un demonio pesa entre 1 y 1,9 MB sumando sus dos versiones; un juvenil, medio.
+- No cargues todos a la vez: son unos 300 MB. Un realista o un demonio pesa entre 0,6 y 1,9 MB sumando sus dos versiones; un juvenil, medio.
 - Los demonios parten de los animales de animaJS (MIT): si los usas, incluye `LICENCIA-animaJS.txt` en los créditos del juego.
 - El modelo Alto (20.000 triángulos) no está aquí. Se descarga desde las apps: [realistas](https://narcimarquez-eng.github.io/Enemigo-rpg/) y [juveniles](https://narcimarquez-eng.github.io/Enemigos-juveniles-/), en "Versión para juegos (.GLB)".
 
-## 6. Antes de dar el trabajo por hecho
+## 7. Antes de dar el trabajo por hecho
 
 1. Abre el juego en un navegador y mira que no haya errores en la consola.
 2. Comprueba cada enemigo elegido caminando, atacando, usando `SpecialSkill` (con partículas) y muriendo.

@@ -10,7 +10,8 @@
 //   e.dispose();                                      // al quitarlo de la escena
 //
 // Animaciones de todos: Idle, Walk, Attack, Hit, Death, SpecialSkill.
-// Los realistas añaden JumpBite, StunCombo y Whirlwind; los demonios, Run.
+// Los realistas añaden JumpBite, StunCombo y Whirlwind; los demonios, Run; los juveniles
+// pisables, Stomped (para plataformas: mira stompedBy y stomp más abajo).
 //
 // Todas las copias de un enemigo comparten malla y texturas. De cerca se ve la versión
 // Medio (LOD1) y de lejos la Móvil (LOD2); al cambiar, la animación sigue por donde iba.
@@ -58,7 +59,7 @@ export async function loadEnemy(path, { far = 9, levels = ['_LOD1.glb', '_LOD2.g
   return { ...kind, spawn: () => new Enemy(kind) };
 }
 
-const here = new THREE.Vector3(), eye = new THREE.Vector3();
+const here = new THREE.Vector3(), eye = new THREE.Vector3(), size = new THREE.Vector3();
 
 class Enemy {
   constructor(kind) {
@@ -75,6 +76,7 @@ class Enemy {
     this.time = Math.random() * 2; // para que un grupo no se mueva a la vez
     this.once = false;
     this.next = null;
+    this.stomps = 0; // pisotones recibidos
     this.setLevel(this.files.length - 1);
   }
 
@@ -110,6 +112,28 @@ class Enemy {
       if (!this.hitDone && u >= SKILL_HIT) { this.hitDone = true; this.onHit?.(this); }
     }
     if (this.once && this.next && this.time >= this.duration - 0.18) this.play(this.next);
+  }
+
+  /**
+   * ¿El jugador le está cayendo encima? `feet` es la posición de sus pies en el mundo (THREE.Vector3),
+   * `velocityY` su velocidad vertical (negativa al caer) y `radius` lo ancho que es. Solo para `info.pisable`.
+   */
+  stompedBy(feet, velocityY, radius = 0.25) {
+    const p = this.kind.info?.pisable;
+    if (!p || velocityY >= 0 || this.squashed || this.clip === 'Death' || (this.clip === 'Stomped' && this.time < 0.2)) return false;
+    this.root.getWorldPosition(here); const s = this.root.getWorldScale(size), top = here.y + p.alturaM * s.y;
+    // Vale desde la mitad del cuerpo hacia arriba: así no se escapa ninguno en una caída rápida
+    return feet.y <= top + 0.05 && feet.y >= top - p.alturaM * s.y * 0.5 && Math.hypot(feet.x - here.x, feet.z - here.z) <= p.radioM * s.x + radius;
+  }
+
+  /** Lo pisa. Devuelve `{ rebound, defeated }`: la velocidad vertical para el jugador (m/s) y si ha caído. */
+  stomp() {
+    const p = this.kind.info?.pisable;
+    if (!p) throw new Error('Este enemigo no es pisable');
+    const defeated = ++this.stomps >= p.golpes;
+    this.squashed = defeated; // vencido: se queda aplastado hasta que lo quites con dispose()
+    this.play('Stomped', { once: true, then: defeated ? null : 'Idle' });
+    return { rebound: p.reboteMs, defeated };
   }
 
   /** Los efectos se reutilizan entre copias: crearlos es lo caro, moverlos no. */

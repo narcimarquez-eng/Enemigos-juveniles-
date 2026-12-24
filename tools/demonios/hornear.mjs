@@ -212,7 +212,7 @@ for (const id of cuales ? cuales.split(',') : Object.keys(DEMONIOS)) {
     for (const [clip, fr] of Object.entries(mov)) {
       const an = doc.createAnimation(clip), ti = acc('SCALAR', new Float32Array(fr.map((f) => f[0]))), dur = fr.at(-1)[0], p = V(), q = new T.Quaternion(), s = V(), X = new T.Matrix4(), jp = t.piv.reduce((mj, a, i) => (a.distanceTo(V(...t.m.anchors.chest)) < t.piv[mj].distanceTo(V(...t.m.anchors.chest)) ? i : mj), 0);
       const extra = fr.map(([tt, M]) => { const out = []; for (const h of e.huesos) { const pa = h.parte ? out[h.padre - t.n] : M[jp], an2 = aleteo(clip, tt / dur, dur, h.parte), ej = V(1, 0, 0), c0 = h.piv.clone(); out.push(pa.clone().multiply(new T.Matrix4().makeTranslation(c0)).multiply(new T.Matrix4().makeRotationAxis(ej, h.s * an2)).multiply(new T.Matrix4().makeTranslation(c0.clone().negate()))); } return out; });
-      if (['Death', 'Attack', 'SpecialSkill'].includes(clip)) fr.forEach((f, k) => { // cuernos, alas y cabezas de más no atraviesan el suelo
+      if ((t.ave && !t.vuela) || ['Death', 'Attack', 'SpecialSkill'].includes(clip)) fr.forEach((f, k) => { // cuernos, alas y cabezas de más no atraviesan el suelo
         let mn = 1e9; for (const m of [e.m, e.alas]) for (let i = 0; i < m.n; i += 3) { let y = 0, sw = 0; p.fromArray(m.pos, i * 3); for (let c = 0; c < 4; c++) { const w = m.w[i * 4 + c], j = m.j[i * 4 + c]; if (w) { sw += w; y += w * s.copy(p).applyMatrix4(j < t.n ? f[1][j] : extra[k][j - t.n]).y; } } mn = Math.min(mn, y / (sw || 1)); }
         if (mn < 0) { const U = new T.Matrix4().makeTranslation(0, -mn, 0); f[1] = f[1].map((M) => U.clone().multiply(M)); extra[k] = extra[k].map((M) => U.clone().multiply(M)); } });
       for (let i = 0; i < rep.length; i++) {

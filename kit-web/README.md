@@ -1,9 +1,9 @@
 # Kit web de enemigos
 
-166 enemigos para juegos con Three.js: 70 realistas, 70 juveniles y 26 demonios, con animaciones, dos niveles de detalle y habilidades con partículas.
+300 enemigos para juegos con Three.js: 100 realistas, 100 juveniles (30 de ellos pisables, para plataformas) y 100 demonios, con animaciones, dos niveles de detalle y habilidades con partículas.
 
 - **Elegir y usar:** [`AGENTS.md`](AGENTS.md) (sirve igual para personas y para una IA).
-- **Ver los 166:** [`CATALOGO.md`](CATALOGO.md) o la [galería 3D](https://narcimarquez-eng.github.io/Enemigos-juveniles-/kit-web/galeria.html).
+- **Ver los 300:** [`CATALOGO.md`](CATALOGO.md) o la [galería 3D](https://narcimarquez-eng.github.io/Enemigos-juveniles-/kit-web/galeria.html).
 - **Probar:** `npx vite kit-web` desde la raíz del repositorio, o la [versión en línea](https://narcimarquez-eng.github.io/Enemigos-juveniles-/kit-web/).
 
 Los demonios se han creado a partir de los animales de [animaJS](https://github.com/maxliebscher/animaJS) (licencia MIT, en `LICENCIA-animaJS.txt`). Cómo se generan: [`tools/demonios`](../tools/demonios/LEEME.md).
