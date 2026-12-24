@@ -12,6 +12,9 @@ import {
   WeaponType,
 } from '../types/enemy';
 
+import { JUVENILE_CREW_LIST } from './juvenileCrew';
+import { JUVENILE_HORDE_LIST } from './juvenileHorde';
+import { JUVENILE_SKILLS } from './juvenileSkills';
 import { MORE_CREATURE_LIST } from './moreCreatures';
 
 export type ParametricBodyStyle =
@@ -1383,7 +1386,86 @@ export const EXTRA_CREATURE_LIST: ParametricCreatureSpec[] = [
   },
 ];
 
+/** Criaturas V2 de piel continua: el modelo sale de `engine/juvenileSculpts`; body/head/accessory no se usan. */
+export const SCULPTED_CREATURE_LIST: ParametricCreatureSpec[] = [
+  {
+    archetype: 'brasko_v2',
+    name: 'Brasko, Dragonzuelo de Brasa (V2)',
+    category: 'juvenil',
+    rank: 'Élite',
+    body: 'chubby_biped',
+    head: 'dragon_knight',
+    accessory: 'none',
+    motion: 'bounce',
+    wingStyle: 'cute',
+    element: 'fire',
+    primaryColor: '#e8502a',
+    secondaryColor: '#ffe3b3',
+    accentColor: '#12a594',
+    scale: 1.1,
+    weapon: 'none',
+    hasShield: false,
+    hasCrest: true,
+    hasWings: false,
+    hasTail: true,
+    corruption: 0,
+    hp: 185,
+    speed: 5.4,
+    defense: 12,
+    poise: 38,
+    cadence: 1.3,
+    loot: 'red_rupee',
+    patrol: 'wander',
+    style: 'aggressive',
+    preferredRange: 2.4,
+    parry: 'counter',
+    attacks: [
+      { name: 'Zarpazo Chispeante', pattern: 'melee_arc', dmg: 1.5, range: 2.6, arc: 130, windup: 0.45, cd: 1.6, status: 'burn' },
+      { name: 'Escupitajo de Brasa', pattern: 'projectile', dmg: 1.5, range: 8.5, arc: 30, windup: 0.6, cd: 2.8, status: 'burn' },
+    ],
+  },
+  {
+    archetype: 'musgo_v2',
+    name: 'Musgo, Gruñón del Bosque (V2)',
+    category: 'juvenil',
+    rank: 'Minijefe',
+    body: 'chubby_biped',
+    head: 'dragon_knight',
+    accessory: 'none',
+    motion: 'heavy',
+    wingStyle: 'cute',
+    element: 'physical',
+    primaryColor: '#5f9e3f',
+    secondaryColor: '#e2b98c',
+    accentColor: '#e0413a',
+    scale: 1.25,
+    weapon: 'none',
+    hasShield: false,
+    hasCrest: true,
+    hasWings: false,
+    hasTail: false,
+    corruption: 0,
+    hp: 340,
+    speed: 3.1,
+    defense: 24,
+    poise: 78,
+    cadence: 0.85,
+    loot: 'ancient_core',
+    patrol: 'guard',
+    style: 'defensive',
+    preferredRange: 2.6,
+    parry: 'stagger',
+    attacks: [
+      { name: 'Puñetazo de Raíz', pattern: 'melee_arc', dmg: 2.5, range: 3.0, arc: 120, windup: 0.8, cd: 2.4, status: 'heavy_knockback' },
+      { name: 'Pisotón de Esporas', pattern: 'radial_aoe', dmg: 2.0, range: 4.2, arc: 360, windup: 1.0, cd: 4.6, status: 'none' },
+    ],
+  },
+];
+
 export const ALL_EXTRA_CREATURES: ParametricCreatureSpec[] = [
+  ...SCULPTED_CREATURE_LIST,
+  ...JUVENILE_CREW_LIST,
+  ...JUVENILE_HORDE_LIST,
   ...EXTRA_CREATURE_LIST,
   ...MORE_CREATURE_LIST,
 ];
@@ -1418,6 +1500,17 @@ function buildAffinities(el: ElementType, cat: CreatureCategory): EnemyConfig['s
   return base;
 }
 
+/** La habilidad especial, como un ataque más del enemigo (vacío si no tiene). */
+export function skillAttacks(arch: EnemyArchetype, element: ElementType): EnemyConfig['attacks'] {
+  const k = JUVENILE_SKILLS[arch];
+  if (!k) return [];
+  const h = k.hit;
+  return [{
+    id: `atk-${arch}-sp`, name: k.name, skill: arch, pattern: h.pattern, damageHearts: h.dmg, range: h.range,
+    arcDegrees: h.arc, windupSec: h.windup, cooldownSec: 7.5, element, statusEffect: h.status,
+  }];
+}
+
 export const EXTRA_PRESETS: EnemyConfig[] = ALL_EXTRA_CREATURES.map((s) => ({
   id: `preset-${s.archetype}`,
   name: s.name,
@@ -1445,7 +1538,7 @@ export const EXTRA_PRESETS: EnemyConfig[] = ALL_EXTRA_CREATURES.map((s) => ({
     lootDrop: s.loot,
     affinities: buildAffinities(s.element, s.category),
   },
-  attacks: s.attacks.map((a, idx) => ({
+  attacks: [...s.attacks.map((a, idx) => ({
     id: `atk-${s.archetype}-${idx + 1}`,
     name: a.name,
     pattern: a.pattern,
@@ -1456,7 +1549,7 @@ export const EXTRA_PRESETS: EnemyConfig[] = ALL_EXTRA_CREATURES.map((s) => ({
     cooldownSec: a.cd,
     element: s.element,
     statusEffect: a.status,
-  })),
+  })), ...skillAttacks(s.archetype, s.element)],
   ai: {
     patrolPattern: s.patrol,
     detectionRadius: s.rank === 'Jefe' ? 12.0 : s.rank === 'Minijefe' ? 10.2 : 9.0,

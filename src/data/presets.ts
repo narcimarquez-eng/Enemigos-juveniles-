@@ -12,7 +12,7 @@ import {
   StatusEffect,
   WeaponType,
 } from '../types/enemy';
-import {
+import { skillAttacks,
   EXTRA_ARCHETYPE_LABELS,
   EXTRA_CREATURE_SPECS,
   EXTRA_PRESETS,
@@ -52,6 +52,56 @@ export const INFANTIL_ARCHETYPES: EnemyArchetype[] = [
 ];
 
 export const JUVENIL_ARCHETYPES: EnemyArchetype[] = [
+  'brasko_v2',
+  'musgo_v2',
+  'chispin_v2',
+  'tundrin_v2',
+  'pufo_v2',
+  'noctul_v2',
+  'petrin_v2',
+  'gelino_v2',
+  'tortugo_v2',
+  'kuro_v2',
+  'tenazas_v2',
+  'calabrujo_v2',
+  'bandu_v2',
+  'pingo_v2',
+  'octavio_v2',
+  'pancho_v2',
+  'champi_v2',
+  'zumbi_v2',
+  'croak_v2',
+  'zorrin_v2',
+  'leonzo_v2',
+  'saltarin_v2',
+  'melosin_v2',
+  'kikiri_v2',
+  'tocino_v2',
+  'dentin_v2',
+  'brillo_v2',
+  'siestin_v2',
+  'bolita_v2',
+  'pinchin_v2',
+  'tornilin_v2',
+  'buuno_v2',
+  'nevadin_v2',
+  'vendi_v2',
+  'colmillin_v2',
+  'huesin_v2',
+  'zorp_v2',
+  'ojon_v2',
+  'rexito_v2',
+  'tricornio_v2',
+  'foquin_v2',
+  'caracolo_v2',
+  'cornelio_v2',
+  'bananin_v2',
+  'ululo_v2',
+  'cupi_v2',
+  'nimbo_v2',
+  'mordisca_v2',
+  'mapachin_v2',
+  'medusina_v2',
   'volt_kitsune',
   'slime_samurai',
   'crystal_golem',
@@ -1573,8 +1623,12 @@ export function normalizeEnemyConfig(raw: EnemyConfig): EnemyConfig {
   const arch = raw.appearance?.archetype || 'volt_kitsune';
   const isCharming = isCharmingArchetype(arch);
   const extraSpec = EXTRA_CREATURE_SPECS[arch];
+  // Brasko y Musgo se guardaron antes de existir las habilidades especiales
+  const needsSkill =
+    (raw.id === 'preset-brasko_v2' || raw.id === 'preset-musgo_v2') && !raw.attacks.some((a) => a.skill);
   return {
     ...raw,
+    attacks: needsSkill ? [...raw.attacks, ...skillAttacks(arch, raw.appearance.element)] : raw.attacks,
     appearance: {
       ...raw.appearance,
       archetype: arch,
