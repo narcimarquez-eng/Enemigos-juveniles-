@@ -1,5 +1,6 @@
 import type { AttackPattern, EnemyArchetype, StatusEffect } from '../types/enemy';
 import type { SkillSpec } from '../engine/skillFx';
+import { JUVENILE_HORDE_SKILLS } from './juvenileHorde';
 
 export interface JuvenileSkill extends SkillSpec {
   /** Cómo golpea en la arena. */
@@ -122,4 +123,5 @@ export const JUVENILE_SKILLS: Partial<Record<EnemyArchetype, JuvenileSkill>> = {
     ],
     hit: { pattern: 'radial_aoe', dmg: 3, range: 4, arc: 360, windup: 1.2, status: 'burn' },
   },
+  ...JUVENILE_HORDE_SKILLS,
 };

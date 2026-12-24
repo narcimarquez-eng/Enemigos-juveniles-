@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { EnemyAppearance } from '../types/enemy';
 import { buildJuvenileCrew } from './juvenileCrew';
+import { HORDE_A } from './juvenileHordeA';
+import { HORDE_B } from './juvenileHordeB';
 import {
   PaintFn, PartBuffer, Prim, SculptSpec, SculptedBody, SkinPoint, V3,
   castOnPrims, clamp01, detailNormalMap, eyeGeometry, eyeTexture, fbm3, mirrored, noise3, rng, smooth, tiledCells,
@@ -399,7 +401,7 @@ function buildMusgo(ap: EnemyAppearance): JuvenileSculpt {
 }
 
 export function buildJuvenileSculpt(ap: EnemyAppearance, elementHex: string): JuvenileSculpt | null {
-  const s = ap.archetype === 'brasko_v2' ? buildBrasko(ap, elementHex) : ap.archetype === 'musgo_v2' ? buildMusgo(ap) : buildJuvenileCrew(ap, elementHex);
+  const s = ap.archetype === 'brasko_v2' ? buildBrasko(ap, elementHex) : ap.archetype === 'musgo_v2' ? buildMusgo(ap) : buildJuvenileCrew(ap, elementHex) ?? HORDE_A[ap.archetype]?.(ap, elementHex) ?? HORDE_B[ap.archetype]?.(ap, elementHex) ?? null;
   s?.body.paint(s.paint);
   return s;
 }

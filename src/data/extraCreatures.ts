@@ -13,6 +13,7 @@ import {
 } from '../types/enemy';
 
 import { JUVENILE_CREW_LIST } from './juvenileCrew';
+import { JUVENILE_HORDE_LIST } from './juvenileHorde';
 import { JUVENILE_SKILLS } from './juvenileSkills';
 import { MORE_CREATURE_LIST } from './moreCreatures';
 
@@ -1464,6 +1465,7 @@ export const SCULPTED_CREATURE_LIST: ParametricCreatureSpec[] = [
 export const ALL_EXTRA_CREATURES: ParametricCreatureSpec[] = [
   ...SCULPTED_CREATURE_LIST,
   ...JUVENILE_CREW_LIST,
+  ...JUVENILE_HORDE_LIST,
   ...EXTRA_CREATURE_LIST,
   ...MORE_CREATURE_LIST,
 ];

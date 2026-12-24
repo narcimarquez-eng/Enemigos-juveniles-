@@ -10,11 +10,11 @@ import {
  * Diez criaturas juveniles esculpidas. Zonas de color comunes:
  * 0 piel · 1 panza u hocico · 2 marcas oscuras · 3 brillo elemental · 4 interior de la boca · 5 acento.
  */
-interface Bufs { hard: PartBuffer; soft: PartBuffer; gloss: PartBuffer; glow: PartBuffer }
-type Joints = JuvenileSculpt['joints'];
-interface Eye { p: V3; r: number; yaw: number }
+export interface Bufs { hard: PartBuffer; soft: PartBuffer; gloss: PartBuffer; glow: PartBuffer }
+export type Joints = JuvenileSculpt['joints'];
+export interface Eye { p: V3; r: number; yaw: number }
 
-interface ToonSpec {
+export interface ToonSpec {
   prims: Prim[]; joints: Joints; eyes: Eye[]; look: EyeLook; mouth: V3[]; mouthW?: number;
   voxel?: number; face: V3; faceR: number; relief?: ReliefFn;
   /** Centro de los coloretes (lado +x). */ blush?: V3; /** Color del interior iluminado; por defecto, el del elemento. */ hot?: string; blushC?: string;
@@ -24,16 +24,16 @@ interface ToonSpec {
   grip?: V3; height: number; wing?: JuvenileSculpt['wing']; armRestZ?: number; gear?: number;
 }
 
-const both = (f: (s: 1 | -1) => void) => { f(1); f(-1); };
-const M = (p: V3, s: V3 | number = 1, r: V3 = [0, 0, 0]) =>
+export const both = (f: (s: 1 | -1) => void) => { f(1); f(-1); };
+export const M = (p: V3, s: V3 | number = 1, r: V3 = [0, 0, 0]) =>
   new THREE.Matrix4().compose(v(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), typeof s === 'number' ? v(s, s, s) : v(...s));
-const facet = (g: THREE.BufferGeometry) => { const q = g.index ? g.toNonIndexed() : g; q.computeVertexNormals(); return q; };
-const ringPts = (c: V3, rx: number, rz: number, tilt = 0, n = 32) =>
+export const facet = (g: THREE.BufferGeometry) => { const q = g.index ? g.toNonIndexed() : g; q.computeVertexNormals(); return q; };
+export const ringPts = (c: V3, rx: number, rz: number, tilt = 0, n = 32) =>
   Array.from({ length: n + 1 }, (_, i) => { const a = (i / n) * 6.42; return v(c[0] + Math.sin(a) * rx, c[1] + Math.cos(a) * tilt, c[2] + Math.cos(a) * rz); });
-const lathe = (pts: Array<[number, number]>, segs = 32) => new THREE.LatheGeometry(new THREE.SplineCurve(pts.map((q) => new THREE.Vector2(...q))).getPoints(pts.length * 5), segs);
+export const lathe = (pts: Array<[number, number]>, segs = 32) => new THREE.LatheGeometry(new THREE.SplineCurve(pts.map((q) => new THREE.Vector2(...q))).getPoints(pts.length * 5), segs);
 
 /** Manita de tres dedos y pulgar. */
-function hand(at: V3, s: number, bone: string, reg = 0): Prim[] {
+export function hand(at: V3, s: number, bone: string, reg = 0): Prim[] {
   const q = (x: number, y: number, z: number): V3 => [at[0] + x * s, at[1] + y * s, at[2] + z * s];
   const f = (a: V3, b: V3, r: number): Prim => ({ a: q(...a), b: q(...b), ra: r * s, rb: r * s * 0.9, k: 0.016, bone, reg });
   return [
@@ -42,24 +42,24 @@ function hand(at: V3, s: number, bone: string, reg = 0): Prim[] {
     f([0.035, -0.04, -0.065], [0.033, -0.09, -0.06], 0.034), f([-0.05, 0.015, 0.045], [-0.055, -0.025, 0.1], 0.034),
   ];
 }
-function foot(x: number, s: number, reg = 0, z = 0): Prim[] {
+export function foot(x: number, s: number, reg = 0, z = 0): Prim[] {
   const toe = (dx: number, dz: number): Prim => ({ a: [x + dx * s, 0.052 * s, z + dz * s], ra: 0.05 * s, k: 0.024, bone: 'leg_L', reg });
   return [{ a: [x, 0.08 * s, z + 0.07 * s], ra: [0.115 * s, 0.08 * s, 0.16 * s], k: 0.04, bone: 'leg_L', reg }, toe(-0.066, 0.19), toe(0, 0.215), toe(0.066, 0.19)];
 }
 /** Brazo colgante en S: hombro, codo y muñeca. */
-const arm = (a: V3, b: V3, c: V3, r: [number, number, number], reg = 0): Prim[] => [
+export const arm = (a: V3, b: V3, c: V3, r: [number, number, number], reg = 0): Prim[] => [
   { a, b, ra: r[0], rb: r[1], k: 0.06, bone: 'arm_L', reg },
   { a: b, b: c, ra: r[1], rb: r[2], k: 0.03, bone: 'arm_L', reg },
 ];
 
 /** Cuencas: apoya el globo ocular en la superficie, añade párpado y abre la mirada. */
-function eyesOn(prims: Prim[], x: number, y: number, r: number, o: { yaw?: number; tilt?: number; lid?: number; squint?: number; out?: number; brow?: [number, number, number, number] } = {}): Eye[] {
+export function eyesOn(prims: Prim[], x: number, y: number, r: number, o: { yaw?: number; tilt?: number; lid?: number; squint?: number; out?: number; brow?: [number, number, number, number] } = {}): Eye[] {
   const yaw = o.yaw ?? 0.1, s0 = castOnPrims(prims, [x, y, 1.6], [0, 0, -1]), E: V3 = [x, y, s0[2] + (o.out ?? 0.018) - r], q = o.squint ?? 1;
   for (const s of [1, -1]) {
     prims.push({ a: [s * E[0], E[1], E[2]], ra: r * 1.1, k: 0.02, bone: 'head', reg: o.lid ?? 0 });
     prims.push({ a: [s * (E[0] + Math.sin(yaw) * r * 0.9), E[1] - r * 0.1, E[2] + Math.cos(yaw) * r * 0.92], ra: [r * 0.83, r * 0.85 * q, r * 0.92], rot: [0, 0, s * (o.tilt ?? 0.16)], k: 0.007, bone: 'head', reg: 2, sub: true });
     if (o.brow) {
-      const [a, b, w, reg] = o.brow, z = (bx: number, by: number) => castOnPrims(prims.filter((p) => !p.sub), [bx, by, 1.6], [0, 0, -1])[2] + w * 0.2;
+      const [a, b, w, reg] = o.brow, z = (bx: number, by: number) => Math.max(castOnPrims(prims.filter((p) => !p.sub), [bx, by, 1.6], [0, 0, -1])[2], E[2] - r * 0.1) + w * 0.2;
       const p0: V3 = [x - r * 0.75, y + r * a, 0], p1: V3 = [x + r * 0.85, y + r * b, 0];
       prims.push({ a: [s * p0[0], p0[1], z(p0[0], p0[1])], b: [s * p1[0], p1[1], z(p1[0], p1[1])], ra: w, rb: w * 0.75, k: 0.012, bone: 'head', reg });
     }
@@ -68,7 +68,7 @@ function eyesOn(prims: Prim[], x: number, y: number, r: number, o: { yaw?: numbe
 }
 
 /** Mechones suaves de juguete. */
-function tufts(buf: PartBuffer, body: SculptedBody, o: { d: number; len: number; w: number; a: THREE.Color; z: THREE.Color; on: (q: PaintInput) => boolean; flow?: (p: THREE.Vector3) => V3 }) {
+export function tufts(buf: PartBuffer, body: SculptedBody, o: { d: number; len: number; w: number; a: THREE.Color; z: THREE.Color; on: (q: PaintInput) => boolean; flow?: (p: THREE.Vector3) => V3 }) {
   const rd = rng(11);
   for (const { p, n } of body.scatter(o.d, 5, o.on)) {
     const len = o.len * (0.75 + rd() * 0.5), f = v(...(o.flow?.(p) ?? [0, -1, 0])).add(v((rd() - 0.5) * 0.4, 0, (rd() - 0.5) * 0.4));
@@ -82,7 +82,7 @@ function tufts(buf: PartBuffer, body: SculptedBody, o: { d: number; len: number;
 }
 
 /** Pañuelo o bufanda con pliegues; `tails` son las puntas al viento. */
-function scarf(b: Bufs, body: SculptedBody, col: THREE.Color, c: V3, rx: number, rz: number, w: number, tails: Array<[number, number, number]>) {
+export function scarf(b: Bufs, body: SculptedBody, col: THREE.Color, c: V3, rx: number, rz: number, w: number, tails: Array<[number, number, number]>) {
   const dark = col.clone().multiplyScalar(0.55), sk = body.rigid('body');
   const pts = Array.from({ length: 33 }, (_, i) => { const a = 2.7 + (i / 32) * Math.PI * 2.06; return v(c[0] + Math.sin(a) * rx, c[1] - Math.cos(a) * 0.03, c[2] + Math.cos(a) * rz); });
   b.soft.sweep({ pts, segs: 16, rings: 80, flat: 1.15, r: () => w, bump: (t, a) => 1 + 0.08 * Math.sin(a * 3 + t * 40), color: (t, a) => col.clone().lerp(dark, 0.28 + 0.28 * Math.sin(a * 3 + t * 40)), skin: sk });
@@ -95,13 +95,13 @@ function scarf(b: Bufs, body: SculptedBody, col: THREE.Color, c: V3, rx: number,
     });
 }
 
-function gem(buf: PartBuffer, p: V3, dir: V3, r: number, h: number, col: THREE.Color, skin: SkinPoint) {
+export function gem(buf: PartBuffer, p: V3, dir: V3, r: number, h: number, col: THREE.Color, skin: SkinPoint) {
   const m = new THREE.Matrix4().compose(v(...p), new THREE.Quaternion().setFromUnitVectors(v(0, 1, 0), v(...dir).normalize()), v(1, 1, 1));
   buf.mesh(facet(new THREE.CylinderGeometry(r, r * 0.72, h * 0.68, 6, 1)), m.clone().multiply(M([0, h * 0.3, 0])), col, skin);
   buf.mesh(facet(new THREE.ConeGeometry(r, h * 0.36, 6, 1)), m.clone().multiply(M([0, h * 0.82, 0])), col.clone().multiplyScalar(1.25), skin);
 }
 
-const LOOK = (iris: string, inner: string, o: Partial<EyeLook> = {}): EyeLook => ({ sclera: '#ffffff', scleraEdge: '#c9d4e6', iris, irisInner: inner, irisR: 0.52, pupil: 'round', pupilR: 0.5, sparkle: true, ...o });
+export const LOOK = (iris: string, inner: string, o: Partial<EyeLook> = {}): EyeLook => ({ sclera: '#ffffff', scleraEdge: '#c9d4e6', iris, irisInner: inner, irisR: 0.52, pupil: 'round', pupilR: 0.5, sparkle: true, ...o });
 
 /** Las zonas de color ignoran los huecos tallados: esto dice qué hueco pinta un punto (o -1). */
 function cutFinder(prims: Prim[]) {
@@ -121,7 +121,7 @@ function cutFinder(prims: Prim[]) {
   };
 }
 
-function toon(ap: EnemyAppearance, glowHex: string, o: ToonSpec): JuvenileSculpt {
+export function toon(ap: EnemyAppearance, glowHex: string, o: ToonSpec): JuvenileSculpt {
   const body = sculptOnce(ap, { prims: o.prims, bones: [...JUVENILE_BONES], regions: 6, voxel: o.voxel ?? 0.017, skinSoftness: 0.045, uvScale: 3, relief: o.relief, fine: [{ c: o.face, r: o.faceR, voxel: 0.0088 }] });
   const base = C(ap.primaryColor), belly = C(ap.secondaryColor), acc = C(ap.accentColor), glow = C(glowHex);
   const deep = base.clone().multiplyScalar(0.4), lip = C('#3a1220'), blush = C(o.blushC ?? '#ff5a6e'), mw = o.mouthW ?? 0.018, cutAt = cutFinder(o.prims), hot = (o.hot ? C(o.hot) : glow).clone().multiplyScalar(1.45);
@@ -149,7 +149,7 @@ function toon(ap: EnemyAppearance, glowHex: string, o: ToonSpec): JuvenileSculpt
   const add = (buf: PartBuffer, m: THREE.MeshPhysicalMaterial) => { if (buf.empty) m.dispose(); else extras.push({ geometry: buf.build(), material: m }); };
   add(b.hard, mat({ roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.3 }));
   add(b.soft, mat({ roughness: 0.8, sheen: 0.4, side: THREE.DoubleSide }));
-  add(b.gloss, mat({ roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 }));
+  add(b.gloss, mat({ roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide }));
   add(b.glow, mat({ roughness: 0.25, clearcoat: 0.6 })); // brillo por color > 1: el destello de impacto pisa `emissive`
   add(eyes, new THREE.MeshPhysicalMaterial({ map: eyeMap, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.03 }));
   return {
@@ -160,10 +160,10 @@ function toon(ap: EnemyAppearance, glowHex: string, o: ToonSpec): JuvenileSculpt
   };
 }
 
-const JOINTS = (o: Partial<Joints> = {}): Joints => ({
+export const JOINTS = (o: Partial<Joints> = {}): Joints => ({
   root: [0, 0, 0], body: [0, 0, 0], head: [0, 0.98, 0], arm_L: [0.2, 0.84, 0], arm_R: [-0.2, 0.84, 0], leg_L: [0.15, 0.44, 0], leg_R: [-0.15, 0.44, 0], tail: [0, 0.45, -0.17], ...o,
 });
-type Build = (ap: EnemyAppearance, glow: string) => JuvenileSculpt;
+export type Build = (ap: EnemyAppearance, glow: string) => JuvenileSculpt;
 
 // ------------------------------------------------------------------ 1. Ardilla eléctrica
 const chispin: Build = (ap, glow) => {
