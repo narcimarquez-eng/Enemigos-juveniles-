@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  ArrowDownToLine,
   ChevronDown,
   ChevronUp,
   Copy,
@@ -23,6 +24,7 @@ import {
   HERO_SHIELD_LABELS,
   HERO_WEAPON_META,
 } from '../data/heroPresets';
+import { PISABLES } from '../data/pisables';
 import {
   AFFINITY_LABELS,
   ARCHETYPE_LABELS,
@@ -79,6 +81,7 @@ interface ControlDockProps {
   onUpdateEnemy: (next: EnemyConfig) => void;
   onUpdateHero: (next: HeroConfig) => void;
   onTriggerTestAttack: (attackId?: string) => void;
+  onStomp: () => void;
   onTriggerHeroAttack: () => void;
   onTriggerHeroParry: () => void;
   onCameraPreset: (preset: CameraPreset) => void;
@@ -198,6 +201,7 @@ export function ControlDock({
   onUpdateEnemy,
   onUpdateHero,
   onTriggerTestAttack,
+  onStomp,
   onTriggerHeroAttack,
   onTriggerHeroParry,
   onCameraPreset,
@@ -421,6 +425,17 @@ export function ControlDock({
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Habilidad especial</span>
+                  </button>
+                )}
+                {enemy.appearance.archetype in PISABLES && (
+                  <button
+                    type="button"
+                    onClick={onStomp}
+                    title="El héroe le salta encima, como en un juego de plataformas"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#07130a] bg-[#86efac] hover:bg-[#bbf7d0] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <ArrowDownToLine className="w-3.5 h-3.5" />
+                    <span>Pisotón</span>
                   </button>
                 )}
                 <button

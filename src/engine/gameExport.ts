@@ -5,6 +5,8 @@ import type { EnemyConfig } from '../types/enemy';
 import { type EnemyRig, buildEnemyModel } from './enemyBuilder';
 import { GAME_LEVELS, type GameLevel, gamePackToGLB, packForGame } from './gamePack';
 import { poseJuvenileSkill } from './juvenileSkillPose';
+import { PISABLES, STOMP_SECONDS } from '../data/pisables';
+import { poseStomp } from './juvenileStomp';
 import { createProceduralTextures } from './textures';
 
 const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
@@ -51,7 +53,7 @@ function bakeClips(rig: EnemyRig, nodes: THREE.Object3D[], config: EnemyConfig):
     ]));
   };
 
-  const skill = JUVENILE_SKILLS[config.appearance.archetype]!;
+  const skill = JUVENILE_SKILLS[config.appearance.archetype]!, stomp = PISABLES[config.appearance.archetype];
   return [
     bake('Idle', 3.2, (u) => { breathe(u * TAU * 2, false); H.rotation.y = Math.sin(u * TAU) * 0.14; }),
     bake('Walk', 0.72, (u) => {
@@ -68,6 +70,7 @@ function bakeClips(rig: EnemyRig, nodes: THREE.Object3D[], config: EnemyConfig):
       B.position.y = y0;
       if (u > 0.9) { const k = 1 - Math.exp(-14 * dt); for (const x of rest) { x.o.position.lerp(x.p, k); x.o.quaternion.slerp(x.q, k); x.o.scale.lerp(x.s, k); } } else poseJuvenileSkill(rig, skill.pose, u, dt);
     }),
+    ...(stomp ? [bake('Stomped', STOMP_SECONDS, (u) => poseStomp(rig, stomp.effect, u, motion === 'hover' ? 0.38 : 0))] : []),
   ];
 }
 

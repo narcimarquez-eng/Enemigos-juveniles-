@@ -5,6 +5,8 @@ import { HORDE_A } from './juvenileHordeA';
 import { HORDE_B } from './juvenileHordeB';
 import { HORDE_C } from './juvenileHordeC';
 import { HORDE_D } from './juvenileHordeD';
+import { HORDE_E } from './juvenileHordeE';
+import { HORDE_F } from './juvenileHordeF';
 import {
   PaintFn, PartBuffer, Prim, SculptSpec, SculptedBody, SkinPoint, V3,
   castOnPrims, clamp01, detailNormalMap, eyeGeometry, eyeTexture, fbm3, mirrored, noise3, rng, smooth, tiledCells,
@@ -403,7 +405,7 @@ function buildMusgo(ap: EnemyAppearance): JuvenileSculpt {
 }
 
 export function buildJuvenileSculpt(ap: EnemyAppearance, elementHex: string): JuvenileSculpt | null {
-  const s = ap.archetype === 'brasko_v2' ? buildBrasko(ap, elementHex) : ap.archetype === 'musgo_v2' ? buildMusgo(ap) : buildJuvenileCrew(ap, elementHex) ?? HORDE_A[ap.archetype]?.(ap, elementHex) ?? ({ ...HORDE_B, ...HORDE_C, ...HORDE_D })[ap.archetype]?.(ap, elementHex) ?? null;
+  const s = ap.archetype === 'brasko_v2' ? buildBrasko(ap, elementHex) : ap.archetype === 'musgo_v2' ? buildMusgo(ap) : buildJuvenileCrew(ap, elementHex) ?? HORDE_A[ap.archetype]?.(ap, elementHex) ?? ({ ...HORDE_B, ...HORDE_C, ...HORDE_D, ...HORDE_E, ...HORDE_F })[ap.archetype]?.(ap, elementHex) ?? null;
   s?.body.paint(s.paint);
   return s;
 }

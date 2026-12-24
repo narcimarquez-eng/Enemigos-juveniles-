@@ -18,6 +18,7 @@ import { HeroConfig } from '../types/hero';
 
 export interface Viewport3DHandle {
   triggerTestAttack: (attackId?: string) => void;
+  triggerStomp: () => void;
   triggerHeroAttack: () => void;
   damageEnemy: (amount: number) => void;
   triggerParry: () => void;
@@ -180,6 +181,7 @@ export const Viewport3D = forwardRef<Viewport3DHandle, Viewport3DProps>(
       triggerTestAttack: (attackId?: string) => {
         simRef.current?.triggerTestAttack(attackId);
       },
+      triggerStomp: () => simRef.current?.triggerStomp(),
       triggerHeroAttack: () => {
         simRef.current?.triggerHeroAttack();
       },

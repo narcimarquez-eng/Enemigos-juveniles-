@@ -224,6 +224,7 @@ export default function App() {
         onUpdateEnemy={setEnemy}
         onUpdateHero={setHero}
         onTriggerTestAttack={(id) => viewportRef.current?.triggerTestAttack(id)}
+        onStomp={() => viewportRef.current?.triggerStomp()}
         onTriggerHeroAttack={() => viewportRef.current?.triggerHeroAttack()}
         onTriggerHeroParry={() => viewportRef.current?.triggerParry()}
         onCameraPreset={handleCameraPreset}

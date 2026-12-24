@@ -17,6 +17,8 @@ import { HeroRig } from './heroBuilder';
 import { JUVENILE_SKILLS } from '../data/juvenileSkills';
 import { endJuvenileSkill, poseJuvenileSkill } from './juvenileSkillPose';
 import { SKILL_HIT, SkillFx } from './skillFx';
+import { PISABLES, STOMP_SECONDS } from '../data/pisables';
+import { endStomp, poseStomp } from './juvenileStomp';
 
 // Pre-allocated scratch math objects (zero GC in render loop)
 const _v1 = new THREE.Vector3();
@@ -67,6 +69,8 @@ export class CombatSimulation {
   private attackCooldowns = new Map<string, number>();
   private skillFx: SkillFx | null = null;
   private skillU = 0;
+  /** Segundos desde que el héroe saltó para pisar; -1 = no hay pisotón. */
+  private stompT = -1;
   private attackExecutedInCycle = false;
   private enemyHitFlash = 0;
   private heroHitFlash = 0;
@@ -156,6 +160,7 @@ export class CombatSimulation {
   }
 
   public setEnemyRig(rig: EnemyRig) {
+    this.stompT = -1;
     this.endSkill();
     this.enemyRig = rig;
     this.syncPositions();
@@ -252,6 +257,33 @@ export class CombatSimulation {
     this.beginSkill(atk);
     sfx.playWindup(atk.element);
     this.emitTelemetry(true);
+  }
+
+  /** El héroe salta, cae encima del enemigo y rebota. Solo en los pisables. */
+  public triggerStomp() {
+    if (!PISABLES[this.config.appearance.archetype] || !this.enemyRig.skillRoot || this.stompT >= 0) return;
+    this.endSkill();
+    this.clearTelegraph();
+    this.stompT = 0;
+    this.aiState = 'Aturdido';
+    this.stateTimer = 2.4;
+    this.emitTelemetry(true);
+  }
+
+  private updateStomp(dt: number) {
+    const spec = PISABLES[this.config.appearance.archetype];
+    if (this.stompT < 0 || !spec) return;
+    const LAND = 0.45, before = this.stompT, t = (this.stompT += dt), top = this.enemyRig.baseHeight * this.config.appearance.scale;
+    if (before < LAND && t >= LAND) {
+      sfx.playHit(true);
+      this.enemyHitFlash = 0.18;
+      this.spawnImpactSparks(_v1.set(this.enemyPos.x, top, this.enemyPos.z), '#ffe18a');
+    }
+    if (t >= LAND) poseStomp(this.enemyRig, spec.effect, Math.min(1, (t - LAND) / STOMP_SECONDS), EXTRA_CREATURE_SPECS[this.config.appearance.archetype]?.motion === 'hover' ? 0.38 : 0);
+    // Parábolas de ida y de vuelta
+    const back = (t - LAND) / 0.75, k = t < LAND ? t / LAND : Math.max(0, 1 - back), up = t < LAND ? top * k + 2.4 * k * (1 - k) : back < 1 ? top * k + spec.bounce * 0.62 * k * (1 - k) : 0, hero = this.heroRig.root.position;
+    hero.x += (this.enemyPos.x - hero.x) * k; hero.z += (this.enemyPos.z - hero.z) * k; hero.y += up;
+    if (t > 2.2) { this.stompT = -1; endStomp(this.enemyRig); }
   }
 
   public damageEnemy(amount: number) {
@@ -797,6 +829,7 @@ export class CombatSimulation {
 
     // Sync world transforms
     this.syncPositions();
+    this.updateStomp(clampedDt);
 
     // Periodic UI telemetry sync (max ~8Hz unless forced)
     if (this.elapsed - this.lastTelemetryTime > 0.14) {
