@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Check, Copy, Download, Upload, X } from 'lucide-react';
 import { normalizeEnemyConfig } from '../data/presets';
+import { JUVENILE_SKILLS } from '../data/juvenileSkills';
 import { EnemyConfig } from '../types/enemy';
+import { GameExportPanel } from './GameExportPanel';
 
 interface JsonModalProps {
   enemy: EnemyConfig;
@@ -75,10 +77,10 @@ export function JsonModal({ enemy, onImport, onClose }: JsonModalProps) {
         <div className="flex items-center justify-between px-5 py-4 border-b border-white/8">
           <div>
             <h2 id="json-modal-title" className="font-display text-base font-semibold text-white">
-              Exportar e importar ficha JSON
+              Exportar enemigo
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Esquema listo para Godot, Unity, Unreal o motores JavaScript/TypeScript.
+              Modelo 3D para juegos y ficha JSON para Godot, Unity, Unreal o JavaScript/TypeScript.
             </p>
           </div>
           <button
@@ -91,7 +93,8 @@ export function JsonModal({ enemy, onImport, onClose }: JsonModalProps) {
           </button>
         </div>
 
-        <div className="p-5 space-y-3">
+        <div className="p-5 space-y-3 max-h-[75vh] overflow-y-auto forge-scroll">
+          {enemy.appearance.archetype in JUVENILE_SKILLS && <GameExportPanel config={enemy} />}
           <textarea
             value={text}
             onChange={(e) => {

@@ -118,7 +118,7 @@ export function TopBar({
             onClick={onOpenExport}
             className="px-4 py-2 text-xs font-semibold text-[#090c11] bg-white hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Exportar JSON
+            Exportar
           </button>
         </div>
       </header>
