@@ -1,0 +1,134 @@
+import * as THREE from 'three';
+import { C } from './juvenileSculpts';
+import { Build, JOINTS, LOOK, M, both, scarf, tufts } from './juvenileCrew';
+import { E, K, ball, belt, bow, chain, chibi, cone, cyl, face, fangs, hat, petal, strip, tool, toy, tube, wrapJ } from './juvenileGear';
+import { Prim, V3, fbm3, mirrored, noise3, smooth } from './sculptCore';
+
+/** Cuarta tanda de juveniles V2: cosas que cobran vida y criaturas de cuento. */
+const stubby = (x: number, r: number, reg = 5): Prim[] => mirrored([K([x, 0.3, 0], [x + 0.02, 0.13, 0.01], r, r * 0.85, 'leg_L', reg, 0.04), E([x + 0.02, 0.07, 0.06], [r * 1.25, 0.07, r * 1.7], 'leg_L', reg, 0.03)]);
+const noodle = (x: number, y: number, r: number, reg = 5): Prim[] => mirrored([K([x, y, 0], [x + 0.15, y - 0.14, 0.06], r, r * 0.9, 'arm_L', reg, 0.03), K([x + 0.15, y - 0.14, 0.06], [x + 0.18, y - 0.26, 0.15], r * 0.9, r * 0.9, 'arm_L', reg, 0.03), E([x + 0.19, y - 0.3, 0.18], [r * 1.7, r * 1.6, r * 1.7], 'arm_L', reg, 0.03)]);
+const at = (x: number, y: number): Partial<ReturnType<typeof JOINTS>> => ({ arm_L: [x, y, 0], arm_R: [-x, y, 0] });
+
+const toaster = toy((ap) => {
+  const prims: Prim[] = [], box = (y: number, w: number, r: number) => { for (const z of [-0.1, 0.1]) prims.push({ a: [-w, y, z], b: [w, y, z], ra: r, rb: r, k: prims.length ? 0.09 : 0, bone: y > 0.8 ? 'head' : 'body', reg: 0 }); };
+  for (let i = 0; i < 9; i++) box(0.52 + i * 0.06, 0.24, 0.19 - i * 0.0015); prims.push(...stubby(0.18, 0.075), ...noodle(0.42, 0.72, 0.05));
+  const f = face(prims, { smile: [0.15, 0.66, 0.06, 0.035], eye: [0.15, 0.93, 0.12], eo: { yaw: 0.1, brow: [1.2, 1.4, 0.026, 5], tilt: 0.15 } });
+  return { prims, joints: JOINTS({ head: [0, 0.8, 0], ...at(0.42, 0.72), leg_L: [0.18, 0.32, 0], leg_R: [-0.18, 0.32, 0] }), ...f, look: LOOK('#c84a1a', '#ffd06a'), face: [0, 0.82, 0.26], height: 1.6, rough: 0.12, coat: 1, armRestZ: 0, blush: [0.28, 0.8, 0.26], parts: (b, body) => {
+    const hd = body.rigid('head'), bd = body.rigid('body'); fangs(b, body, f.mouth, [3, 8], 0.05, 0.02); for (const [z, x, y, a] of [[-0.09, 0.04, 1.33, 0.12], [0.09, -0.03, 1.27, -0.1]]) { const s = new THREE.Shape(); s.moveTo(-0.17, -0.2); s.lineTo(0.17, -0.2); s.lineTo(0.17, 0.08); s.bezierCurveTo(0.27, 0.14, 0.2, 0.26, 0.1, 0.24); s.bezierCurveTo(0.05, 0.27, -0.05, 0.27, -0.1, 0.24); s.bezierCurveTo(-0.2, 0.26, -0.27, 0.14, -0.17, 0.08); const g = (d: number) => new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 10 }).translate(0, 0, -d / 2); b.soft.mesh(g(0.06), M([x, y, z], 1, [0, 0, a]), C('#b8702a'), hd); b.soft.mesh(g(0.075), M([x, y, z], [0.86, 0.86, 1], [0, 0, a]), C('#f8d08a'), hd); }
+    for (const z of [-0.09, 0.09]) { strip(b.hard, M([0, 1.185, z]), [[-0.27, 0, 0], [0, 0, 0], [0.27, 0, 0]], 0.028, '#2a2430', hd); strip(b.glow, M([0, 1.193, z]), [[-0.25, 0, 0], [0, 0, 0], [0.25, 0, 0]], 0.017, '#ff7a2a', hd); }
+    both((s) => ball(b.gloss, [s * 0.44, 0.9, 0], [0.03, 0.06, 0.09], '#2a2430', hd)); ball(b.gloss, [0.47, 0.98, 0.02], [0.05, 0.035, 0.06], ap.accentColor, hd); wrapJ(b.gloss, body, prims, { y: [0.42, 0.46], c: '#c8d4e2', off: 0.015 }); if (ap.weapon === 'none') { tool(b, body, 'pan', { at: [0.61, 0.42, 0.2], a: '#4a5262', k: 0.95 }); const l = body.rigid('arm_L'); b.gloss.mesh(new THREE.BoxGeometry(0.17, 0.06, 0.12), M([0.62, 0.52, 0.22], 1, [0, 0.3, 0]), C('#ffe06a'), l); }
+    if (ap.hasTail) { tube(b.hard, [[0.1, 0.4, -0.28], [0.15, 0.2, -0.5], [-0.1, 0.12, -0.7], [0.1, 0.18, -0.9]], 0.022, '#2a2430', bd); cyl(b.hard, [0.13, 0.19, -0.94], 0.05, 0.04, 0.09, '#2a2430', bd, [1.3, 0, -0.5]); both((s) => cyl(b.gloss, [0.15 + s * 0.022, 0.2, -1.01], 0.009, 0.009, 0.08, '#c8d4e2', bd, [1.3, 0, -0.5])); }
+  } };
+});
+
+const melon = toy((ap) => {
+  const prims: Prim[] = [E([0, 0.8, 0], [0.44, 0.47, 0.42], 'body', 0, 0), ...stubby(0.18, 0.09, 0), ...noodle(0.42, 0.7, 0.062, 0)];
+  const f = face(prims, { smile: [0.15, 0.7, 0.05, 0.03], eye: [0.16, 0.92, 0.115], eo: { yaw: 0.2, brow: [1.3, 1.25, 0.034, 5], tilt: 0.35, squint: 0.78 } });
+  return { prims, joints: JOINTS({ head: [0, 0.85, 0], ...at(0.42, 0.7), leg_L: [0.18, 0.32, 0], leg_R: [-0.18, 0.32, 0] }), ...f, look: LOOK('#c8203a', '#ffa0a0'), face: [0, 0.85, 0.3], height: 1.65, rough: 0.25, coat: 0.9, armRestZ: 0, blush: [0.27, 0.8, 0.3],
+    paint: (p, o) => { const a = Math.atan2(p.x, p.z) * 11 + (fbm3(p.x * 9, p.y * 7, p.z * 9) - 0.5) * 5; if (p.y > 0.33) o.lerp(C(ap.accentColor), smooth(0.1, 0.5, Math.sin(a)) * smooth(1.27, 1.12, p.y)); }, parts: (b, body) => {
+      const hd = body.rigid('head'); if (ap.hasCrest) { // casco: media sandía con cuernos dorados
+        b.gloss.mesh(new THREE.SphereGeometry(1, 40, 14, 0, 6.2832, 0, 1.5), M([0, 1.1, -0.02], [0.44, 0.28, 0.43], [-0.1, 0, 0]), C('#e02a3a'), hd); b.gloss.mesh(new THREE.TorusGeometry(0.44, 0.03, 10, 50), M([0, 1.12, -0.02], [1, 0.98, 1], [1.47, 0, 0]), C('#fff4e0'), hd); for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.35 + (i % 4) * 0.27, q = Math.sin(r); ball(b.gloss, [Math.sin(a) * q * 0.45, 1.1 + Math.cos(r) * 0.285, -0.02 + Math.cos(a) * q * 0.44], [0.016, 0.026, 0.016], '#1a1216', hd); }
+        both((s) => tube(b.gloss, [[s * 0.03, 1.22, 0.4], [s * 0.16, 1.4, 0.44], [s * 0.2, 1.62, 0.38]], (t) => 0.045 * (1 - t) + 0.005, '#ffc83a', hd, { flat: 0.4 })); ball(b.gloss, [0, 1.21, 0.41], 0.05, '#ffc83a', hd); tube(b.soft, [[0, 1.37, -0.03], [0.02, 1.47, -0.03], [0.09, 1.52, 0]], 0.022, '#4a8a2a', hd); petal(b.soft, [[0.02, 1.44, -0.03], [0.16, 1.5, -0.08], [0.3, 1.42, -0.1]], 0.07, '#3a9a2a', '#8ae04a', hd, [0, 1, 0]); }
+      belt(b, body, prims, 0.54, '#2a2438', '#ffc83a', 0.045); both((s) => { for (let i = 0; i < 3; i++) b.gloss.mesh(new THREE.BoxGeometry(0.03, 0.095, 0.24 - i * 0.02, 1, 2, 3), M([s * (0.47 + i * 0.03), 0.83 - i * 0.075, 0], 1, [0, 0, s * (0.55 - i * 0.12)]), C(i % 2 ? '#2a2438' : '#e02a3a'), body.rigid(s > 0 ? 'arm_L' : 'arm_R')); });
+      if (ap.weapon === 'none') tool(b, body, 'sword', { at: [0.61, 0.4, 0.2], a: '#e8f4ff', z: '#2a2438', k: 1.3 });
+    } };
+});
+
+const avocado = toy((ap) => {
+  const prims: Prim[] = [E([0, 0.6, 0], [0.38, 0.36, 0.32], 'body', 0, 0), E([0, 1.12, 0], [0.26, 0.34, 0.24], 'head', 0, 0.16), E([0, 0.6, 0.13], [0.31, 0.3, 0.24], 'body', 1, 0.02), E([0, 1.1, 0.09], [0.21, 0.29, 0.19], 'head', 1, 0.1), ...stubby(0.17, 0.08, 0), ...noodle(0.36, 0.74, 0.056, 0)];
+  const f = face(prims, { smile: [0.09, 0.985, 0.025, 0.014, 0.02], eye: [0.115, 1.14, 0.09], eo: { yaw: 0.18, brow: [1.3, 1.35, 0.026, 5], tilt: 0.25, squint: 0.82 } });
+  return { prims, joints: JOINTS({ head: [0, 0.88, 0], ...at(0.36, 0.74), leg_L: [0.17, 0.32, 0], leg_R: [-0.17, 0.32, 0] }), ...f, look: LOOK('#4a6a1a', '#d8f07a'), face: [0, 1.1, 0.24], height: 1.6, rough: 0.4, armRestZ: 0, blush: [0.18, 1.04, 0.22], relief: (x, y, z) => (z < 0.12 ? 0.012 * (noise3(x * 26, y * 26, z * 26) - 0.5) : 0), parts: (b, body) => {
+    const hd = body.rigid('head'), bd = body.rigid('body'); ball(b.gloss, [0, 0.62, 0.35], [0.16, 0.165, 0.11], '#8a4a24', bd); ball(b.gloss, [-0.05, 0.69, 0.44], [0.035, 0.03, 0.012], '#d89a6a', bd);
+    b.soft.sweep({ pts: Array.from({ length: 33 }, (_, i) => new THREE.Vector3(Math.sin(i * 0.2) * 0.25, 1.325, Math.cos(i * 0.2) * (Math.cos(i * 0.2) > 0 ? 0.236 : 0.215))), segs: 8, rings: 60, flat: 1.7, r: () => 0.032, color: () => C('#ffffff'), skin: hd }); ball(b.gloss, [0, 1.325, 0.262], [0.045, 0.03, 0.012], '#e02a3a', hd); both((s) => petal(b.soft, [[s * 0.02, 1.32, -0.23], [s * 0.09, 1.2, -0.38], [s * 0.16, 1.02, -0.44]], 0.045, '#ffffff', '#c8d0e0', hd, [0, 1, 0.3]));
+    belt(b, body, prims, 0.44, '#2a2430', undefined, 0.045); both((s) => petal(b.soft, [[s * 0.01, 0.43, 0.38], [s * 0.07, 0.35, 0.41], [s * 0.11, 0.22, 0.4]], 0.042, '#2a2430', '#3a3444', bd)); cyl(b.hard, [0, 1.47, 0], 0.025, 0.032, 0.09, '#7a5a34', hd); petal(b.soft, [[0.01, 1.48, 0], [0.13, 1.56, 0], [0.27, 1.5, 0.02]], 0.065, '#3a9a2a', '#a0e85a', hd, [0, 1, 0]);
+    if (ap.weapon === 'none') { const k = body.rigid('arm_R'), l = body.rigid('arm_L'); for (const [s, q] of [[1, l], [-1, k]] as Array<[number, typeof l]>) cyl(b.hard, [s * 0.57, 0.44, 0.32], 0.032, 0.032, 0.34, '#c8743a', q, [1.3, 0, s * 0.1]); tube(b.gloss, [[-0.57, 0.44, 0.49], [-0.3, 0.26, 0.62], [0, 0.2, 0.66], [0.3, 0.26, 0.62], [0.57, 0.44, 0.49]], 0.013, '#a8b4c4', bd); }
+  } };
+});
+
+const clock = toy((ap, glow) => {
+  const prims: Prim[] = [E([0, 0.8, -0.02], [0.45, 0.45, 0.22], 'body', 0, 0), ...stubby(0.2, 0.065), ...noodle(0.43, 0.72, 0.048)];
+  const f = face(prims, { eye: [0.15, 0.89, 0.105], eo: { yaw: 0.08, brow: [1.2, 1.35, 0.026, 5], tilt: 0.2 }, smile: [0.13, 0.62, 0.05, 0.035] });
+  return { prims, joints: JOINTS({ head: [0, 0.85, 0], ...at(0.43, 0.72), leg_L: [0.2, 0.32, 0], leg_R: [-0.2, 0.32, 0] }), ...f, look: LOOK('#1a6ac8', '#a8e8ff'), face: [0, 0.85, 0.2], height: 1.7, rough: 0.15, coat: 1, armRestZ: 0, blush: [0.27, 0.77, 0.16], paint: (p, o) => { if (p.z > 0.02 && Math.hypot(p.x, p.y - 0.8) < 0.385 && p.y > 0.38) o.copy(C(ap.secondaryColor)); }, parts: (b, body) => {
+    const hd = body.rigid('head'), G = '#ffc83a'; b.gloss.mesh(new THREE.TorusGeometry(0.4, 0.04, 14, 60), M([0, 0.8, 0.085]), C(G), hd); for (let i = 0; i < 12; i++) { const a = i * 0.5236, x = Math.sin(a) * 0.335, y = 0.8 + Math.cos(a) * 0.335, p = body.cast([x, y, 1], [0, 0, -1]); b.gloss.mesh(new THREE.BoxGeometry(i % 3 ? 0.016 : 0.03, 0.05, 0.016), M([x, y, p.z + 0.004], 1, [0, 0, -a]), C(ap.accentColor), hd); }
+    for (const [a, L, w] of [[-1.75, 0.13, 0.024], [1.75, 0.17, 0.018]]) strip(b.gloss, M([0, 0.77, 0.225], 1, [0, 0, -a]), [[0, 0, 0], [0, L * 0.6, 0], [0, L, -0.02]], (t) => w * (1 - t * 0.6), '#e02a3a', hd, { flat: 0.5 }); ball(b.gloss, [0, 0.77, 0.23], [0.035, 0.035, 0.02], G, hd);
+    both((s) => { b.gloss.mesh(new THREE.SphereGeometry(0.17, 28, 14, 0, 6.2832, 0, 1.6), M([s * 0.27, 1.24, -0.02], [1, 0.9, 1], [0, 0, s * -0.55]), C(G), hd); ball(b.gloss, [s * 0.36, 1.4, -0.02], 0.032, '#e02a3a', hd); cyl(b.gloss, [s * 0.22, 1.18, -0.02], 0.022, 0.022, 0.14, '#a87a1a', hd, [0, 0, s * -0.55]); }); tube(b.gloss, [[0, 1.22, -0.02], [0, 1.42, -0.02]], 0.02, '#a87a1a', hd); ball(b.gloss, [0, 1.45, -0.02], [0.075, 0.045, 0.045], '#e02a3a', hd);
+    b.gloss.mesh(new THREE.TorusGeometry(0.09, 0.024, 10, 28), M([0, 0.82, -0.32], 1, [0, 1.571, 0]), C(G), hd); for (let i = 0; i < 6; i++) b.glow.mesh(new THREE.TorusGeometry(0.03, 0.009, 6, 16), M([Math.sin(i * 1.05) * 0.68, 1 + (i % 3) * 0.2, -0.12 - Math.abs(Math.cos(i * 1.05)) * 0.35], 1, [0, i, 0]), C(glow), hd);
+    if (ap.weapon === 'none') { const r = body.rigid('arm_R'), m = M([-0.62, 0.43, 0.2], 1, [0.8, 0, 0.1]); strip(b.gloss, m, [[0, -0.1, 0], [0, 0.3, 0], [0, 0.62, 0]], 0.022, '#2a2a4a', r); strip(b.gloss, m, [[0, 0.55, 0], [0, 0.72, 0], [0, 0.92, 0]], (t) => 0.1 * Math.sin(Math.PI * Math.min(0.99, 0.2 + t * 0.8)), G, r, { flat: 0.25, up: [1, 0, 0] }); }
+  } };
+});
+
+const gummy = toy((ap, glow) => {
+  const { prims, joints } = chibi({ w: 1.2, fat: 1.2, head: [0.36, 0.32, 0.31], hand: 0.9, belly: false });
+  prims.push(E([0, 1.23, 0.24], [0.15, 0.11, 0.12], 'head', 0, 0.05), E([0, 0.63, 0.12], [0.2, 0.24, 0.17], 'body', 1, 0.06), ...mirrored([E([0.25, 1.62, 0], [0.12, 0.12, 0.07], 'head', 0, 0.04), E([0.25, 1.62, 0.055], [0.06, 0.06, 0.03], 'head', 1, 0.02)])); if (ap.hasTail) prims.push(E([0, 0.45, -0.3], 0.09, 'tail', 0, 0.05));
+  const f = face(prims, { nose: { y: 1.29, r: [0.045, 0.034, 0.03], reg: 5 }, smile: [0.1, 1.17, 0.04, 0.018], eye: [0.15, 1.39, 0.092], eo: { yaw: 0.2 } });
+  return { prims, joints, ...f, look: LOOK('#b81a4a', '#ffb0c8', { irisR: 0.62 }), rough: 0.08, coat: 1, blush: [0.25, 1.24, 0.26], paint: (p, o) => { o.lerp(C(glow), 0.25 * smooth(0.5, 0, p.ny) + 0.18 * smooth(0.6, 0.2, p.y)); o.lerp(C('#ffffff'), 0.22 * smooth(0.55, 1, p.ny)); }, parts: (b, body) => {
+    const hd = body.rigid('head'), bd = body.rigid('body'); for (let i = 0; i < 26; i++) { const a = i * 2.4, y = 0.42 + (i / 26) * 1.2, q = body.cast([Math.sin(a), y, Math.cos(a) * 1], [-Math.sin(a), 0, -Math.cos(a)]); if (Math.cos(a) > 0.55 && y > 1) continue; b.gloss.mesh(new THREE.BoxGeometry(0.026, 0.026, 0.026), M([q.x, q.y, q.z], 1, [a, i, 0]), C('#ffffff'), y > 1.05 ? hd : bd); }
+    bow(b.gloss, [0, 0.98, 0.23], 1.35, ap.accentColor, bd); if (ap.hasCrest) hat(b, hd, 'crown', M([0.02, 1.62, 0], 1, [-0.08, 0, -0.1]), '#ffe06a', '#6ae0ff', 0.15); if (ap.weapon === 'none') tool(b, body, 'lolly', { a: '#ffffff', z: '#ff4a8a', k: 1.25 });
+  } };
+});
+
+const yeti = toy((ap) => {
+  const { prims, joints } = chibi({ w: 1.35, fat: 1.15, head: [0.36, 0.33, 0.31], hy: 1.32, arm: 1.5, hand: 1.15, handReg: 1, footReg: 1, foot: 1.15 });
+  prims.push(E([0, 1.28, 0.13], [0.27, 0.22, 0.21], 'head', 1, 0.03), E([0, 0.95, 0], [0.38, 0.2, 0.25], 'body', 0, 0.1));
+  const f = face(prims, { nose: { y: 1.27, r: [0.06, 0.036, 0.03], reg: 5 }, smile: [0.15, 1.18, 0.03, 0.035], eye: [0.125, 1.365, 0.088], eo: { yaw: 0.16, brow: [1.2, 1.35, 0.034, 0] } });
+  return { prims, joints, ...f, look: LOOK('#1a7ac8', '#b0f0ff'), rough: 0.9, coat: 0, height: 2.0, blush: [0.22, 1.24, 0.26], parts: (b, body) => {
+    const hd = body.rigid('head'), W = C(ap.primaryColor); fangs(b, body, f.mouth, [3, 8], -0.065, 0.024); tufts(b.soft, body, { d: 0.036, len: 0.13, w: 0.05, a: W.clone().multiplyScalar(0.72).lerp(C('#8ab8e8'), 0.35), z: W, on: (q) => q.reg[0] > 0.75 && q.y > 0.3 && !(q.z > 0.1 && q.y > 1.12 && Math.abs(q.x) < 0.3), flow: (p) => [p.x * 0.8, p.y > 1.5 ? 0.6 : -1, p.z * 0.5] });
+    both((s) => tube(b.hard, [[s * 0.2, 1.57, 0.02], [s * 0.34, 1.68, 0.03], [s * 0.36, 1.84, 0.06]], (t) => 0.058 * Math.pow(1 - t, 0.7) + 0.005, '#6a7a9a', hd)); scarf(b, body, C(ap.accentColor), [0, 1.05, 0], 0.27, 0.24, 0.065, [[0.2, 0.36, 0.24], [0.3, 0.3, 0.2]]);
+    if (ap.hasCrest) { b.soft.mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.12, 30), M([0, 1.75, -0.02], [1, 1.3, 0.9], [-0.1, 0, 0]), C('#ffffff'), hd); b.soft.mesh(new THREE.TorusGeometry(0.18, 0.018, 8, 30), M([0, 1.7, -0.015], 1, [1.471, 0, 0]), C(ap.accentColor), hd); }
+    const ice = (s: 1 | -1, cs: string[], p: V3) => { const k = body.rigid(s > 0 ? 'arm_L' : 'arm_R'), m = M([s * p[0], p[1], p[2]], 1, [0.25, 0, s * -0.12]); b.hard.mesh(new THREE.ConeGeometry(0.105, 0.34, 24).rotateX(Math.PI), m, C('#e0a050'), k); for (let i = 0; i < 4; i++) strip(b.hard, m, Array.from({ length: 17 }, (_, j): V3 => { const r = 0.028 + i * 0.026; return [Math.sin(j * 0.4) * r, -0.1 + i * 0.075, Math.cos(j * 0.4) * r]; }), 0.007, '#a86a2a', k); cs.forEach((c, i) => b.gloss.mesh(new THREE.SphereGeometry(0.125 - i * 0.014, 20, 14), m.clone().multiply(M([i % 2 ? 0.02 : -0.01, 0.21 + i * 0.15, 0])), C(c), k)); b.gloss.mesh(new THREE.SphereGeometry(0.034, 12, 10), m.clone().multiply(M([0, 0.25 + cs.length * 0.145, 0])), C('#e0203a'), k); };
+    if (ap.weapon === 'none') { ice(-1, ['#ff9ac8', '#fff0c8', '#8ae0c0'], [0.5, 0.62, 0.28]); ice(1, ['#a86a3a', '#ffb0d0'], [0.5, 0.62, 0.28]); } belt(b, body, prims, 0.55, '#4a78c8', '#ffffff', 0.036);
+  } };
+});
+
+const firefly = toy((ap, glow) => {
+  const { prims, joints } = chibi({ w: 0.85, head: [0.34, 0.31, 0.31], belly: false, armReg: 5, handReg: 5, legReg: 5, footReg: 5, foot: 0.9 }); for (const p of prims) if (p.bone === 'body') p.reg = 5; prims.push(E([0, 1.33, 0.08], [0.27, 0.24, 0.25], 'head', 1, 0.02));
+  const f = face(prims, { smile: [0.12, 1.19, 0.05, 0.025], eye: [0.14, 1.36, 0.105], eo: { yaw: 0.18 } });
+  return { prims, joints, ...f, look: LOOK('#2a7a1a', '#e8ff7a', { irisR: 0.64 }), rough: 0.25, coat: 0.8, blush: [0.23, 1.24, 0.27], height: 1.9, parts: (b, body) => {
+    const hd = body.rigid('head'), bd = body.rigid('body'), tl = body.rigid(ap.hasTail ? 'tail' : 'body'); ball(b.glow, [0, 0.45, -0.38], [0.21, 0.19, 0.27], C(glow).lerp(C('#fff27a'), 0.6).multiplyScalar(1.15), tl, [0.45, 0, 0]); for (let i = 0; i < 3; i++) { const z = -0.28 - i * 0.1, r = [0.2, 0.215, 0.18][i]; b.gloss.mesh(new THREE.TorusGeometry(r, 0.017, 8, 36), M([0, 0.49 - i * 0.045, z], [1, 0.93, 1], [0.45, 0, 0]), C(ap.accentColor), tl); }
+    both((s) => { petal(b.glow, [[s * 0.1, 0.92, -0.17], [s * 0.42, 1.18, -0.36], [s * 0.75, 1.24, -0.46]], 0.15, '#d8f8e8', '#f8fff0', bd, [0, 0.3, 1], 0.05); petal(b.glow, [[s * 0.1, 0.84, -0.18], [s * 0.4, 0.84, -0.38], [s * 0.64, 0.72, -0.48]], 0.115, '#d8f8e8', '#f8fff0', bd, [0, 0.3, 1], 0.05); petal(b.gloss, [[s * 0.06, 1.0, -0.13], [s * 0.24, 0.98, -0.24], [s * 0.42, 0.8, -0.3]], 0.11, ap.primaryColor, C(ap.primaryColor).multiplyScalar(0.7), bd, [0, 0.4, 1], 0.3); tube(b.gloss, [[s * 0.1, 1.62, 0.02], [s * 0.17, 1.82, 0.04], [s * 0.31, 1.9, 0.12]], 0.014, ap.accentColor, hd); ball(b.glow, [s * 0.33, 1.91, 0.13], 0.045, C(glow).multiplyScalar(1.3), hd); });
+    if (ap.hasCrest) { hat(b, hd, 'cap', M([0, 1.5, -0.02], 1, [-0.1, 0, 0]), ap.primaryColor, ap.accentColor, 0.31); } scarf(b, body, C(ap.primaryColor), [0, 1.02, 0], 0.16, 0.16, 0.045, [[0.12, 0.3, -0.2]]);
+    if (ap.weapon === 'none') { const r = body.rigid('arm_R'), m = M([-0.4, 0.5, 0.18], 1, [0.5, 0, 0.15]); strip(b.hard, m, [[0, -0.35, 0], [0, 0.3, 0], [0, 0.72, 0], [0, 0.82, 0.12], [0, 0.76, 0.24]], 0.022, '#7a5a34', r, { rings: 30 }); const p = new THREE.Vector3(0, 0.6, 0.24).applyMatrix4(m), q: V3 = [p.x, p.y, p.z]; ball(b.glow, q, [0.085, 0.1, 0.085], '#fff0a0', r); cyl(b.gloss, [q[0], q[1] + 0.11, q[2]], 0.05, 0.11, 0.06, '#3a3a4a', r); cyl(b.gloss, [q[0], q[1] - 0.11, q[2]], 0.09, 0.09, 0.03, '#3a3a4a', r); for (let i = 0; i < 4; i++) { const a = i * 1.571 + 0.785; tube(b.gloss, [[q[0] + Math.sin(a) * 0.09, q[1] + 0.1, q[2] + Math.cos(a) * 0.09], [q[0] + Math.sin(a) * 0.105, q[1], q[2] + Math.cos(a) * 0.105], [q[0] + Math.sin(a) * 0.085, q[1] - 0.1, q[2] + Math.cos(a) * 0.085]], 0.01, '#3a3a4a', r); } }
+  } };
+});
+
+const phoenix = toy((ap, glow) => {
+  const prims: Prim[] = [E([0, 0.66, 0], [0.32, 0.34, 0.29], 'body', 0, 0), E([0, 0.6, 0.12], [0.23, 0.26, 0.2], 'body', 1, 0.05), E([0, 1.12, 0.03], [0.34, 0.31, 0.3], 'head', 0, 0.1), ...mirrored([E([0.35, 0.72, -0.02], [0.085, 0.17, 0.12], 'arm_L', 0, 0.05, [0, 0, 0.35]), K([0.13, 0.36, 0], [0.14, 0.08, 0.02], 0.06, 0.035, 'leg_L', 5, 0.05), ...[-0.5, 0, 0.5].map((a) => K([0.14, 0.05, 0.03], [0.14 + Math.sin(a) * 0.14, 0.035, 0.03 + Math.cos(a) * 0.16], 0.038, 0.022, 'leg_L', 5, 0.015))])];
+  const f = face(prims, { eye: [0.15, 1.15, 0.115], eo: { yaw: 0.22, brow: [1.2, 1.25, 0.03, 0], tilt: 0.25, squint: 0.88 } }), fire = (t: number) => C('#ffe04a').lerp(C('#ff3a1a'), t);
+  return { prims, joints: JOINTS({ head: [0, 0.9, 0], arm_L: [0.29, 0.82, 0], arm_R: [-0.29, 0.82, 0], leg_L: [0.13, 0.38, 0], leg_R: [-0.13, 0.38, 0], tail: [0, 0.5, -0.24] }), ...f, look: LOOK('#e04a0a', '#fff06a', { irisR: 0.62 }), face: [0, 1.12, 0.24], height: 1.75, armRestZ: 0, blush: [0.24, 1.05, 0.23], paint: (p, o) => { if (p.reg[0] > 0.6) o.lerp(C('#ffb02a'), smooth(1.15, 1.45, p.y) * 0.7); }, parts: (b, body) => {
+    const hd = body.rigid('head'); cone(b.gloss, [0, 1.07, 0.32], [0, -0.3, 1], 0.06, 0.16, '#ffc83a', hd); if (ap.hasCrest) for (let i = 0; i < 7; i++) { const a = (i - 3) * 0.2; petal(i % 2 ? b.glow : b.soft, [[Math.sin(a) * 0.1, 1.38, 0.02], [Math.sin(a) * 0.24, 1.55 + Math.cos(a) * 0.05, -0.05], [Math.sin(a * 1.4) * 0.3, 1.74 - Math.abs(a) * 0.15, -0.18]], 0.06, fire(1), fire(0), hd); }
+    both((s) => { const w = body.rigid(s > 0 ? 'arm_L' : 'arm_R'); for (let r = 0; r < 2; r++) for (let i = 0; i < 7; i++) { const a = 0.95 - i * 0.27, L = (r ? 0.3 : 0.55) * (1 - Math.abs(i - 2) * 0.05); petal(b.soft, [[s * 0.36, 0.8 - i * 0.03, -0.03 + r * 0.03], [s * (0.36 + Math.cos(a) * L * 0.55), 0.82 + Math.sin(a) * L * 0.6, -0.08 + r * 0.03], [s * (0.36 + Math.cos(a) * L * 1.1), 0.82 + Math.sin(a) * L * 1.05, -0.16 + r * 0.04]], 0.07, r ? fire(0.75) : fire(1), r ? fire(0.2) : fire(0.1), w, [0, 0, 1], 0.16); } });
+    if (ap.hasTail) for (let i = 0; i < 5; i++) { const a = (i - 2) * 0.33; petal(i % 2 ? b.glow : b.soft, [[Math.sin(a) * 0.06, 0.52, -0.24], [Math.sin(a) * 0.3, 0.55, -0.6], [Math.sin(a) * 0.55, 0.9 - Math.abs(a) * 0.3, -0.95]], 0.085, fire(1), fire(0), body.rigid('tail'), [0, 1, 0.4], 0.18); }
+    for (let i = 0; i < 8; i++) ball(b.glow, [Math.sin(i * 0.8) * 0.75, 0.4 + ((i * 3) % 8) * 0.16, Math.cos(i * 0.8) * 0.55 - 0.1], [0.018, 0.034, 0.018], i % 2 ? '#ffe04a' : glow, body.rigid('body')); tufts(b.soft, body, { d: 0.035, len: 0.09, w: 0.045, a: C('#ffb84a'), z: C('#fff0b8'), on: (q) => q.reg[1] > 0.7 && q.y < 0.82, flow: (p) => [p.x, -1, 0.3] });
+  } };
+});
+
+const bomb = toy((ap, glow) => {
+  const prims: Prim[] = [E([0, 0.78, 0], 0.43, 'body', 0, 0), ...stubby(0.18, 0.08), ...noodle(0.41, 0.7, 0.055)];
+  const f = face(prims, { smile: [0.17, 0.68, 0.0, 0.045], eye: [0.155, 0.9, 0.125], eo: { yaw: 0.2, brow: [1.2, 1.4, 0.032, 5], tilt: -0.2 } });
+  return { prims, joints: JOINTS({ head: [0, 0.85, 0], ...at(0.41, 0.7), leg_L: [0.18, 0.32, 0], leg_R: [-0.18, 0.32, 0] }), ...f, look: LOOK('#e0601a', '#ffe06a', { pupilR: 0.32 }), face: [0, 0.85, 0.3], height: 1.65, rough: 0.14, coat: 1, armRestZ: 0, blush: [0.28, 0.78, 0.29], parts: (b, body) => {
+    const hd = body.rigid('head'); for (let i = 2; i < 10; i++) { const p = f.mouth[i]; if (p) b.hard.mesh(new THREE.BoxGeometry(0.036, 0.05, 0.02), M([p[0], p[1] + 0.018, p[2] - 0.004]), C('#ffffff'), hd); }
+    cyl(b.gloss, [0, 1.23, -0.02], 0.12, 0.14, 0.1, '#7a8698', hd); b.gloss.mesh(new THREE.TorusGeometry(0.12, 0.02, 10, 30), M([0, 1.28, -0.02], 1, [1.571, 0, 0]), C('#a8b4c6'), hd); const w: V3[] = [[0, 1.27, -0.02], [0.02, 1.42, -0.03], [0.14, 1.52, -0.04], [0.25, 1.46, -0.02], [0.32, 1.56, 0.02]]; tube(b.soft, w, 0.027, (t) => (Math.sin(t * 60) > 0 ? C('#fff0d0') : C('#c89a5a')), hd, { rings: 50 });
+    ball(b.glow, [0.33, 1.6, 0.03], 0.055, '#fff4a0', hd); for (let i = 0; i < 10; i++) { const a = i * 2.4, u = 1 - (2 * (i + 0.5)) / 10, q = Math.sqrt(1 - u * u), d: V3 = [Math.sin(a) * q, u, Math.cos(a) * q], n = (k: number): V3 => [0.33 + d[0] * k, 1.6 + d[1] * k, 0.03 + d[2] * k]; tube(b.glow, [n(0.03), n(0.09), n(0.15 + (i % 2) * 0.05)], (t) => 0.018 * (1 - t) + 0.002, i % 2 ? '#ffb02a' : glow, hd); }
+    b.gloss.mesh(new THREE.TorusGeometry(0.432, 0.02, 10, 40, 3.142), M([0, 0.78, 0], 1, [1.571, 1.571, 0]), C('#5a6478'), hd); for (let i = 0; i < 10; i++) { const a = 0.9 + i * 0.5; ball(b.gloss, [0, 0.78 + Math.cos(a) * 0.45, -Math.abs(Math.sin(a)) * 0.45], 0.022, '#a8b4c6', hd); }
+    both((s) => { const k = body.rigid(s > 0 ? 'arm_L' : 'arm_R'); ball(b.gloss, [s * 0.61, 0.38, 0.22], 0.105, C(ap.accentColor), k); tube(b.soft, [[s * 0.61, 0.48, 0.22], [s * 0.64, 0.55, 0.22], [s * 0.7, 0.57, 0.24]], 0.012, '#fff0d0', k); ball(b.glow, [s * 0.71, 0.58, 0.245], 0.022, '#ffd84a', k); });
+  } };
+});
+
+const scarecrow = toy((ap, glow) => {
+  const { prims, joints } = chibi({ w: 0.95, head: [0.33, 0.31, 0.29], hand: 0.8, handReg: 1, footReg: 5, legReg: 5, belly: false }); for (const p of prims) if (p.bone === 'head') p.reg = 1;
+  const f = face(prims, { eye: [0.135, 1.37, 0.095], eo: { yaw: 0.2, brow: [1.1, 1.35, 0.022, 5] } });
+  if (ap.hasTail) prims.push(...chain([[0, 0.5, -0.17], [0, 0.44, -0.26]], [0.05, 0.03], 'tail', 1));
+  return { prims, joints, ...f, look: LOOK('#e06a0a', '#ffe07a', { irisR: 0.6 }), rough: 0.95, coat: 0, blush: [0.23, 1.24, 0.24], relief: (x, y, z) => (y > 1.0 ? 0.004 * (Math.sin(x * 120) * Math.sin(y * 120) + Math.sin(z * 90)) : 0), height: 1.95, parts: (b, body) => {
+    const hd = body.rigid('head'), bd = body.rigid('body'), S = (a: V3, c: V3, col: string) => tube(b.hard, [a, [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2 + 0.004], c], 0.008, col, hd), z = (x: number, y: number) => body.cast([x, y, 1], [0, 0, -1]).z + 0.006;
+    for (let i = 0; i < 9; i++) { const x0 = -0.16 + i * 0.036, x1 = x0 + 0.036, y = (x: number) => 1.2 - 0.06 * Math.cos((x / 0.18) * 1.5); S([x0, y(x0), z(x0, y(x0))], [x1, y(x1), z(x1, y(x1))], '#3a2418'); if (i % 2 === 0) S([x0 + 0.018, y(x0) + 0.035, z(x0, y(x0) + 0.035)], [x0 + 0.018, y(x0) - 0.035, z(x0, y(x0) - 0.035)], '#3a2418'); } cone(b.soft, [0, 1.275, 0.27], [0, -0.1, 1], 0.045, 0.13, '#ff8a2a', hd);
+    const straw = (o: V3, d: V3, n: number, L: number, k: typeof hd) => { for (let i = 0; i < n; i++) { const a = i * 2.4, q: V3 = [d[0] + Math.sin(a) * 0.45, d[1] + Math.cos(a * 1.7) * 0.25, d[2] + Math.cos(a) * 0.45]; tube(b.soft, [o, [o[0] + q[0] * L * 0.5, o[1] + q[1] * L * 0.5, o[2] + q[2] * L * 0.5], [o[0] + q[0] * L, o[1] + q[1] * L - 0.03, o[2] + q[2] * L]], (t) => 0.012 * (1 - t * 0.6), i % 3 ? '#ffd86a' : '#d8a02a', k); } };
+    for (let i = 0; i < 16; i++) { const a = 1.0 + i * 0.29; straw([Math.sin(a) * 0.29, 1.47, Math.cos(a) * 0.26], [Math.sin(a) * 0.7, -0.75, Math.cos(a) * 0.7], 3, 0.2, hd); } straw([0, 1.04, 0.1], [0, -0.4, 0.9], 9, 0.18, bd); both((s) => { straw([s * 0.38, 0.55, 0.1], [s * 0.4, -0.6, 0.5], 7, 0.17, body.rigid(s > 0 ? 'arm_L' : 'arm_R')); straw([s * 0.17, 0.2, 0.02], [s * 0.2, -0.4, 0.2], 7, 0.17, body.rigid(s > 0 ? 'leg_L' : 'leg_R')); });
+    wrapJ(b.soft, body, prims, { y: [0.42, 0.95], c: ap.primaryColor, off: 0.022, flare: 0.06 }); for (const [x, y, c] of [[0.1, 0.62, '#4a8ac8'], [-0.11, 0.78, '#e0b83a']] as Array<[number, number, string]>) b.soft.mesh(new THREE.BoxGeometry(0.12, 0.12, 0.012), M([x, y, body.cast([x, y, 1], [0, 0, -1]).z + 0.032], 1, [0, x * 2, x * 2]), C(c), bd); belt(b, body, prims, 0.53, '#d8b06a', undefined, 0.045);
+    if (ap.hasCrest) { hat(b, hd, 'wizard', M([0, 1.52, -0.02], [1.1, 0.75, 1.1], [-0.12, 0, 0.1]), '#6a4a2a', '#e0382e', 0.25); ball(b.soft, [-0.33, 1.72, 0], [0.08, 0.085, 0.12], '#2a2438', hd); ball(b.soft, [-0.33, 1.83, 0.08], 0.062, '#2a2438', hd); cone(b.gloss, [-0.33, 1.83, 0.13], [0, -0.1, 1], 0.022, 0.075, '#ffb02a', hd); both((s) => ball(b.glow, [-0.33 + s * 0.035, 1.85, 0.125], 0.013, '#ffffff', hd)); petal(b.soft, [[-0.33, 1.72, -0.08], [-0.33, 1.7, -0.18], [-0.33, 1.72, -0.27]], 0.045, '#2a2438', '#4a4468', hd, [0, 1, 0]); }
+    if (ap.weapon === 'none') { const r = body.rigid('arm_R'), m = M([-0.41, 0.48, 0.16], 1, [0.35, 0, 0.12]); strip(b.hard, m, [[0, -0.42, 0], [0, 0.2, 0], [0, 0.72, 0]], 0.024, '#8a5a30', r); strip(b.gloss, m, [[-0.14, 0.72, 0], [0, 0.7, 0], [0.14, 0.72, 0]], 0.02, '#a8b4c4', r); for (const x of [-0.14, 0, 0.14]) strip(b.gloss, m, [[x, 0.7, 0], [x * 1.1, 0.85, 0.02], [x, 1.02, 0]], (t) => 0.02 * (1 - t) + 0.004, '#c8d4e2', r); } void glow;
+  } };
+});
+
+export const HORDE_D: Record<string, Build> = {
+  tostin_v2: toaster, sandion_v2: melon, aguacatin_v2: avocado, relojin_v2: clock, gomin_v2: gummy, yetin_v2: yeti, farolin_v2: firefly, fenixin_v2: phoenix, bombin_v2: bomb, espantin_v2: scarecrow,
+};
