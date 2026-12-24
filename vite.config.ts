@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './', // rutas relativas: la app se sirve desde una subcarpeta en GitHub Pages
     plugins: [
       react(),
       tailwindcss(),
