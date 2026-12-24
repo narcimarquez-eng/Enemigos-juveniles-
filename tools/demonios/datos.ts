@@ -1,4 +1,5 @@
 import type { SkillLayer } from '../../src/engine/skillFx';
+import { DEMONIOS2, PASOS2 } from './bestiario2';
 import { fxBeam as beam, fxBolt as bolt, fxBurst as burst, fxDisc as disc, fxDome as dome, fxJet as jet, fxOrbit as orbit, fxRain as rain, fxRing as ring, fxShots as shots, fxSpikes as spikes, fxVortex as vortex, fxWave as wave } from '../../src/engine/skillKit';
 
 /** Bestiario de los demonios: de qué animal salen, qué les pasa por fuera y qué saben hacer. */
@@ -8,15 +9,16 @@ export interface Aspecto {
   piel: 'pelo' | 'cuero' | 'escama'; bulto: number; costillas?: number; grietas?: number;
   cuernos?: 'carnero' | 'toro' | 'cabra' | 'recto' | 'corona'; astas?: boolean; craneo?: boolean; ojos?: number;
   puas?: number; colmillos?: number; garras?: boolean; llamas?: Array<'crin' | 'cola' | 'patas'>; alas?: number; cabezas?: number; colas?: number; collar?: boolean; aleta?: boolean; diablo?: boolean;
+  /** Aves y murciélago: siempre en el aire, con las alas abiertas. */ vuela?: boolean; /** Tipo de cuerpo para el catálogo, si no es un cuadrúpedo. */ cuerpo?: string;
   ataque: 'cornada' | 'zarpazo';
 }
 type Pose = 'rugido' | 'pisoton' | 'salto' | 'carga' | 'giro';
 type Rango = 'Comun' | 'Elite' | 'Minijefe' | 'Jefe';
-type Ficha = [nombre: string, titulo: string, rango: Rango, nivel: number, elemento: string, ia: string, botin: string[], aspecto: Aspecto, habilidad: [nombre: string, desc: string, pose: Pose, segundos: number, ...SkillLayer[]]];
+export type Ficha = [nombre: string, titulo: string, rango: Rango, nivel: number, elemento: string, ia: string, botin: string[], aspecto: Aspecto, habilidad: [nombre: string, desc: string, pose: Pose, segundos: number, ...SkillLayer[]]];
 
 const PEZ = ['walk', 'gallop', 'alert', 'rest'], CAZA = ['walk', 'run', 'idle', 'sleep'], SALTA = ['bound', 'run', 'alert', 'idle'], ANDA = ['walk', 'run', 'alert', 'rest'], NADA = ['walk', 'bound', 'alert', 'rest'];
 /** Paso, carrera, quieto y tumbado de cada animal en animaJS. */
-export const PASOS: Record<string, string[]> = { ciervo: PEZ, cierva: PEZ, corzo: PEZ, jabali: PEZ, cerdo: PEZ, caballo: PEZ, burro: PEZ, vaca: PEZ, oveja: PEZ, cabra: PEZ, reno: PEZ, alce: PEZ, bisonte: PEZ, rebeco: PEZ, ibice: PEZ, zorro: CAZA, lobo: CAZA, lince: CAZA, oso: CAZA, perro: ['walk', 'run', 'alert', 'rest'], conejo: SALTA, liebre: SALTA, ardilla: SALTA, tejon: ANDA, nutria: NADA, marmota: ANDA };
+export const PASOS: Record<string, string[]> = { ciervo: PEZ, cierva: PEZ, corzo: PEZ, jabali: PEZ, cerdo: PEZ, caballo: PEZ, burro: PEZ, vaca: PEZ, oveja: PEZ, cabra: PEZ, reno: PEZ, alce: PEZ, bisonte: PEZ, rebeco: PEZ, ibice: PEZ, zorro: CAZA, lobo: CAZA, lince: CAZA, oso: CAZA, perro: ['walk', 'run', 'alert', 'rest'], conejo: SALTA, liebre: SALTA, ardilla: SALTA, tejon: ANDA, nutria: NADA, marmota: ANDA, ...PASOS2 };
 
 export const DEMONIOS: Record<string, Ficha> = {
   lobo: ['Fenrok, Lobo del Averno', 'Rastreador de almas de pelaje en brasas', 'Elite', 34, 'Fuego Infernal', 'Pack Hunter', ['Colmillo de Fenrok', 'Ceniza Viva'],
@@ -97,6 +99,7 @@ export const DEMONIOS: Record<string, Ficha> = {
   cerdo: ['Legión, Cerdo Poseído', 'Somos muchos', 'Elite', 31, 'Carne Maldita', 'Swarm', ['Carne Cosida', 'Ojo de Legión'],
     { base: ['farmyard', 'pig', 0.9, 4.5, 1.35], col: ['#b87a72', '#6a2a2e', '#c8ff4a'], piel: 'cuero', bulto: 0.28, ojos: 8, colmillos: 0.16, cuernos: 'cabra', grietas: 0.8, puas: 6, garras: true, ataque: 'cornada' },
     ['Somos Muchos', 'Todos los ojos se abren y la carne estalla.', 'giro', 2.6, burst('#d8ff6a', '#8a2a2e', 3.4, 2.2, 280), disc('pool', '#a8d82a', 2.9), shots('bubble', '#d8ff5a', '#7a2a2e', 4.8, 14), ring('#c8ff4a', '#ff8a7a', 4, 4)]],
+  ...DEMONIOS2,
 };
 
 const TABLA = { Comun: [3400, 260, 140, 6, 900], Elite: [9800, 520, 340, 12, 3200], Minijefe: [26000, 880, 560, 18, 11000], Jefe: [62000, 1350, 820, 24, 32000] } as const;
@@ -104,5 +107,5 @@ const RANGO = { Comun: 'Comun', Elite: 'Elite', Minijefe: 'Mini-Boss', Jefe: 'Ra
 /** Ficha del catálogo, en la misma escala que los realistas. */
 export function ficha(id: string) {
   const [nombre, titulo, rango, nivel, elemento, comportamiento, botin, a, [hn, hd, , segundos, ...capas]] = DEMONIOS[id], [vida, ataque, defensa, critico, xp] = TABLA[rango], k = 0.7 + (nivel % 10) * 0.05, duro = 1 + a.bulto * 0.5;
-  return { id: `demonio_${id}`, nombre, clase: 'demonio', titulo, animal: id, rango: RANGO[rango], nivel, elemento, cuerpo: a.alas ? 'cuadrúpedo alado' : 'cuadrúpedo', comportamiento, stats: { vida: Math.round((vida * k * duro) / 100) * 100, ataque: Math.round((ataque * k) / 10) * 10, defensa: Math.round((defensa * k * duro) / 10) * 10, velocidad: Math.round(90 + a.base[3] * 9), critico, deteccion: rango === 'Jefe' ? 22 : 16, alcance: +(1.2 + a.base[4] * 0.8).toFixed(1), experiencia: Math.round((xp * k) / 100) * 100 }, velocidadMs: { paso: a.base[2], carrera: a.base[3] }, botin, habilidad: { nombre: hn, descripcion: hd, segundos, capas } };
+  return { id: `demonio_${id}`, nombre, clase: 'demonio', titulo, animal: id, rango: RANGO[rango], nivel, elemento, cuerpo: a.cuerpo ? a.cuerpo + (a.alas ? ' alada' : '') : a.vuela ? 'ave voladora' : a.alas ? 'cuadrúpedo alado' : 'cuadrúpedo', comportamiento, stats: { vida: Math.round((vida * k * duro) / 100) * 100, ataque: Math.round((ataque * k) / 10) * 10, defensa: Math.round((defensa * k * duro) / 10) * 10, velocidad: Math.round(90 + a.base[3] * 9), critico, deteccion: rango === 'Jefe' ? 22 : 16, alcance: +(1.2 + a.base[4] * 0.8).toFixed(1), experiencia: Math.round((xp * k) / 100) * 100 }, vuela: !!a.vuela, velocidadMs: { paso: a.base[2], carrera: a.base[3] }, botin, habilidad: { nombre: hn, descripcion: hd, segundos, capas } };
 }

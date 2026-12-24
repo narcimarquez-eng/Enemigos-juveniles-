@@ -75,3 +75,4 @@ export class Taller {
     });
   }
 }
+Taller.anima = { makeSurface, orient };
