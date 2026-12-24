@@ -1,34 +1,35 @@
 # Instrucciones para una IA: elegir enemigos y ponerlos en un juego web
 
-Esta carpeta tiene **100 enemigos 3D listos para Three.js** (50 realistas y 50 juveniles), con esqueleto, animaciones y una habilidad especial con partículas. No hace falta generar ni modelar nada: elige, copia y usa.
+Esta carpeta tiene **166 enemigos 3D listos para Three.js** (70 realistas, 70 juveniles y 26 demonios salidos de animales), con esqueleto, animaciones y una habilidad especial con partículas. No hace falta generar ni modelar nada: elige, copia y usa.
 
 ## 1. Qué hay
 
 | Archivo | Para qué |
 |---|---|
-| `fotos/hoja_realistas.jpg`, `fotos/hoja_juveniles.jpg` | Los 100 de un vistazo, con su `id`. **Empieza por aquí** si puedes ver imágenes |
-| `fotos/habilidades_realistas.jpg`, `fotos/habilidades_juveniles.jpg` | La habilidad especial de cada uno en pleno efecto |
+| `fotos/hoja_realistas.jpg`, `fotos/hoja_juveniles.jpg`, `fotos/hoja_demonios.jpg` | Los 166 de un vistazo, con su `id` (en la hoja de demonios va sin el prefijo: `lobo` es `demonio_lobo`). **Empieza por aquí** si puedes ver imágenes |
+| `fotos/habilidades_realistas.jpg`, `fotos/habilidades_juveniles.jpg`, `fotos/habilidades_demonios.jpg` | La habilidad especial de cada uno en pleno efecto |
 | `fotos/<id>.jpg` | Foto de cada enemigo, hecha con el modelo Medio que usarás |
-| `CATALOGO.md` | Tabla legible de los 100 |
+| `CATALOGO.md` | Tabla legible de los 166 |
 | `catalogo.json` | Ficha completa de cada uno: medidas, stats, animaciones, archivos y habilidad |
-| `glb/<id>_LOD1.glb` | Modelo Medio, 8.000 triángulos |
-| `glb/<id>_LOD2.glb` | Modelo Móvil, 3.000 triángulos |
+| `glb/<id>_LOD1.glb` | Modelo Medio, unos 10.000 triángulos (hasta 18.000 en algún demonio). Realistas y demonios llevan texturas de color y relieve |
+| `glb/<id>_LOD2.glb` | Modelo Móvil, de 2.300 a 5.000 triángulos |
 | `enemigos.js` | Cargador: copias, animaciones, cambio de detalle y partículas |
 | `efectos.js` | Dibuja las partículas de las habilidades |
+| `galeria.html`, `galeria.js` | Galería 3D para ver, animar y descargar cualquiera |
 | `index.html`, `horda.js` | Ejemplo completo que funciona |
 
 ## 2. Cómo elegir
 
 Mira primero las hojas de fotos y luego confirma los datos en `catalogo.json`. Criterios:
 
-1. **Un solo estilo por juego.** No mezcles `realista` y `juvenil` salvo que lo pida la persona: el acabado y las proporciones no casan.
+1. **Un solo estilo por juego.** No mezcles `realista` y `juvenil` salvo que lo pida la persona: el acabado y las proporciones no casan. Los `demonio` sí combinan con los `realista`: son animales corrompidos y comparten escala de stats. En su ficha, `animal` dice de cuál salen, por si el juego tiene ese mismo animal en versión normal.
 2. **Encaje con el mundo**: `elemento`, bioma y tono de la partida.
-3. **Papeles distintos**, no diez variantes del mismo. Una base que funciona: 3 o 4 comunes, 1 a distancia, 1 rápido, 1 tanque, 1 o 2 minijefes y 1 jefe. Usa `rango`, `comportamiento`, `stats` y `medidasM`.
+3. **Papeles distintos**, no diez variantes del mismo. Una base que funciona: 3 o 4 comunes, 1 a distancia, 1 rápido, 1 tanque, 1 o 2 minijefes y 1 jefe. Los rangos de menor a mayor: `Comun`, `Elite`, `Mini-Boss` y `Raid Boss` (en juveniles `Común`, `Élite`, `Minijefe` y `Jefe`). Usa `rango`, `comportamiento`, `stats` y `medidasM`.
 4. **Siluetas distintas**: que se reconozcan de lejos. Combina bípedos, cuadrúpedos, voladores y tamaños.
 5. **Habilidades distintas**: compara `habilidad.capas` y `alcanceVisualM` para no repetir el mismo efecto.
 6. **Peso**: cada enemigo descarga sus dos GLB (`archivos.kb`). Para la primera pantalla, mejor entre 6 y 10 enemigos.
 
-Los realistas con pelo denso (hombre lobo, yeti, osos) pierden parte del pelaje en estas versiones ligeras: decide por la foto, no por el nombre. Explica a la persona qué has elegido y por qué.
+En la versión Móvil los realistas con pelo denso pierden mechones: decide por la foto, no por el nombre. Explica a la persona qué has elegido y por qué.
 
 ## 3. Cómo usarlos
 
@@ -63,6 +64,7 @@ Las escenas necesitan luz: al menos una `DirectionalLight` y un entorno (`RoomEn
 | Nombre | Uso | Cómo |
 |---|---|---|
 | `Idle`, `Walk` | Reposo y avance | en bucle: `e.play('Walk')` |
+| `Run` | Carrera, **solo demonios** (`velocidadMs` en la ficha) | en bucle |
 | `Attack` | Ataque básico | `e.play('Attack', { once: true, then: 'Idle' })` |
 | `Hit` | Recibe daño | `once`, `then: 'Idle'` |
 | `Death` | Muere | `{ once: true }`, sin `then`: se queda en el suelo |
@@ -124,11 +126,12 @@ Pon el golpe fuerte a partir de `t = 0.42`, no pases de 5 capas y mantén `n` po
 
 ## 5. Cuidado con esto
 
-- **Las stats no son comparables entre clases.** Los realistas usan números de RPG (miles de puntos de vida) y los juveniles, escala de acción (vida en cientos, daño en corazones). Ajústalas al juego: no se han equilibrado jugando.
+- **Las stats no son comparables entre clases.** Los realistas y los demonios usan números de RPG (miles de puntos de vida) y los juveniles, escala de acción (vida en cientos, daño en corazones). Ajústalas al juego: no se han equilibrado jugando.
 - `cuerpo` y `movimiento` son orientativos (la naga `ishara` figura como bípeda): manda la foto.
 - Las partículas brillan sumando luz: sobre fondos muy claros casi no se ven. Mejor escenarios medios u oscuros.
 - No clones `kind.files` ni `e.root` a mano: usa `spawn()`, que duplica bien el esqueleto.
-- No cargues los 100 a la vez: son unos 45 MB.
+- No cargues todos a la vez: son unos 160 MB. Un realista o un demonio pesa entre 1 y 1,9 MB sumando sus dos versiones; un juvenil, medio.
+- Los demonios parten de los animales de animaJS (MIT): si los usas, incluye `LICENCIA-animaJS.txt` en los créditos del juego.
 - El modelo Alto (20.000 triángulos) no está aquí. Se descarga desde las apps: [realistas](https://narcimarquez-eng.github.io/Enemigo-rpg/) y [juveniles](https://narcimarquez-eng.github.io/Enemigos-juveniles-/), en "Versión para juegos (.GLB)".
 
 ## 6. Antes de dar el trabajo por hecho

@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { loadCatalog, settings } from './enemigos.js';
 
-const KINDS = ['hrodulf', 'leonzo', 'asteron', 'bandu', 'tharrox', 'zumbi', 'mordek', 'medusina', 'sobekar', 'tornilin', 'velkara', 'rexito'];
+const KINDS = ['hrodulf', 'leonzo', 'asteron', 'bandu', 'tharrox', 'zumbi', 'demonio_lobo', 'medusina', 'demonio_caballo', 'tornilin', 'demonio_cabra', 'rexito'];
 const STEPS = [10, 25, 50, 100], EDGE = 13, CENTER = 2.6;
 const $ = (id) => document.getElementById(id), stage = $('stage'), say = (t) => { $('note').textContent = t; $('note').hidden = !t; };
 const num = (n) => Math.round(n).toLocaleString('es');

@@ -1,7 +1,7 @@
 // Cargador de enemigos para juegos web con Three.js.
 //
 //   import { loadCatalog } from './enemigos.js';
-//   const catalog = await loadCatalog();              // fichas de los 100 enemigos
+//   const catalog = await loadCatalog();              // fichas de todos los enemigos
 //   const wolf = await catalog.load('hrodulf');       // descarga sus dos versiones
 //   const e = wolf.spawn();  scene.add(e.root);
 //   e.play('Walk');
@@ -10,7 +10,7 @@
 //   e.dispose();                                      // al quitarlo de la escena
 //
 // Animaciones de todos: Idle, Walk, Attack, Hit, Death, SpecialSkill.
-// Los realistas añaden JumpBite, StunCombo y Whirlwind.
+// Los realistas añaden JumpBite, StunCombo y Whirlwind; los demonios, Run.
 //
 // Todas las copias de un enemigo comparten malla y texturas. De cerca se ve la versión
 // Medio (LOD1) y de lejos la Móvil (LOD2); al cambiar, la animación sigue por donde iba.
