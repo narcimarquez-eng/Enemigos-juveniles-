@@ -4,7 +4,7 @@ import { JsonModal } from './components/JsonModal';
 import { TopBar } from './components/TopBar';
 import { Viewport3D, Viewport3DHandle } from './components/Viewport3D';
 import { DEFAULT_HERO, normalizeHeroConfig } from './data/heroPresets';
-import { DEFAULT_PRESETS, normalizeEnemyConfig } from './data/presets';
+import { DEFAULT_PRESETS, isVisibleArchetype, normalizeEnemyConfig } from './data/presets';
 import { sfx } from './engine/audio';
 import {
   CameraPreset,
@@ -15,7 +15,9 @@ import {
 } from './types/enemy';
 import { HeroConfig } from './types/hero';
 
-const STORAGE_KEY = 'forja_de_bestias_bestiary_v6';
+const STORAGE_KEY = 'forja_de_bestias_bestiary_v7';
+// Se lee pero no se reescribe: ahí quedan intactos los modelos de serie retirados que alguien editara
+const V6_KEY = 'forja_de_bestias_bestiary_v6';
 const HERO_STORAGE_KEY = 'forja_de_bestias_hero_v1';
 const LEGACY_KEYS = [
   'forja_de_bestias_bestiary_v5',
@@ -25,16 +27,25 @@ const LEGACY_KEYS = [
   'forja_de_bestias_bestiary_v1',
 ];
 
+/** De serie en su orden habitual y, detrás, las creaciones propias. */
+const order = (id: string) => {
+  const i = DEFAULT_PRESETS.findIndex((p) => p.id === id);
+  return i < 0 ? DEFAULT_PRESETS.length : i;
+};
+
 function loadBestiary(): EnemyConfig[] {
   try {
-    const rawV6 = localStorage.getItem(STORAGE_KEY);
-    if (rawV6) {
-      const parsed = JSON.parse(rawV6) as EnemyConfig[];
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(V6_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as EnemyConfig[];
       if (Array.isArray(parsed) && parsed.length > 0) {
-        const normalized = parsed.map(normalizeEnemyConfig);
+        // Fuera los modelos de serie retirados; las creaciones propias se conservan
+        const normalized = parsed
+          .map(normalizeEnemyConfig)
+          .filter((item) => !String(item.id).startsWith('preset-') || isVisibleArchetype(item.appearance.archetype));
         const existingIds = new Set(normalized.map((item) => item.id));
         const missingPresets = DEFAULT_PRESETS.filter((p) => !existingIds.has(p.id));
-        return [...normalized, ...missingPresets];
+        return [...normalized, ...missingPresets].sort((a, b) => order(a.id) - order(b.id));
       }
     }
     for (const key of LEGACY_KEYS) {

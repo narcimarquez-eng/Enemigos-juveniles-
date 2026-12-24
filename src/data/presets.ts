@@ -12,6 +12,7 @@ import {
   StatusEffect,
   WeaponType,
 } from '../types/enemy';
+import { JUVENILE_SKILLS } from './juvenileSkills';
 import { skillAttacks,
   EXTRA_ARCHETYPE_LABELS,
   EXTRA_CREATURE_SPECS,
@@ -288,7 +289,7 @@ export const LOOT_LABELS: Record<LootDrop, string> = {
   ancient_core: 'Núcleo de Malicia',
 };
 
-export const DEFAULT_PRESETS: EnemyConfig[] = [
+const ALL_PRESETS: EnemyConfig[] = [
   {
     id: 'preset-volt-kitsune',
     name: 'Zorro Volt',
@@ -1618,6 +1619,12 @@ export const DEFAULT_PRESETS: EnemyConfig[] = [
   },
   ...EXTRA_PRESETS,
 ];
+
+/** Lo que enseña la app: solo los Juveniles V2. Los demás modelos siguen disponibles para fichas guardadas o importadas. */
+export const isVisibleArchetype = (arch: EnemyArchetype) => arch in JUVENILE_SKILLS;
+
+export const DEFAULT_PRESETS = ALL_PRESETS.filter((p) => isVisibleArchetype(p.appearance.archetype));
+export const VISIBLE_ARCHETYPES = DEFAULT_PRESETS.map((p) => p.appearance.archetype);
 
 export function normalizeEnemyConfig(raw: EnemyConfig): EnemyConfig {
   const arch = raw.appearance?.archetype || 'volt_kitsune';

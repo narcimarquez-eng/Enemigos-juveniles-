@@ -30,13 +30,10 @@ import {
   COMBAT_STYLE_LABELS,
   computeEnemyMetrics,
   DEFAULT_PRESETS,
+  VISIBLE_ARCHETYPES,
   ELEMENT_META,
-  getCreatureCategory,
-  INFANTIL_ARCHETYPES,
   isCharmingArchetype,
-  JUVENIL_ARCHETYPES,
   LOOT_LABELS,
-  OSCURO_ARCHETYPES,
   PARRY_REACTION_LABELS,
   PATROL_LABELS,
   STATUS_EFFECT_LABELS,
@@ -47,7 +44,6 @@ import {
   AttackPattern,
   CameraPreset,
   CombatStyle,
-  CreatureCategory,
   ElementType,
   EnemyArchetype,
   EnemyAttack,
@@ -214,11 +210,7 @@ export function ControlDock({
   onResetDefault,
 }: ControlDockProps) {
   const [tab, setTab] = useState<DockTab>('model');
-  const [styleGroup, setStyleGroup] = useState<CreatureCategory>(() =>
-    getCreatureCategory(enemy.appearance.archetype)
-  );
   const [archSearch, setArchSearch] = useState('');
-  const [bestiaryFilter, setBestiaryFilter] = useState<'all' | CreatureCategory>('all');
   const [bestiarySearch, setBestiarySearch] = useState('');
   const [selectedAttackId, setSelectedAttackId] = useState<string>(enemy.attacks[0]?.id || '');
 
@@ -236,30 +228,14 @@ export function ControlDock({
   };
 
   const isCurrentCharming = isCharmingArchetype(enemy.appearance.archetype);
-  const allArchetypes: EnemyArchetype[] = [
-    ...INFANTIL_ARCHETYPES,
-    ...JUVENIL_ARCHETYPES,
-    ...OSCURO_ARCHETYPES,
-  ];
   const normalizedArchQuery = archSearch.trim().toLowerCase();
-  const categoryArchetypes =
-    styleGroup === 'infantil'
-      ? INFANTIL_ARCHETYPES
-      : styleGroup === 'juvenil'
-        ? JUVENIL_ARCHETYPES
-        : OSCURO_ARCHETYPES;
-  const visibleArchetypes = normalizedArchQuery
-    ? allArchetypes.filter((arch) =>
-        ARCHETYPE_LABELS[arch].toLowerCase().includes(normalizedArchQuery)
-      )
-    : categoryArchetypes;
+  const visibleArchetypes = VISIBLE_ARCHETYPES.filter((arch) =>
+    ARCHETYPE_LABELS[arch].toLowerCase().includes(normalizedArchQuery)
+  );
 
   const activeSwatches = isCurrentCharming ? CHARMING_SWATCHES : DARK_SWATCHES;
   const normalizedBestiaryQuery = bestiarySearch.trim().toLowerCase();
   const filteredBestiary = bestiary.filter((item) => {
-    if (bestiaryFilter !== 'all' && getCreatureCategory(item.appearance.archetype) !== bestiaryFilter) {
-      return false;
-    }
     if (normalizedBestiaryQuery) {
       const label = ARCHETYPE_LABELS[item.appearance.archetype].toLowerCase();
       return (
@@ -284,7 +260,6 @@ export function ControlDock({
   };
 
   const handleSelectArchetype = (arch: EnemyArchetype) => {
-    setStyleGroup(getCreatureCategory(arch));
     const matchingPreset = DEFAULT_PRESETS.find((p) => p.appearance.archetype === arch);
     if (matchingPreset) {
       patchAppearance({
@@ -500,33 +475,6 @@ export function ControlDock({
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-1.5">
                     <span className="text-xs text-slate-400 shrink-0">Arquetipo 3D</span>
-                    <div className="inline-flex items-center gap-0.5 p-0.5 bg-white/6 rounded-lg">
-                      {(
-                        [
-                          ['infantil', `Infantil (${INFANTIL_ARCHETYPES.length})`],
-                          ['juvenil', `Juvenil (${JUVENIL_ARCHETYPES.length})`],
-                          ['oscuro', `Oscuro (${OSCURO_ARCHETYPES.length})`],
-                        ] as const
-                      ).map(([catId, catLabel]) => (
-                        <button
-                          key={catId}
-                          type="button"
-                          onClick={() => {
-                            setStyleGroup(catId);
-                            setArchSearch('');
-                          }}
-                          className={`px-1.5 py-0.5 text-[10px] rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                            styleGroup === catId && !normalizedArchQuery
-                              ? catId === 'oscuro'
-                                ? 'bg-white text-[#090c11] font-semibold'
-                                : 'bg-[#2dd4bf] text-[#061312] font-semibold'
-                              : 'text-slate-400 hover:text-white'
-                          }`}
-                        >
-                          {catLabel}
-                        </button>
-                      ))}
-                    </div>
                   </div>
                   <div className="relative">
                     <Search className="w-3 h-3 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -534,7 +482,7 @@ export function ControlDock({
                       type="text"
                       value={archSearch}
                       onChange={(e) => setArchSearch(e.target.value)}
-                      placeholder={`Buscar entre ${allArchetypes.length} criaturas...`}
+                      placeholder={`Buscar entre ${VISIBLE_ARCHETYPES.length} criaturas...`}
                       className="w-full pl-7 pr-2.5 py-1 text-[11px] bg-[#141a24] border border-white/8 rounded-lg text-white placeholder:text-slate-500 focus:outline-none focus:border-[#2dd4bf]"
                     />
                   </div>
@@ -1364,29 +1312,6 @@ export function ControlDock({
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <div className="inline-flex items-center gap-1 p-0.5 bg-white/5 rounded-lg">
-                    {(
-                      [
-                        ['all', `Todos (${bestiary.length})`],
-                        ['infantil', `Infantil (${INFANTIL_ARCHETYPES.length})`],
-                        ['juvenil', `Juvenil (${JUVENIL_ARCHETYPES.length})`],
-                        ['oscuro', `Oscuro (${OSCURO_ARCHETYPES.length})`],
-                      ] as const
-                    ).map(([fId, fLabel]) => (
-                      <button
-                        key={fId}
-                        type="button"
-                        onClick={() => setBestiaryFilter(fId)}
-                        className={`px-2.5 py-1 text-[11px] rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                          bestiaryFilter === fId
-                            ? 'bg-white text-[#090c11] font-semibold'
-                            : 'text-slate-400 hover:text-white'
-                        }`}
-                      >
-                        {fLabel}
-                      </button>
-                    ))}
-                  </div>
                   <div className="relative w-44">
                     <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
@@ -1434,7 +1359,6 @@ export function ControlDock({
                       <button
                         type="button"
                         onClick={() => {
-                          setStyleGroup(getCreatureCategory(item.appearance.archetype));
                           onSelectPreset(item);
                         }}
                         className="flex-1 text-left min-w-0 cursor-pointer"
