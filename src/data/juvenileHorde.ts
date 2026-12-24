@@ -108,13 +108,15 @@ const REACH: Record<AttackPattern, [range: number, arc: number, windup: number, 
 const entries = Object.entries(ROWS) as Array<[EnemyArchetype, Row]>;
 
 /** Fichas completas; la vida, el daño y el botín salen del rango, y el ritmo de cómo se mueve. */
-export const JUVENILE_HORDE_LIST: ParametricCreatureSpec[] = entries.map(([archetype, [name, rank, element, motion, style, scale, [primaryColor, secondaryColor, accentColor], attacks, , noTail]]) => {
+export const JUVENILE_HORDE_LIST: ParametricCreatureSpec[] = entries.map(([archetype, [name, rank, element, motion, style, scale, [primaryColor, secondaryColor, accentColor], attacks, skill, noTail]]) => {
   const [hp, dmg, poise, loot] = TIER[rank], heavy = motion === 'heavy', defensive = style === 'defensive';
+  // Los que atacan de lejos se quedan donde también alcanza su habilidad
+  const near = Math.min(5.5, Math.floor((skill[4][1] * 0.95 - 0.6) * 10) / 10);
   return {
     archetype, name: `${name} (V2)`, category: 'juvenil', rank, body: 'chubby_biped', head: 'dragon_knight', accessory: 'none', motion, wingStyle: 'cute', element,
     primaryColor, secondaryColor, accentColor, scale, weapon: 'none', hasShield: false, hasCrest: true, hasWings: false, hasTail: !noTail, corruption: 0,
     hp: Math.round((hp * (heavy ? 1.15 : 1) * (defensive ? 1.1 : 1)) / 5) * 5, speed: heavy ? 3.2 : motion === 'athletic' ? 5.8 : 4.6, defense: Math.round(poise * (defensive ? 0.36 : 0.24)), poise, cadence: heavy ? 0.85 : 1.25, loot,
-    patrol: PATROL[style], style, preferredRange: style === 'ranged' ? 5.5 : 2.6, parry: heavy ? 'stagger' : style === 'tactical' || defensive ? 'counter' : 'retreat',
+    patrol: PATROL[style], style, preferredRange: style === 'ranged' ? near : 2.6, parry: heavy ? 'stagger' : style === 'tactical' || defensive ? 'counter' : 'retreat',
     attacks: attacks.map(([atk, pattern, status = 'none']) => { const [range, arc, windup, cd] = REACH[pattern]; return { name: atk, pattern, dmg, range, arc, windup: windup + (heavy ? 0.2 : 0), cd: cd + (heavy ? 0.4 : 0), status }; }),
   };
 });

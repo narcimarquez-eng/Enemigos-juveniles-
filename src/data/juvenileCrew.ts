@@ -32,7 +32,7 @@ export const JUVENILE_CREW_LIST: ParametricCreatureSpec[] = [
     primaryColor: '#ffb02e', secondaryColor: '#fff3d6', accentColor: '#ff6a8a', scale: 1.05,
     weapon: 'none', hasShield: false, hasCrest: true, hasWings: false, hasTail: true, corruption: 0,
     hp: 140, speed: 4.2, defense: 10, poise: 28, cadence: 1.1, loot: 'heart',
-    patrol: 'wander', style: 'tactical', preferredRange: 3.4, parry: 'retreat',
+    patrol: 'wander', style: 'tactical', preferredRange: 2.6, parry: 'retreat',
     attacks: [
       { name: 'Pinchazo', pattern: 'radial_aoe', dmg: 1.5, range: 2.4, arc: 360, windup: 0.6, cd: 2.2, status: 'none' },
       { name: 'Chorro de Burbujas', pattern: 'beam', dmg: 1.5, range: 6, arc: 30, windup: 0.7, cd: 3, status: 'freeze' },
@@ -116,7 +116,7 @@ export const JUVENILE_CREW_LIST: ParametricCreatureSpec[] = [
     primaryColor: '#f07a1a', secondaryColor: '#6aa83c', accentColor: '#5a2f94', scale: 1.2,
     weapon: 'none', hasShield: false, hasCrest: true, hasWings: false, hasTail: false, corruption: 0,
     hp: 480, speed: 3.4, defense: 18, poise: 70, cadence: 1, loot: 'ancient_core',
-    patrol: 'circle', style: 'ranged', preferredRange: 5, parry: 'retreat',
+    patrol: 'circle', style: 'ranged', preferredRange: 3.2, parry: 'retreat',
     attacks: [
       { name: 'Farolazo', pattern: 'melee_arc', dmg: 2, range: 2.8, arc: 120, windup: 0.6, cd: 2, status: 'burn' },
       { name: 'Fuego Fatuo', pattern: 'projectile', dmg: 2, range: 10, arc: 30, windup: 0.7, cd: 2.2, status: 'burn' },
