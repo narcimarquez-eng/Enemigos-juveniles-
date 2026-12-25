@@ -7,6 +7,10 @@ S={n:Image.open(f'{K}fotos/{n}_realistas.jpg').convert('RGB') for n in('hoja','h
 md=open(K+'CATALOGO.md').read().split('\n')
 for id in IDS:
     x=json.load(open(B+id+'.json'));e=next(e for e in E if e['id']==id);assert x['fx'] and x['clips']==e['animaciones'],id
+    if not e.get('blender'):  # la primera vez, el diseño anterior se conserva como «clásico»
+        A=e['archivos'];n=lambda f:f.replace(id,id+'_clasico')
+        for k in('medio','movil','foto'):shutil.copy(K+A[k],K+n(A[k]))
+        e['clasico']={'medidasM':e['medidasM'],'archivos':{**A,**{k:n(A[k]) for k in('medio','movil','foto')}},'origen':e['habilidad']['origen']}
     for s in('_LOD1','_LOD2'):shutil.copy(B+id+s+'.glb',K+'glb/')
     shutil.copy(B+id+'_foto.jpg',K+'fotos/'+id+'.jpg');viejo=f"| {e['medidasM']['alto']} |",f"| {sum(e['archivos']['kb'])} |"
     e['medidasM']=x['med'];e['archivos'].update(kb=[os.path.getsize(B+id+s+'.glb')>>10 for s in('_LOD1','_LOD2')],triangulos=x['tri'],dibujos=x['dib']);e['habilidad']['origen']=x['boca'];e['blender']=True

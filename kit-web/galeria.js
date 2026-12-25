@@ -29,13 +29,14 @@ async function start() {
     $('lista').replaceChildren(...l.map((e) => { const li = document.createElement('li'), b = document.createElement('button'), i = new Image(), s = document.createElement('span'); i.loading = 'lazy'; i.alt = ''; i.src = e.archivos.foto; s.textContent = e.nombre.split(',')[0]; b.append(i, s); b.dataset.id = e.id; b.setAttribute('aria-pressed', String(actual?.info.id === e.id)); b.onclick = () => abre(e.id); li.append(b); return li; }));
     if (!l.length) { const li = document.createElement('li'); li.textContent = 'Ninguno coincide. Prueba con otra palabra.'; $('lista').append(li); }
   };
-  const abre = async (id) => {
-    const turno = ++pide, info = catalog.get(id), h = info.medidasM; say(`Cargando ${info.nombre.split(',')[0]}…`);
-    let kind; try { kind = await catalog.load(id, { far: 1e3 }); } catch (e) { console.error(e); if (turno === pide) say('No se pudo descargar. Tócalo otra vez para reintentar.'); return; }
+  const abre = async (id, version = null) => {
+    const turno = ++pide, ficha = catalog.get(id), info = version ? { ...ficha, ...ficha[version] } : ficha, h = info.medidasM; say(`Cargando ${info.nombre.split(',')[0]}…`);
+    let kind; try { kind = await catalog.load(id, { version, far: 1e3 }); } catch (e) { console.error(e); if (turno === pide) say('No se pudo descargar. Tócalo otra vez para reintentar.'); return; }
     if (turno !== pide) return; say('');
     actual?.e.dispose(); const e = kind.spawn(); e.forced = 0; e.update(0, camera); e.root.traverse((m) => { if (m.isMesh) { m.castShadow = !/fuego/.test(m.name); } }); scene.add(e.root); actual = { e, info };
     const k = Math.max(h.alto, Math.hypot(h.ancho, h.fondo) * 0.8); controls.target.set(0, h.alto * 0.48, 0); camera.position.set(k * 1.3, h.alto * 0.48 + k * 0.4, k * 2);
     $('ficha').hidden = false; $('nombre').textContent = info.nombre; $('datos').textContent = `${info.titulo ? info.titulo + '. ' : ''}${rango(info)} · ${elem(info)} · ${h.alto} m de alto${info.pisable ? ` · se vence con ${info.pisable.golpes} ${info.pisable.golpes > 1 ? 'pisotones' : 'pisotón'}` : ''}`; $('skill').textContent = `${info.habilidad.nombre}: ${info.habilidad.descripcion}`;
+    $('disenos').hidden = !ficha.clasico; $('disenos').replaceChildren(...[[null, 'Diseño Blender'], ['clasico', 'Diseño clásico']].map(([v, t]) => { const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-pressed', String(v === version)); b.onclick = () => abre(id, v); return b; }));
     $('anims').replaceChildren(...info.animaciones.map((a) => { const b = document.createElement('button'); b.textContent = GESTO[a] ?? a; b.dataset.a = a; b.onclick = () => { e.play(a, BUCLE.includes(a) ? {} : { once: true, then: a === 'Death' ? null : 'Idle' }); marca(a); }; return b; })); marca('Idle');
     [['d1', 'medio', 'Medio', 0], ['d2', 'movil', 'Móvil', 1]].forEach(([d, f, t, i]) => { $(d).href = info.archivos[f]; $(d).textContent = `Descargar ${t} (${info.archivos.kb[i]} KB)`; });
     $('lista').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));

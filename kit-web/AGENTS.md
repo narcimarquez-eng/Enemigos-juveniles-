@@ -13,6 +13,7 @@ Esta carpeta tiene **300 enemigos 3D listos para Three.js** (100 realistas, 100 
 | `catalogo.json` | Ficha completa de cada uno: medidas, stats, animaciones, archivos y habilidad |
 | `glb/<id>_LOD1.glb` | Modelo Medio, unos 10.000 triángulos (hasta 18.000 en algún demonio y 24.000 en los humanos hechos con Blender). Realistas y demonios llevan texturas de color y relieve |
 | `glb/<id>_LOD2.glb` | Modelo Móvil, de 2.300 a 5.500 triángulos |
+| `glb/<id>_clasico_LOD1.glb` y `_LOD2.glb`, `fotos/<id>_clasico.jpg` | Diseño anterior de los que llevan `clasico` en su ficha, con sus medidas y pesos |
 | `enemigos.js` | Cargador: copias, animaciones, cambio de detalle y partículas |
 | `efectos.js` | Dibuja las partículas de las habilidades |
 | `galeria.html`, `galeria.js` | Galería 3D para ver, animar y descargar cualquiera |
@@ -28,7 +29,7 @@ Mira primero las hojas de fotos y luego confirma los datos en `catalogo.json`. C
 3. **Papeles distintos**, no diez variantes del mismo. Una base que funciona: 3 o 4 comunes, 1 a distancia, 1 rápido, 1 tanque, 1 o 2 minijefes y 1 jefe. Los rangos de menor a mayor: `Comun`, `Elite`, `Mini-Boss` y `Raid Boss` (en juveniles `Común`, `Élite`, `Minijefe` y `Jefe`). Usa `rango`, `comportamiento`, `stats` y `medidasM`.
 4. **Siluetas distintas**: que se reconozcan de lejos. Combina bípedos, cuadrúpedos, voladores y tamaños. Las 14 aves y el murciélago con `vuela: true` van siempre por el aire.
 5. **Habilidades distintas**: compara `habilidad.capas` y `alcanceVisualM` para no repetir el mismo efecto.
-6. **Acabado**: los 18 realistas con `blender: true` en su ficha son humanos con rostro, ropa y armadura hechos con Blender, los de mejor aspecto de cerca. Resérvalos para jefes, minijefes y combates con la cámara próxima: pesan más que el resto.
+6. **Acabado**: los 18 realistas con `blender: true` en su ficha son humanos con rostro, ropa y armadura hechos con Blender, los de mejor aspecto de cerca. Resérvalos para jefes, minijefes y combates con la cámara próxima: pesan más que el resto. Su diseño anterior, más ligero, sigue disponible (campo `clasico`): `catalog.load('leonid', { version: 'clasico' })`.
 7. **Peso**: cada enemigo descarga sus dos GLB (`archivos.kb`). Para la primera pantalla, mejor entre 6 y 10 enemigos.
 
 En la versión Móvil los realistas con pelo denso pierden mechones: decide por la foto, no por el nombre. Explica a la persona qué has elegido y por qué.
@@ -159,7 +160,7 @@ Reparte los efectos por el nivel: `trampolin` para llegar a sitios altos, `aplas
 - `cuerpo` y `movimiento` son orientativos (la naga `ishara` figura como bípeda): manda la foto.
 - Las partículas brillan sumando luz: sobre fondos muy claros casi no se ven. Mejor escenarios medios u oscuros.
 - No clones `kind.files` ni `e.root` a mano: usa `spawn()`, que duplica bien el esqueleto.
-- No cargues todos a la vez: son unos 300 MB. Un realista o un demonio pesa entre 0,6 y 1,9 MB sumando sus dos versiones (de 2 a 3,5 MB los hechos con Blender); un juvenil, medio.
+- No cargues todos a la vez: son más de 300 MB. Un realista o un demonio pesa entre 0,6 y 1,9 MB sumando sus dos versiones (de 2 a 3,5 MB los hechos con Blender); un juvenil, medio.
 - Los demonios parten de los animales de animaJS (MIT): si los usas, incluye `LICENCIA-animaJS.txt` en los créditos del juego.
 - Los 18 humanos con `blender: true` parten de una base de MakeHuman con licencia CC0: no hace falta citarla.
 - El modelo Alto (20.000 triángulos) no está aquí, y en las apps los humanos conservan su aspecto anterior. Se descarga desde las apps: [realistas](https://narcimarquez-eng.github.io/Enemigo-rpg/) y [juveniles](https://narcimarquez-eng.github.io/Enemigos-juveniles-/), en "Versión para juegos (.GLB)".

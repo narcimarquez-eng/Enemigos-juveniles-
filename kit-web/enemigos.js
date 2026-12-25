@@ -39,15 +39,22 @@ export async function loadCatalog(url = new URL('catalogo.json', import.meta.url
   return {
     enemies: enemigos,
     get: (id) => enemigos.find((x) => x.id === id),
-    load(id, options) {
-      const info = enemigos.find((x) => x.id === id);
+    /** `version: 'clasico'` carga el diseño anterior de los que lo conservan (campo `clasico` de la ficha). */
+    load(id, { version = null, ...options } = {}) {
+      let info = enemigos.find((x) => x.id === id);
       if (!info) return Promise.reject(new Error(`No existe el enemigo ${id}`));
-      if (!cache.has(id)) {
-        const job = loadEnemy(`${base}glb/${id}`, { skill: info.habilidad, info, ...options });
-        cache.set(id, job);
-        job.catch(() => cache.delete(id)); // permite reintentar si falló la red
+      if (version && !info[version]) return Promise.reject(new Error(`${id} no tiene versión ${version}`));
+      const file = version ? `${id}_${version}` : id;
+      if (!cache.has(file)) {
+        if (version) {
+          const { origen, ...rest } = info[version];
+          info = { ...info, ...rest, habilidad: { ...info.habilidad, origen } };
+        }
+        const job = loadEnemy(`${base}glb/${file}`, { skill: info.habilidad, info, ...options });
+        cache.set(file, job);
+        job.catch(() => cache.delete(file)); // permite reintentar si falló la red
       }
-      return cache.get(id);
+      return cache.get(file);
     },
   };
 }
