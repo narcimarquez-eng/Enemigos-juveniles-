@@ -1,12 +1,13 @@
 # Realistas hechos con Blender
 
-Genera los 50 realistas del kit hechos con Blender, 18 humanos y 32 monstruos (`"blender": true` en `kit-web/catalogo.json`): cuerpo, rostro, ropa cosida y simulada como tela, armaduras, pelo y armas. No hace falta para usar los modelos: solo para cambiarlos o añadir más.
+Genera los 65 realistas del kit hechos con Blender, 18 humanos y 47 monstruos (`"blender": true` en `kit-web/catalogo.json`): cuerpo, rostro, ropa cosida y simulada como tela, armaduras, pelo y armas. No hace falta para usar los modelos: solo para cambiarlos o añadir más.
 
 | Archivo | Qué hace |
 |---|---|
 | `fichas.py` | Una función por personaje: cuerpo, cara, prendas, armas y colores. **Empieza por aquí** |
 | `monstruos.py` | Lo mismo para los monstruos, con cuernos, colmillos, calavera, pezuñas y la cabeza esculpida (`esculpe`) |
 | `bestias.py` | Los monstruos con cabeza de animal o de otro mundo |
+| `seres.py` | Gólems, plantas, insectos y seres alados: relieve de roca, corteza y quitina, alas de insecto, cola de naga, brazos extra |
 | `criaturas.py` | Los que antes iban casi sin ropa: colas, pezuñas, manto de pelo, grietas encendidas |
 | `cabezas.py` | Esas cabezas, modeladas con volúmenes que se funden. `v/bin/python cabezas.py cabeza.png anhur` las dibuja en unos segundos |
 | `orej.py` | `v/bin/python orej.py cabeza.png drogath`: vista de la cabeza esculpida en un segundo, sin ropa |
@@ -23,7 +24,7 @@ python3.11 -m venv v && v/bin/pip install bpy==4.5.18 numpy pillow scikit-image
 mkdir -p dl/ara3d-data && (cd dl/ara3d-data && npm pack ara3d-data@1.4.0 && tar xzf ara3d-data-*.tgz)
 # Los modelos originales, de los que salen esqueleto y animaciones
 mkdir -p origen kit && for id in varro leonid; do git show 0d26c84:kit-web/glb/${id}_LOD1.glb > origen/${id}_LOD1.glb; done
-v/bin/python fichas.py varro                       # unos 3 minutos; con RAPIDO=1, borrador. Los monstruos: monstruos.py, bestias.py o criaturas.py
+v/bin/python fichas.py varro                       # unos 3 minutos; con RAPIDO=1, borrador. Los monstruos: monstruos.py, bestias.py, criaturas.py o seres.py
 v/bin/python boca.py n_varro.glb n_varro_2.glb     # una sola vez por archivo generado
 node integra.cjs varro && v/bin/python integra.py varro   # necesita playwright
 ```

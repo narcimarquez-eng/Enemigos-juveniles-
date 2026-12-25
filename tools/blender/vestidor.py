@@ -13,7 +13,7 @@ class Taller:
         for q,v in s.p.get('empuna',{}).items():
             f=lambda b:s.h.H[s.h.b(b+'.'+q)];lat=f('finger2-1')-f('finger5-1');d=s.dir[q](v);d=d if d@lat>0 else -d;gi['wrist.'+q]=rot(lat,d)
         if gi:s.h.posa(gi)
-        s.N,s.old,s.B=nuevo_bind(s.g,s.h);s.C=[s.N.index(n if n in s.N else 'Head_Helm_Assembly') for n in JUEGO];limpia();s.img=losetas();s.c=Cuerpo(s.h);s.pr=[];s.puno={}
+        s.N,s.old,s.B=nuevo_bind(s.g,s.h);s.C=[s.N.index(n if n in s.N else 'Pelvis_Chassis' if n[:3] in('Leg','Kne') else 'Head_Helm_Assembly') for n in JUEGO];limpia();s.img=losetas();s.c=Cuerpo(s.h);s.pr=[];s.puno={}
         for q in'LR':
             f=lambda b:s.h.H[s.h.b(b+'.'+q)];s.puno[q]=(f('finger3-1')+f('finger3-2')+f('finger3-3')+f('wrist')*.0+s.h.T[s.h.b('finger3-3.'+q)])/4
         s.at=Atlas();s.ca=Cartas(s.at);s.cabeza()
