@@ -9,5 +9,6 @@
 - `src/engine/gamePack.ts`: reducción para juegos. Es una copia idéntica de la de `Enemigo-rpg`.
 - `src/data/pisables.ts` y `src/engine/juvenileStomp.ts`: los 30 que se pueden pisar y su pose.
 - `tools/demonios/`: generador de los demonios a partir de los animales de animaJS.
+- `tools/blender/`: generador de los 18 humanos realistas con rostro y ropa hechos en Blender.
 - `src/engine/skillFx.ts`: efectos. `kit-web/efectos.js` sale de aquí: si cambias uno, cambia el otro.
 - Comprueba con `bun run lint` y `bun run build`. Cada cambio en `main` se publica en GitHub Pages.

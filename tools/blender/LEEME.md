@@ -1,0 +1,26 @@
+# Humanos realistas hechos con Blender
+
+Genera los 18 humanos realistas del kit (`"blender": true` en `kit-web/catalogo.json`): cuerpo, rostro, ropa cosida y simulada como tela, armaduras, pelo y armas. No hace falta para usar los modelos: solo para cambiarlos o añadir más.
+
+| Archivo | Qué hace |
+|---|---|
+| `fichas.py` | Una función por personaje: cuerpo, cara, prendas, armas y colores. **Empieza por aquí** |
+| `prendas.py` | Catálogo de piezas: túnicas, faldones, corazas, yelmos, capas, escudos, espadas, barbas... y los cuerpos `BESTIA`, `ATLETA`, `FUERTE`, `GORDO`, `ENANO` y `FLACO` |
+| `ragnvald.py`, `brunhild.py`, `morgath.py` | Los tres primeros, cada uno en su propio archivo |
+| `humano.py`, `cuerpos.py`, `pack.py` | Cuerpo humano, rasgos de la cara, proporciones de monstruo y pose |
+| `sastre.py`, `vestidor.py`, `pelos.py` | Simulación de tela, materiales, horneado de texturas y pelo |
+| `glb.py`, `salida.py`, `boca.py` | Escriben el GLB con el esqueleto y las animaciones del modelo original |
+| `integra.cjs`, `integra.py` | Miden el resultado con el cargador del kit, sacan las fotos y actualizan el catálogo |
+
+```bash
+cd tools/blender
+python3.11 -m venv v && v/bin/pip install bpy==4.5.18 numpy pillow
+mkdir -p dl/ara3d-data && (cd dl/ara3d-data && npm pack ara3d-data@1.4.0 && tar xzf ara3d-data-*.tgz)
+# Los modelos originales, de los que salen esqueleto y animaciones
+mkdir -p origen kit && for id in varro leonid; do git show 0d26c84:kit-web/glb/${id}_LOD1.glb > origen/${id}_LOD1.glb; done
+v/bin/python fichas.py varro                       # unos 3 minutos; con RAPIDO=1, borrador
+v/bin/python boca.py n_varro.glb n_varro_2.glb     # una sola vez por archivo generado
+node integra.cjs varro && v/bin/python integra.py varro   # necesita playwright
+```
+
+La base humana sale de [MakeHuman](http://www.makehumancommunity.org) a través del paquete `ara3d-data`, con licencia CC0 1.0: uso libre, también comercial y sin citar.

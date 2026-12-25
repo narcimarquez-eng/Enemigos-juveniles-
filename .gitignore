@@ -6,3 +6,11 @@ coverage/
 *.log
 .env*
 !.env.example
+# Trabajo del generador de Blender
+tools/blender/v/
+tools/blender/dl/
+tools/blender/origen/
+tools/blender/kit/
+tools/blender/__pycache__/
+tools/blender/*.glb
+tools/blender/*.png

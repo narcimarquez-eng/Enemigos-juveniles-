@@ -23,14 +23,14 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `oldrun` | Oldrun, Ent Corrompido | Raid Boss Nv.50 | Veneno | bípedo | Boss Multi-Phase | 2.92 | **Abrazo de Raíces**: Raíces retorcidas atrapan al objetivo entre hojas vivas. | 4.6 | 1536 |
 | `nerthul` | Nerthul, Horror Abisal | Raid Boss Nv.49 | Abisal | bípedo | Arcane Artillery | 2.43 | **Faro del Abismo**: El señuelo se carga y dispara un rayo de presión oceánica. | 6.3 | 1351 |
 | `bragg` | Bragg, Troll del Río | Elite Nv.36 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.03 | **Riada de Barro**: Un garrotazo que levanta la orilla entera. | 4.8 | 1539 |
-| `sir_malrec` | Sir Malrec, Caballero de la Muerte | Raid Boss Nv.52 | Escarcha | bípedo | Shield Wall Tank | 2.46 | **Tajo del Juramento Roto**: Una media luna de escarcha seguida de espadas de hielo. | 5.6 | 1452 |
+| `sir_malrec` | Sir Malrec, Caballero de la Muerte | Raid Boss Nv.52 | Escarcha | bípedo | Shield Wall Tank | 2.66 | **Tajo del Juramento Roto**: Una media luna de escarcha seguida de espadas de hielo. | 5.6 | 2395 |
 | `ishara` | Ishara, Naga Sacerdotisa | Mini-Boss Nv.45 | Arcano | bípedo | Arcane Artillery | 2.34 | **Marea del Templo**: Invoca un sello solar y columnas de agua sagrada. | 4 | 1535 |
 | `ankrath` | Ankrath, Escorpión de Obsidiana | Mini-Boss Nv.44 | Fuego Solar | cuadrúpedo | Ambush Stalker | 1.88 | **Aguijonazo de Magma**: Clava la cola y el suelo escupe obsidiana fundida. | 4.6 | 1256 |
 | `vulkaryx` | Vulkaryx, Dragón de Magma | Raid Boss Nv.55 | Fuego Solar | cuadrúpedo | Aerial Breath Sweeper | 2.15 | **Aliento de la Caldera**: Un río de fuego mientras caen rocas ardientes. | 6 | 1670 |
 | `aelyon` | Aelyon, Grifo de la Tormenta | Mini-Boss Nv.46 | Arcano | cuadrúpedo | Aerial Breath Sweeper | 2.17 | **Picado del Relámpago**: Se eleva y cae envuelto en rayos y plumas. | 4.2 | 1399 |
 | `hrogar` | Hrogar, Jabalí Guerrero | Elite Nv.41 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.26 | **Embestida del Clan**: Carga con los colmillos por delante y abre un surco. | 5.4 | 1383 |
 | `osric` | Osric, Rey del Osario | Raid Boss Nv.54 | Abisal | bípedo | Boss Multi-Phase | 2.22 | **Decreto de los Sin Carne**: Alza un jardín de costillas y reclama almas. | 4.8 | 1895 |
-| `vladrek` | Vladrek, Vampiro Nocturno | Mini-Boss Nv.50 | Abisal | bípedo | Ambush Stalker | 2.46 | **Eclipse Carmesí**: Un torbellino de sangre y murciélagos. | 3.8 | 1529 |
+| `vladrek` | Vladrek, Vampiro Nocturno | Mini-Boss Nv.50 | Abisal | bípedo | Ambush Stalker | 2.64 | **Eclipse Carmesí**: Un torbellino de sangre y murciélagos. | 3.8 | 2739 |
 | `umgorr` | Umgorr, Yeti Ancestral | Mini-Boss Nv.47 | Escarcha | bípedo | Aggressive Berserker | 2.24 | **Avalancha**: Golpea la montaña y se viene abajo. | 4.6 | 1361 |
 | `zahrakan` | Zahrakan, Cobra Real | Mini-Boss Nv.46 | Veneno | bípedo | Ambush Stalker | 2.27 | **Danza de las Hojas Gemelas**: Gira soltando medias lunas de veneno. | 4.6 | 1601 |
 | `glopp` | Glopp, Sapo del Pantano | Elite Nv.33 | Veneno | bípedo | Pack Alpha Predator | 2.13 | **Salto de Ciénaga**: Cae de panza y salpica ácido por todas partes. | 4 | 1282 |
@@ -69,15 +69,15 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `kragor` | Kragor, Ceratops de Asedio | Raid Boss Nv.52 | Salvaje / Físico | cuadrúpedo | Shield Wall Tank | 1.77 | **Embate de Tres Cuernos**: Tres surcos abren la tierra hasta la muralla. | 5.8 | 1584 |
 | `zekko` | Zekko, Camaleón Acechante | Elite Nv.40 | Veneno | cuadrúpedo | Ambush Stalker | 1.22 | **Lengua Relámpago**: Desaparece un instante y golpea desde el color. | 5.6 | 1616 |
 | `ulfgrim` | Ulfgrim, Jarl Morsa | Mini-Boss Nv.46 | Escarcha | bípedo | Shield Wall Tank | 2.07 | **Arpón del Glaciar**: Clava el arpón y el hielo corre por el suelo. | 5.8 | 1411 |
-| `varro` | Varro, Gladiador Caído | Mini-Boss Nv.44 | Salvaje / Físico | bípedo | Shield Wall Tank | 2.31 | **Furia de la Arena**: Gira con el tridente mientras la arena ruge. | 4.6 | 1492 |
-| `kenshiro` | Kenshiro, Samurái Maldito | Mini-Boss Nv.50 | Abisal | bípedo | Aggressive Berserker | 2.36 | **Corte de la Flor Marchita**: Un solo tajo, y los pétalos caen después. | 5.8 | 1526 |
-| `morrow` | Morrow, el Verdugo | Mini-Boss Nv.47 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.1 | **Sentencia Final**: El hacha cae y el suelo se parte en dos. | 5.6 | 1501 |
-| `corvinus` | Corvinus, Médico de la Peste | Mini-Boss Nv.45 | Veneno | bípedo | Arcane Artillery | 2.29 | **Miasma del Último Remedio**: Rompe el farol y la peste avanza sola. | 4.8 | 1289 |
-| `urg` | Urg, Cazador Primigenio | Elite Nv.36 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.09 | **Golpe del Primer Fuego**: El garrote prende al romper la roca. | 4.4 | 1392 |
+| `varro` | Varro, Gladiador Caído | Mini-Boss Nv.44 | Salvaje / Físico | bípedo | Shield Wall Tank | 2.32 | **Furia de la Arena**: Gira con el tridente mientras la arena ruge. | 4.6 | 2673 |
+| `kenshiro` | Kenshiro, Samurái Maldito | Mini-Boss Nv.50 | Abisal | bípedo | Aggressive Berserker | 2.34 | **Corte de la Flor Marchita**: Un solo tajo, y los pétalos caen después. | 5.8 | 2710 |
+| `morrow` | Morrow, el Verdugo | Mini-Boss Nv.47 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.25 | **Sentencia Final**: El hacha cae y el suelo se parte en dos. | 5.6 | 2319 |
+| `corvinus` | Corvinus, Médico de la Peste | Mini-Boss Nv.45 | Veneno | bípedo | Arcane Artillery | 2.16 | **Miasma del Último Remedio**: Rompe el farol y la peste avanza sola. | 4.8 | 2052 |
+| `urg` | Urg, Cazador Primigenio | Elite Nv.36 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.09 | **Golpe del Primer Fuego**: El garrote prende al romper la roca. | 4.4 | 2820 |
 | `shuten` | Shuten, Oni de Hierro | Raid Boss Nv.53 | Fuego Solar | bípedo | Aggressive Berserker | 2.38 | **Trueno del Puente Roto**: El kanabo cae y responde la tormenta. | 5 | 1550 |
 | `sthenos` | Sthenos, Ciempiés de Caverna | Elite Nv.41 | Veneno | cuadrúpedo | Ambush Stalker | 1.41 | **Marcha de las Cien Patas**: El suelo se levanta a su paso y rezuma veneno. | 5.6 | 1272 |
 | `vespara` | Vespara, Reina Avispa | Mini-Boss Nv.44 | Veneno | cuadrúpedo | Aerial Breath Sweeper | 1.68 | **Enjambre Real**: Una orden, y el aire se llena de aguijones. | 5.2 | 1316 |
-| `brack` | Brack, Marinero Ahogado | Elite Nv.43 | Abisal | bípedo | Shield Wall Tank | 2.06 | **Llamada de la Fosa**: Hunde el ancla y el mar sube por las grietas. | 5 | 1343 |
+| `brack` | Brack, Marinero Ahogado | Elite Nv.43 | Abisal | bípedo | Shield Wall Tank | 2.22 | **Llamada de la Fosa**: Hunde el ancla y el mar sube por las grietas. | 5 | 2998 |
 | `celaeno` | Celaeno, Arpía de los Riscos | Elite Nv.42 | Arcano | bípedo | Aerial Breath Sweeper | 2.37 | **Canto del Precipicio**: Un canto agudo que arranca las rocas del risco. | 5.4 | 1534 |
 | `drogath` | Drogath, Orco de Guerra | Mini-Boss Nv.45 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.26 | **Grito de la Horda**: Alza el hacha y la tierra jura con él. | 5 | 1479 |
 | `sabrak` | Sabrak, Tigre Dientes de Sable | Elite Nv.40 | Salvaje / Físico | cuadrúpedo | Ambush Stalker | 1.33 | **Mordisco del Hielo Viejo**: Cae con los sables por delante y el suelo salta en astillas. | 4.6 | 1282 |
@@ -100,16 +100,16 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `arakhne` | Arakhne, la Tejedora | Raid Boss Nv.53 | Veneno | cuadrúpedo | Boss Multi-Phase | 2.32 | **Telar de la Viuda**: Teje una red en el suelo y tira de los hilos. | 5.2 | 1287 |
 | `ocelotl` | Ocelotl, Guerrero Jaguar | Mini-Boss Nv.45 | Salvaje / Físico | bípedo | Ambush Stalker | 2.53 | **Salto de la Noche**: Un salto, una maza y plumas de quetzal. | 4.8 | 1386 |
 | `dionae` | Dionae, Planta Carnívora | Elite Nv.39 | Veneno | bípedo | Ambush Stalker | 2.05 | **Néctar Ácido**: Abre las fauces y escupe jugo que lo derrite todo. | 5.2 | 1228 |
-| `leonid` | Leonid, Hoplita de la Última Falange | Mini-Boss Nv.44 | Salvaje / Físico | bípedo | Shield Wall Tank | 2.36 | **Muro de la Falange**: Clava el escudo y lanzas de bronce salen a su lado. | 5 | 1456 |
-| `ragnvald` | Ragnvald, Berserker del Fiordo | Mini-Boss Nv.46 | Escarcha | bípedo | Aggressive Berserker | 2.17 | **Furia del Fiordo**: Gira con las dos hachas en medio de la ventisca. | 4.8 | 1499 |
-| `aldric` | Aldric, Cruzado Caído | Mini-Boss Nv.48 | Abisal | bípedo | Shield Wall Tank | 2.12 | **Penitencia**: Hunde el mandoble y una cruz de fuego parte el suelo. | 5.8 | 1309 |
-| `kagero` | Kagero, Sombra de la Luna Roja | Elite Nv.40 | Abisal | bípedo | Ambush Stalker | 2.1 | **Mil Cortes de la Luna Roja**: Desaparece en humo y las hojas llegan antes que él. | 5.4 | 1386 |
-| `morgath` | Morgath, Bruja del Pantano | Elite Nv.42 | Veneno | bípedo | Arcane Artillery | 2.46 | **Aquelarre del Pantano**: El caldero hierve sin caldero y los fuegos fatuos bailan. | 5 | 1486 |
-| `brunhild` | Brunhild, Valquiria Caída | Raid Boss Nv.54 | Arcano | bípedo | Aerial Breath Sweeper | 2.5 | **Descenso del Valhalla**: Baja del cielo entre rayos y plumas de plata. | 5 | 1555 |
-| `durgrim` | Durgrim, Enano de la Forja | Mini-Boss Nv.47 | Fuego Solar | bípedo | Shield Wall Tank | 2.11 | **Golpe de Yunque**: Un martillazo, y el metal al rojo salta en chispas. | 4.4 | 1540 |
-| `malthor` | Malthor, Nigromante | Raid Boss Nv.55 | Abisal | bípedo | Arcane Artillery | 2.25 | **Levantar a los Caídos**: Lee una línea y las manos de hueso salen de la tierra. | 5 | 1488 |
-| `gaspar` | Gaspar, Payaso de la Feria Vacía | Elite Nv.38 | Arcano | bípedo | Ambush Stalker | 2.26 | **Gran Final**: Globos, confeti y un mazazo que no hace gracia. | 5 | 1509 |
-| `gruben` | Gruben, Minero Sepultado | Elite Nv.36 | Arcano | bípedo | Aggressive Berserker | 2.14 | **Derrumbe**: Un golpe de pico y se viene abajo toda la galería. | 5.4 | 1451 |
+| `leonid` | Leonid, Hoplita de la Última Falange | Mini-Boss Nv.44 | Salvaje / Físico | bípedo | Shield Wall Tank | 2.38 | **Muro de la Falange**: Clava el escudo y lanzas de bronce salen a su lado. | 5 | 2789 |
+| `ragnvald` | Ragnvald, Berserker del Fiordo | Mini-Boss Nv.46 | Escarcha | bípedo | Aggressive Berserker | 2.26 | **Furia del Fiordo**: Gira con las dos hachas en medio de la ventisca. | 4.8 | 3275 |
+| `aldric` | Aldric, Cruzado Caído | Mini-Boss Nv.48 | Abisal | bípedo | Shield Wall Tank | 2.33 | **Penitencia**: Hunde el mandoble y una cruz de fuego parte el suelo. | 5.8 | 2300 |
+| `kagero` | Kagero, Sombra de la Luna Roja | Elite Nv.40 | Abisal | bípedo | Ambush Stalker | 1.9 | **Mil Cortes de la Luna Roja**: Desaparece en humo y las hojas llegan antes que él. | 5.4 | 2279 |
+| `morgath` | Morgath, Bruja del Pantano | Elite Nv.42 | Veneno | bípedo | Arcane Artillery | 1.99 | **Aquelarre del Pantano**: El caldero hierve sin caldero y los fuegos fatuos bailan. | 5 | 3047 |
+| `brunhild` | Brunhild, Valquiria Caída | Raid Boss Nv.54 | Arcano | bípedo | Aerial Breath Sweeper | 3.01 | **Descenso del Valhalla**: Baja del cielo entre rayos y plumas de plata. | 5 | 3446 |
+| `durgrim` | Durgrim, Enano de la Forja | Mini-Boss Nv.47 | Fuego Solar | bípedo | Shield Wall Tank | 1.72 | **Golpe de Yunque**: Un martillazo, y el metal al rojo salta en chispas. | 4.4 | 2904 |
+| `malthor` | Malthor, Nigromante | Raid Boss Nv.55 | Abisal | bípedo | Arcane Artillery | 2.08 | **Levantar a los Caídos**: Lee una línea y las manos de hueso salen de la tierra. | 5 | 2574 |
+| `gaspar` | Gaspar, Payaso de la Feria Vacía | Elite Nv.38 | Arcano | bípedo | Ambush Stalker | 2.27 | **Gran Final**: Globos, confeti y un mazazo que no hace gracia. | 5 | 2356 |
+| `gruben` | Gruben, Minero Sepultado | Elite Nv.36 | Arcano | bípedo | Aggressive Berserker | 2.1 | **Derrumbe**: Un golpe de pico y se viene abajo toda la galería. | 5.4 | 2731 |
 
 ## Juveniles
 
