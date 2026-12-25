@@ -8,6 +8,6 @@
 
 Los demonios se han creado a partir de los animales de [animaJS](https://github.com/maxliebscher/animaJS) (licencia MIT, en `LICENCIA-animaJS.txt`). Cómo se generan: [`tools/demonios`](../tools/demonios/LEEME.md).
 
-Dieciocho humanos realistas (vikingo, samurái, gladiador, vampiro...) tienen el rostro, la ropa y la armadura hechos con Blender sobre una base de MakeHuman (CC0). Conservan también su diseño clásico: en la galería se cambia con un botón. Cómo se generan: [`tools/blender`](../tools/blender/LEEME.md).
+Veintiséis realistas tienen el rostro, la ropa y la armadura hechos con Blender sobre una base de MakeHuman (CC0): dieciocho humanos (vikingo, samurái, gladiador, vampiro...) y ocho monstruos (cíclope, orco, oni, rey esqueleto, hombre morsa, trol, sátiro y guerrero jaguar). Conservan también su diseño clásico: en la galería se cambia con un botón. Cómo se generan: [`tools/blender`](../tools/blender/LEEME.md).
 
 `three/` contiene Three.js 0.180.0 (licencia MIT, en `three/LICENSE.txt`).

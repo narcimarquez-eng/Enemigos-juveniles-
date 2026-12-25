@@ -1,10 +1,12 @@
-# Humanos realistas hechos con Blender
+# Realistas hechos con Blender
 
-Genera los 18 humanos realistas del kit (`"blender": true` en `kit-web/catalogo.json`): cuerpo, rostro, ropa cosida y simulada como tela, armaduras, pelo y armas. No hace falta para usar los modelos: solo para cambiarlos o añadir más.
+Genera los 26 realistas del kit hechos con Blender, 18 humanos y 8 monstruos (`"blender": true` en `kit-web/catalogo.json`): cuerpo, rostro, ropa cosida y simulada como tela, armaduras, pelo y armas. No hace falta para usar los modelos: solo para cambiarlos o añadir más.
 
 | Archivo | Qué hace |
 |---|---|
 | `fichas.py` | Una función por personaje: cuerpo, cara, prendas, armas y colores. **Empieza por aquí** |
+| `monstruos.py` | Lo mismo para los monstruos, con cuernos, colmillos, calavera, pezuñas y la cabeza esculpida (`esculpe`) |
+| `orej.py` | `v/bin/python orej.py cabeza.png drogath`: vista de la cabeza esculpida en un segundo, sin ropa |
 | `prendas.py` | Catálogo de piezas: túnicas, faldones, corazas, yelmos, capas, escudos, espadas, barbas... y los cuerpos `BESTIA`, `ATLETA`, `FUERTE`, `GORDO`, `ENANO` y `FLACO` |
 | `ragnvald.py`, `brunhild.py`, `morgath.py` | Los tres primeros, cada uno en su propio archivo |
 | `humano.py`, `cuerpos.py`, `pack.py` | Cuerpo humano, rasgos de la cara, proporciones de monstruo y pose |
@@ -18,7 +20,7 @@ python3.11 -m venv v && v/bin/pip install bpy==4.5.18 numpy pillow
 mkdir -p dl/ara3d-data && (cd dl/ara3d-data && npm pack ara3d-data@1.4.0 && tar xzf ara3d-data-*.tgz)
 # Los modelos originales, de los que salen esqueleto y animaciones
 mkdir -p origen kit && for id in varro leonid; do git show 0d26c84:kit-web/glb/${id}_LOD1.glb > origen/${id}_LOD1.glb; done
-v/bin/python fichas.py varro                       # unos 3 minutos; con RAPIDO=1, borrador
+v/bin/python fichas.py varro                       # unos 3 minutos; con RAPIDO=1, borrador. Los monstruos: monstruos.py
 v/bin/python boca.py n_varro.glb n_varro_2.glb     # una sola vez por archivo generado
 node integra.cjs varro && v/bin/python integra.py varro   # necesita playwright
 ```

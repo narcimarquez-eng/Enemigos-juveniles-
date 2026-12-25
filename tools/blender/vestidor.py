@@ -4,6 +4,7 @@ from PIL import Image,ImageFilter
 import time,os;T0=time.time();RAP=bool(os.environ.get('RAPIDO'))
 def reloj(x):print('  %5.1f s'%(time.time()-T0),x,flush=True)
 KIT=os.environ.get('ORIGEN',os.path.dirname(os.path.abspath(__file__))+'/origen')+'/';n_=JUEGO.index
+OREJAS=np.unique(np.concatenate([i[np.linalg.norm(d,axis=1)>.045] for i,d in(target('ears/%s-ear-scale-incr'%q) for q in'lr')]))
 class Taller:
     def __init__(s,id):
         s.id=id;s.g=G(KIT+id+'_LOD1.glb');s.h,s.p=humano(id);N,old,B=nuevo_bind(s.g,s.h);s.rg=np.random.default_rng(5)
@@ -77,7 +78,8 @@ class Taller:
         kd=KDTree(len(V));[kd.insert(Vector(v),i) for i,v in enumerate(V)];kd.balance();s.lp=lo;s.lpW=np.array([P[kd.find(Vector(v))[1]] for v in Vb]);s.alta=alta
     # ------------------------------------------------------------ ojos, cejas, dientes
     def rostro(s,cejas='eyebrow004',tono=('#2a1a10','#6a4a2a'),pest=True,brillo=None,ojos=None,oculto=False):
-        T=Image.open(AS+'textures/eyebrows_'+cejas+'.png').convert('RGBA');s.at.pon('ceja',tinte(T,*tono).resize((256,256),Image.LANCZOS),0,768);e=s.h.proxy('eyebrows_'+cejas);s.ca.malla(e['V'],e['F'],e['FU'],e['UV'],pesos(e['W']),'ceja')
+        if cejas:
+            T=Image.open(AS+'textures/eyebrows_'+cejas+'.png').convert('RGBA');s.at.pon('ceja',tinte(T,*tono).resize((256,256),Image.LANCZOS),0,768);e=s.h.proxy('eyebrows_'+cejas);s.ca.malla(e['V'],e['F'],e['FU'],e['UV'],pesos(e['W']),'ceja')
         if pest:
             s.at.pon('pest',Image.open(AS+'textures/eyelashes_eyelashes01.png').convert('RGBA').resize((256,256),Image.LANCZOS),256,768);e=s.h.proxy('eyelashes_eyelashes01');s.ca.malla(e['V'],e['F'],e['FU'],e['UV'],pesos(e['W']),'pest')
         e=s.h.proxy('eyes_high-poly');s.ojo=desdobla(e['V'],e['F'],e['FU'],e['UV'],pesos(e['W']));im=Image.open(AS+'textures/'+s.p['ojos']).convert('RGBA');fo=Image.new('RGBA',im.size,(235,228,220,255));fo.alpha_composite(im);s.ojoim=fo.convert('RGB').resize((256,256),Image.LANCZOS)
@@ -101,7 +103,7 @@ class Taller:
             else:G_.append([i])
         return G_
     def raices(s,f,n):
-        c=s.c;V=c.V;q=[i for i in np.where(s.cabV)[0] if f((V[i,1]-s.menton)/s.hh,V[i,0]/s.rx,(V[i,2]-s.cc[2])/(s.zf-s.cc[2]),c.N[i])];s.rg.shuffle(q);return q[:n]
+        c=s.c;V=c.V;q=[i for i in np.setdiff1d(np.where(s.cabV)[0],OREJAS) if f((V[i,1]-s.menton)/s.hh,V[i,0]/s.rx,(V[i,2]-s.cc[2])/(s.zf-s.cc[2]),c.N[i])];s.rg.shuffle(q);return q[:n]
     def tira(s,i,L,dirs,an,nom,seg=5,caida=.6,fuera=.35,w=None,onda=0.,cae=0.):
         c=s.c;V=c.V;cen=s.cc-[0,0,.02];p=V[i]-c.N[i]*.004;d=np.array(dirs,float)+c.N[i]*fuera;d/=np.linalg.norm(d);P_=[p];pg=c.P[i] if w is None else w;f=s.rg.uniform(0,6)
         for k in range(seg-1):
