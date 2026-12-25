@@ -53,7 +53,7 @@ def escribe(f,g,N,B,mallas,mats,imgs,nombre,esc=1.0):
     for n in nodes:
         if 'children' in n:n['children']=[mapa[c] for c in n['children'] if c in mapa]
         if n.get('name') in nuevo:n['translation']=nuevo[n['name']].tolist()
-    k0=nuevo['Pelvis_Chassis'][1]/max(viejo['Pelvis_Chassis'][1],1e-6);anims=[];ts={}
+    k0=nuevo['Pelvis_Chassis'][1]/max(viejo['Pelvis_Chassis'][1],1e-6) if 'Pelvis_Chassis' in nuevo else 1.;anims=[];ts={}
     for a in j['animations']:
         ss=[];cs=[]
         for c in a['channels']:

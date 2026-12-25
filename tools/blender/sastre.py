@@ -202,7 +202,7 @@ def losetas():
     return r
 def srgb(h):
     c=np.array([int(h[i:i+2],16) for i in(1,3,5)])/255;return tuple(np.where(c<.04045,c/12.92,((c+.055)/1.055)**2.4))+(1,)
-def material(n,tile,col,col2,rug,metal=0,esc=.05,rel=.5,borde=None,desgaste=.12,mugre=.4,img=None,hueco=1.,borde2=None,luz=None):
+def material(n,tile,col,col2,rug,metal=0,esc=.05,rel=.5,borde=None,desgaste=.12,mugre=.4,img=None,hueco=1.,borde2=None,luz=None,borde3=None):
     """Colores y relieve de una tela. Todo sale por emisión en el horneado: color, rugosidad/metal y normal."""
     m=bpy.data.materials.new(n);m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;N.clear()
     def nd(t,**k):
@@ -225,6 +225,7 @@ def material(n,tile,col,col2,rug,metal=0,esc=.05,rel=.5,borde=None,desgaste=.12,
     if borde:
         at=nd('ShaderNodeAttribute',attribute_name='borde');bc=mez(at.outputs['Fac'],c,srgb(borde));c=bc
     if borde2:at2=nd('ShaderNodeAttribute',attribute_name='borde2');c=mez(at2.outputs['Fac'],c,srgb(borde2))
+    if borde3:at4=nd('ShaderNodeAttribute',attribute_name='borde3');c=mez(at4.outputs['Fac'],c,srgb(borde3))
     e3=nd('ShaderNodeEmission');e3.name='eluz';e3.inputs[0].default_value=(0,0,0,1)
     if luz:at3=nd('ShaderNodeAttribute',attribute_name='luz');lc=mez(at3.outputs['Fac'],(0,0,0,1),srgb(luz));L.new(lc,e3.inputs[0]);c=mez(at3.outputs['Fac'],c,srgb(luz))
     c=mez(mr(t.outputs[0],.0,.8,(.55 if metal else .32)*hueco,0),c,(0.01,.008,.006,1)); # hueco oscuro
