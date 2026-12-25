@@ -51,7 +51,7 @@ class Taller:
         geo=N.new('ShaderNodeNewGeometry');n1=N.new('ShaderNodeTexNoise');n1.inputs['Scale'].default_value=14;n1.inputs['Detail'].default_value=8;L.new(geo.outputs['Position'],n1.inputs['Vector']);n2=N.new('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=420;n2.inputs['Detail'].default_value=3;L.new(geo.outputs['Position'],n2.inputs['Vector'])
         q=t.outputs[0]
         if mezcla:q=mez(mezcla,q,color,'COLOR')
-        q=mez(1.,q,color if not mezcla else (.36,.37,.33,1),'MULTIPLY');q=mez(mr(n1.outputs[0],.42,.75,0,.3),q,(.45,.2,.14,1) if not mezcla else (.05,.07,.02,1),'MULTIPLY')
+        q=mez(1.,q,color if not mezcla else tuple(x*s.p.get('luzpiel',1.) for x in(.36,.37,.33))+(1,),'MULTIPLY');q=mez(mr(n1.outputs[0],.42,.75,0,.3),q,(.45,.2,.14,1) if not mezcla else (.05,.07,.02,1),'MULTIPLY')
         at=N.new('ShaderNodeAttribute');at.attribute_name='pint';atc=N.new('ShaderNodeAttribute');atc.attribute_name='pintc';q=mez(at.outputs['Fac'],q,atc.outputs['Color'],'MIX')
         ao=N.new('ShaderNodeAmbientOcclusion');ao.samples=16;ao.inputs['Distance'].default_value=.06;gr=N.new('ShaderNodeCombineColor');z=mr(ao.outputs['AO'],.1,.95,.25,1)
         for i in range(3):
@@ -77,7 +77,7 @@ class Taller:
         edita([lo],lambda:bpy.ops.uv.pack_islands(margin=.006,rotate=True,scale=True));alta.hide_render=False;P=s.c.P[u]
         kd=KDTree(len(V));[kd.insert(Vector(v),i) for i,v in enumerate(V)];kd.balance();s.lp=lo;s.lpW=np.array([P[kd.find(Vector(v))[1]] for v in Vb]);s.alta=alta
     # ------------------------------------------------------------ ojos, cejas, dientes
-    def rostro(s,cejas='eyebrow004',tono=('#2a1a10','#6a4a2a'),pest=True,brillo=None,ojos=None,oculto=False):
+    def rostro(s,cejas='eyebrow004',tono=('#2a1a10','#6a4a2a'),pest=True,brillo=None,ojos=None,oculto=False,dientes=True):
         if cejas:
             T=Image.open(AS+'textures/eyebrows_'+cejas+'.png').convert('RGBA');s.at.pon('ceja',tinte(T,*tono).resize((256,256),Image.LANCZOS),0,768);e=s.h.proxy('eyebrows_'+cejas);s.ca.malla(e['V'],e['F'],e['FU'],e['UV'],pesos(e['W']),'ceja')
         if pest:
@@ -87,6 +87,7 @@ class Taller:
         # solo la mitad que se ve, sin la córnea transparente repetida
         V=s.ojo['V'];I=s.ojo['I'];Nn=s.ojo['N'];al=np.asarray(im)[...,3];uu=s.ojo['UV'][I].mean(1);tr_=al[(uu[:,1]*im.height).astype(int).clip(0,im.height-1),(uu[:,0]*im.width).astype(int).clip(0,im.width-1)]>128;k=(Nn[I].mean(1)[:,2]>.1)&tr_;s.ojo['I']=I[k];s.compacta(s.ojo)
         e=s.h.proxy('eyes_low-poly');s.ojo2=desdobla(e['V'],e['F'],e['FU'],e['UV'],pesos(e['W']));q_=s.ojo2;q_['I']=q_['I'][q_['N'][q_['I']].mean(1)[:,2]>.1];s.compacta(q_)
+        if not dientes:return
         d=s.h.proxy('teeth_teeth_base');d['V']=d['V'].copy();cx_=d['V'].mean(0);d['V']=cx_+(d['V']-cx_)*[.86,.92,.92]-[0,0,.003];o=obj('dientes',d['V'],d['F'],s.mat('dientes','cuero','#cabd98','#9a8658',.3,0,esc=.03,rel=.15,mugre=0),d['UV'][d['FU']]*.05);w=pesos(d['W']);kd=KDTree(len(w));[kd.insert(Vector(v),i) for i,v in enumerate(d['V'])];kd.balance();s.pon(o,lambda V:np.array([w[kd.find(Vector(v))[1]] for v in V]),260,.6)
     def compacta(s,m):
         u,i=np.unique(m['I'],return_inverse=True);m['I']=i.reshape(-1,3)
