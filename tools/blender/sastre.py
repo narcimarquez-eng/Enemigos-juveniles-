@@ -202,7 +202,7 @@ def losetas():
     return r
 def srgb(h):
     c=np.array([int(h[i:i+2],16) for i in(1,3,5)])/255;return tuple(np.where(c<.04045,c/12.92,((c+.055)/1.055)**2.4))+(1,)
-def material(n,tile,col,col2,rug,metal=0,esc=.05,rel=.5,borde=None,desgaste=.12,mugre=.4,img=None,hueco=1.):
+def material(n,tile,col,col2,rug,metal=0,esc=.05,rel=.5,borde=None,desgaste=.12,mugre=.4,img=None,hueco=1.,borde2=None,luz=None):
     """Colores y relieve de una tela. Todo sale por emisión en el horneado: color, rugosidad/metal y normal."""
     m=bpy.data.materials.new(n);m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;N.clear()
     def nd(t,**k):
@@ -224,6 +224,9 @@ def material(n,tile,col,col2,rug,metal=0,esc=.05,rel=.5,borde=None,desgaste=.12,
     c=mez(mr(r1.outputs[0],.35,.65,0,1),srgb(col),srgb(col2))
     if borde:
         at=nd('ShaderNodeAttribute',attribute_name='borde');bc=mez(at.outputs['Fac'],c,srgb(borde));c=bc
+    if borde2:at2=nd('ShaderNodeAttribute',attribute_name='borde2');c=mez(at2.outputs['Fac'],c,srgb(borde2))
+    e3=nd('ShaderNodeEmission');e3.name='eluz';e3.inputs[0].default_value=(0,0,0,1)
+    if luz:at3=nd('ShaderNodeAttribute',attribute_name='luz');lc=mez(at3.outputs['Fac'],(0,0,0,1),srgb(luz));L.new(lc,e3.inputs[0]);c=mez(at3.outputs['Fac'],c,srgb(luz))
     c=mez(mr(t.outputs[0],.0,.8,(.55 if metal else .32)*hueco,0),c,(0.01,.008,.006,1)); # hueco oscuro
     ao=nd('ShaderNodeAmbientOcclusion',samples=12);ao.inputs['Distance'].default_value=.07;aov=mr(ao.outputs['AO'],.1,.9,.42,1)
     pn=mr(geo.outputs['Pointiness'],.5,.56,0,1);dz=nd('ShaderNodeMath',operation='MULTIPLY');L.new(pn,dz.inputs[0]);L.new(mr(r2.outputs[0],.35,.65,0,1),dz.inputs[1]);dz2=nd('ShaderNodeMath',operation='MULTIPLY');L.new(dz.outputs[0],dz2.inputs[0]);dz2.inputs[1].default_value=desgaste;c=mez(dz2.outputs[0],c,(.62,.56,.46,1) if not metal else (.95,.93,.9,1))
@@ -235,10 +238,11 @@ def material(n,tile,col,col2,rug,metal=0,esc=.05,rel=.5,borde=None,desgaste=.12,
 def usa(paso):
     for m in bpy.data.materials:
         if m.node_tree and m.node_tree.nodes.get('sal') and m.node_tree.nodes.get(paso):m.node_tree.links.new(m.node_tree.nodes[paso].outputs[0],m.node_tree.nodes['sal'].inputs[0])
-def bordea(o,w):
-    a=o.data.attributes.get('borde')
+LUZ=[]  # con algo dentro, hornea también el mapa de luz propia
+def bordea(o,w,n='borde'):
+    a=o.data.attributes.get(n)
     if a:o.data.attributes.remove(a)
-    a=o.data.attributes.new('borde','FLOAT','POINT');a.data.foreach_set('value',np.asarray(w,'f4'))
+    a=o.data.attributes.new(n,'FLOAT','POINT');a.data.foreach_set('value',np.asarray(w,'f4'))
 def capas_uv(o,n='final'):
     if n not in o.data.uv_layers:o.data.uv_layers.new(name=n)
     o.data.uv_layers.active=o.data.uv_layers[n];return o
@@ -279,8 +283,8 @@ def hornea(pares,S,archivo,extr=.012,muestras=6,grupos=None):
         activa(cs)
         if len(cs)>1:bpy.ops.object.join()
         cs[0].data.uv_layers.active=cs[0].data.uv_layers['final'];cs[0].hide_render=True;unidas.append((cs[0],[pares[i][0] for i in g]))
-    for paso,tipo,cs in(('ecolor','EMIT','sRGB'),('eorm','EMIT','Non-Color'),('bnor','NORMAL','Non-Color')):
-        sc.cycles.samples=(2 if os.environ.get('RAPIDO') else muestras) if paso!='eorm' else 1
+    for paso,tipo,cs in(('ecolor','EMIT','sRGB'),('eorm','EMIT','Non-Color'),('bnor','NORMAL','Non-Color'))+((('eluz','EMIT','sRGB'),) if LUZ else ()):
+        sc.cycles.samples=(2 if os.environ.get('RAPIDO') else muestras) if paso not in('eorm','eluz') else 1
         usa(paso);im=bpy.data.images.new(paso,S,S,alpha=True);im.colorspace_settings.name=cs;im.generated_color=(0,0,0,0);nt.image=im
         for b,ks in unidas:
             tb=time.time()
@@ -288,7 +292,7 @@ def hornea(pares,S,archivo,extr=.012,muestras=6,grupos=None):
                 for q in altas:q.hide_render=q not in ks
             activa([b]);[k.select_set(True) for k in ks];b.hide_render=False;bpy.context.view_layer.objects.active=b
             bpy.ops.object.bake(type=tipo,use_selected_to_active=True,cage_extrusion=extr,max_ray_distance=extr*2.5,use_clear=False,margin=0);b.hide_render=True;print('    horno',paso,len(ks),sum(len(q.data.polygons) for q in ks),'%.1f s'%(time.time()-tb),flush=True)
-        f=f'{AQUI}/{archivo}_{paso}.png';im.filepath_raw=f;im.file_format='PNG';im.save();sangra(f,(128,128,255) if paso=='bnor' else (90,80,72));out.append(f)
+        f=f'{AQUI}/{archivo}_{paso}.png';im.filepath_raw=f;im.file_format='PNG';im.save();sangra(f,(128,128,255) if paso=='bnor' else (0,0,0) if paso=='eluz' else (90,80,72));out.append(f)
     return out
 def saca(o,W=None):
     """Malla final para el GLB: vértices por esquina única con normal, UV y pesos."""

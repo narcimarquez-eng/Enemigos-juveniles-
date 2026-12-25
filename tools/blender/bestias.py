@@ -83,7 +83,7 @@ def pata_ave(s,mat,garra):
 def alas_pluma(s,mats,esc=1.,hueso=None):
     rg=s.rg
     for q,k in(('L',1),('R',-1)):
-        W0=s.B['Wing_'+q][:3,3];w=np.zeros(15);w[13+(q=='R')]=1;W=lambda V,w=w:np.tile(w,(len(V),1));E_=lambda x,y,z:W0+np.array([x*k,y,z])*esc;A_=np.array([E_(0,0,0),E_(.22,.30,-.10),E_(.45,.50,-.16),E_(.75,.58,-.20),E_(1.02,.55,-.24)]);T_=np.linspace(0,1,40);Q=np.stack([np.interp(T_,np.linspace(0,1,5),A_[:,i]) for i in range(3)],1)
+        W0=s.B['Wing_'+q][:3,3];w=np.zeros(getattr(s,'M',15));w[s.N.index('Wing_'+q) if hasattr(s,'M') else 13+(q=='R')]=1;W=lambda V,w=w:np.tile(w,(len(V),1));E_=lambda x,y,z:W0+np.array([x*k,y,z])*esc;A_=np.array([E_(0,0,0),E_(.22,.30,-.10),E_(.45,.50,-.16),E_(.75,.58,-.20),E_(1.02,.55,-.24)]);T_=np.linspace(0,1,40);Q=np.stack([np.interp(T_,np.linspace(0,1,5),A_[:,i]) for i in range(3)],1)
         s.pieza('ala'+q,tubo(Q,np.interp(T_,[0,.5,1],[.055,.042,.016])*esc,8,arr=(0,0,1)),mats[0],W,160);G={0:[],1:[],2:[]}
         for capa,(n,L0,L1,an) in enumerate(((17,.42,.80,.062),(15,.28,.42,.055),(13,.15,.20,.045))):
             for i,t in enumerate(np.linspace(.03,1,n)):

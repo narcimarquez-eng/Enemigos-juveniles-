@@ -313,7 +313,7 @@ Sastre.panel=_panel
 def _alas(s,hueso,memb,esc=1.):
     """Alas de murciélago: dedos y membrana."""
     for q,k in(('L',1),('R',-1)):
-        W0=s.B['Wing_'+q][:3,3];w=np.zeros(15);w[13+(q=='R')]=1;W=lambda V,w=w:np.tile(w,(len(V),1));E=lambda x,y,z:W0+np.array([x*k,y,z])*esc;mu=E(.42,.50,-.16);pt=[E(1.25,.62,-.25),E(1.22,.05,-.26),E(.86,-.30,-.24),E(.42,-.42,-.2)];ra=E(0,0,0);arc=lambda a,b,h=.06:[a+(b-a)*t+np.array([0,h*np.sin(pi*t),0])*esc for t in np.linspace(0,1,10)]
+        W0=s.B['Wing_'+q][:3,3];w=np.zeros(getattr(s,'M',15));w[s.N.index('Wing_'+q) if hasattr(s,'M') else 13+(q=='R')]=1;W=lambda V,w=w:np.tile(w,(len(V),1));E=lambda x,y,z:W0+np.array([x*k,y,z])*esc;mu=E(.42,.50,-.16);pt=[E(1.25,.62,-.25),E(1.22,.05,-.26),E(.86,-.30,-.24),E(.42,-.42,-.2)];ra=E(0,0,0);arc=lambda a,b,h=.06:[a+(b-a)*t+np.array([0,h*np.sin(pi*t),0])*esc for t in np.linspace(0,1,10)]
         G_=[tubo(arc(ra,mu,-.05),np.linspace(.045,.026,10)*esc,8,arr=(0,0,1)),tubo([mu,mu+np.array([-.02*k,.07,.02])*esc,mu+np.array([-.05*k,.13,.05])*esc],[.016*esc,.012*esc,.002],6,arr=(0,0,1))]+[tubo(arc(mu,p,.07),np.linspace(.02,.004,10)*esc,6,arr=(0,0,1)) for p in pt];s.pieza('huesos'+q,une(*G_),hueso,W,420)
         cur=[arc(mu,p,.07) for p in pt]+[[mu+(ra-mu)*t for t in np.linspace(0,1,10)]]
         for a,b in zip(cur,cur[1:]):

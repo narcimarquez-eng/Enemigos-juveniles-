@@ -2,6 +2,7 @@
 import json,struct,numpy as np
 from glb import G
 from humano import JUEGO,rot
+def _q(q):x,y,z,w=q;return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
 def bind(g):
     ib=g.acc(g.j['skins'][0]['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1)
     return [g.j['nodes'][k].get('name') for k in g.j['skins'][0]['joints']],ib
@@ -36,9 +37,13 @@ def escribe(f,g,N,B,mallas,mats,imgs,nombre,esc=1.0):
     nod=j['nodes'];nm=[n.get('name') for n in nod];sk=j['skins'][0]['joints'];par={c:i for i,n in enumerate(nod) for c in n.get('children',[])}
     viejo={nm[k]:np.array(nod[k].get('translation',[0,0,0]),float) for k in sk};nuevo={}
     for k in sk:
-        n,q=nm[k],par[k];d=np.zeros(3)
-        while nm[q] not in B and q in par:d+=np.array(nod[q].get('translation',[0,0,0]),float);q=par[q]
-        p=nm[q];t=(np.linalg.inv(B[p])@B[n])[:3,3]-d if p in B else B[n][:3,3]-d-np.array(nod[q].get('translation',[0,0,0]),float)
+        n,q=nm[k],par[k];M=np.eye(4)  # nodos intermedios sin hueso: pueden traer escala (las alas cuelgan de uno a la mitad)
+        def loc(i):
+            x=nod[i];m=np.eye(4)
+            if 'rotation' in x:m[:3,:3]=_q(x['rotation'])
+            m[:3,:3]=m[:3,:3]*np.array(x.get('scale',[1,1,1]),float);m[:3,3]=x.get('translation',[0,0,0]);return m
+        while nm[q] not in B and q in par:M=loc(q)@M;q=par[q]
+        p=nm[q];M=(B[p] if p in B else loc(q))@M;t=(np.linalg.inv(M)@np.append(B[n][:3,3],1))[:3]
         nuevo[n]=t
     nodes=[];mapa={};
     quita=[i for i,n in enumerate(nod) if 'mesh' in n]

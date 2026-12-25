@@ -83,4 +83,4 @@ class Cartas:
         return o
     def saca(s):
         from salida import cuatro
-        j,w=cuatro(np.array([np.pad(x,(0,15-len(x))) for x in s.W]));return dict(V=np.array(s.V),N=np.array(s.N),UV=np.array(s.U),J=j,W=w,I=np.array(s.I))
+        j,w=cuatro(np.array([np.pad(x,(0,max(0,15-len(x)))) for x in s.W]));return dict(V=np.array(s.V),N=np.array(s.N),UV=np.array(s.U),J=j,W=w,I=np.array(s.I))
