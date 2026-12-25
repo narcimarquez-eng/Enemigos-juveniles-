@@ -10,18 +10,18 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 
 | id | Nombre | Rango | Elemento | Cuerpo | Comportamiento | Alto (m) | Habilidad | Alcance (m) | KB |
 |---|---|---|---|---|---|---|---|---|---|
-| `gorvak` | Gorvak, Ogro Carroñero | Elite Nv.38 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.12 | **Terremoto del Pantano**: Hunde los puños y levanta una fila de rocas y lodo. | 4.4 | 1220 |
+| `gorvak` | Gorvak, Ogro Carroñero | Elite Nv.38 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.45 | **Terremoto del Pantano**: Hunde los puños y levanta una fila de rocas y lodo. | 4.4 | 2829 |
 | `skarn` | Skarn, Varano Acorazado | Mini-Boss Nv.42 | Veneno | cuadrúpedo | Ambush Stalker | 1.5 | **Aliento Séptico**: Un chorro de veneno que deja el suelo corroído. | 5.3 | 1589 |
-| `asteron` | Asterón, Minotauro de Ceniza | Mini-Boss Nv.46 | Fuego Solar | bípedo | Aggressive Berserker | 2.32 | **Embestida Volcánica**: Carga a cuernos bajos y abre una grieta de magma. | 5.4 | 1367 |
+| `asteron` | Asterón, Minotauro de Ceniza | Mini-Boss Nv.46 | Fuego Solar | bípedo | Aggressive Berserker | 2.69 | **Embestida Volcánica**: Carga a cuernos bajos y abre una grieta de magma. | 5.4 | 3243 |
 | `velkara` | Velkara, Tejedora del Osario | Elite Nv.40 | Veneno | cuadrúpedo | Ambush Stalker | 1.27 | **Nido de Agujas**: Brotan aguijones de hueso en círculo a su alrededor. | 3.8 | 1133 |
-| `hrodulf` | Hrodulf, Licántropo de Escarcha | Mini-Boss Nv.44 | Escarcha | bípedo | Pack Alpha Predator | 2.17 | **Aullido Glacial**: Aúlla y una corona de hielo congela todo lo cercano. | 4.2 | 1341 |
-| `mordek` | Mórdek, Gárgola de la Catedral | Mini-Boss Nv.48 | Arcano | bípedo | Aerial Breath Sweeper | 2.33 | **Juicio de Piedra**: Salta y cae mientras llueven escombros de la catedral. | 3.8 | 1820 |
-| `sorrel` | Sorrel, Necrófago de la Cripta | Elite Nv.34 | Abisal | bípedo | Ambush Stalker | 2.08 | **Manos de la Cripta**: Costillas y manos de difuntos surgen de un pozo verde. | 4.9 | 1494 |
-| `sobekar` | Sobekar, Señor del Delta | Mini-Boss Nv.47 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.01 | **Rueda de la Muerte**: Gira con la cola y levanta una tromba de agua. | 3.8 | 1607 |
+| `hrodulf` | Hrodulf, Licántropo de Escarcha | Mini-Boss Nv.44 | Escarcha | bípedo | Pack Alpha Predator | 2.45 | **Aullido Glacial**: Aúlla y una corona de hielo congela todo lo cercano. | 4.2 | 3182 |
+| `mordek` | Mórdek, Gárgola de la Catedral | Mini-Boss Nv.48 | Arcano | bípedo | Aerial Breath Sweeper | 2.67 | **Juicio de Piedra**: Salta y cae mientras llueven escombros de la catedral. | 3.8 | 3149 |
+| `sorrel` | Sorrel, Necrófago de la Cripta | Elite Nv.34 | Abisal | bípedo | Ambush Stalker | 2.12 | **Manos de la Cripta**: Costillas y manos de difuntos surgen de un pozo verde. | 4.9 | 2908 |
+| `sobekar` | Sobekar, Señor del Delta | Mini-Boss Nv.47 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.5 | **Rueda de la Muerte**: Gira con la cola y levanta una tromba de agua. | 3.8 | 2905 |
 | `tharrox` | Tharrox, Behemot Blindado | Raid Boss Nv.52 | Salvaje / Físico | cuadrúpedo | Shield Wall Tank | 1.56 | **Bastión Sísmico**: Pisa, alza un escudo de tierra y expulsa un anillo de roca. | 4.8 | 1437 |
 | `cerbax` | Cérbax, Sabueso Infernal | Elite Nv.43 | Fuego Solar | cuadrúpedo | Pack Alpha Predator | 1.46 | **Llamarada del Averno**: Vomita fuego y tres bolas ígneas en abanico. | 5 | 1528 |
 | `oldrun` | Oldrun, Ent Corrompido | Raid Boss Nv.50 | Veneno | bípedo | Boss Multi-Phase | 2.92 | **Abrazo de Raíces**: Raíces retorcidas atrapan al objetivo entre hojas vivas. | 4.6 | 1536 |
-| `nerthul` | Nerthul, Horror Abisal | Raid Boss Nv.49 | Abisal | bípedo | Arcane Artillery | 2.43 | **Faro del Abismo**: El señuelo se carga y dispara un rayo de presión oceánica. | 6.3 | 1351 |
+| `nerthul` | Nerthul, Horror Abisal | Raid Boss Nv.49 | Abisal | bípedo | Arcane Artillery | 2.49 | **Faro del Abismo**: El señuelo se carga y dispara un rayo de presión oceánica. | 6.3 | 3282 |
 | `bragg` | Bragg, Troll del Río | Elite Nv.36 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.19 | **Riada de Barro**: Un garrotazo que levanta la orilla entera. | 4.8 | 2911 |
 | `sir_malrec` | Sir Malrec, Caballero de la Muerte | Raid Boss Nv.52 | Escarcha | bípedo | Shield Wall Tank | 2.66 | **Tajo del Juramento Roto**: Una media luna de escarcha seguida de espadas de hielo. | 5.6 | 2395 |
 | `ishara` | Ishara, Naga Sacerdotisa | Mini-Boss Nv.45 | Arcano | bípedo | Arcane Artillery | 2.34 | **Marea del Templo**: Invoca un sello solar y columnas de agua sagrada. | 4 | 1535 |
@@ -31,9 +31,9 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `hrogar` | Hrogar, Jabalí Guerrero | Elite Nv.41 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.36 | **Embestida del Clan**: Carga con los colmillos por delante y abre un surco. | 5.4 | 3061 |
 | `osric` | Osric, Rey del Osario | Raid Boss Nv.54 | Abisal | bípedo | Boss Multi-Phase | 2.19 | **Decreto de los Sin Carne**: Alza un jardín de costillas y reclama almas. | 4.8 | 2876 |
 | `vladrek` | Vladrek, Vampiro Nocturno | Mini-Boss Nv.50 | Abisal | bípedo | Ambush Stalker | 2.64 | **Eclipse Carmesí**: Un torbellino de sangre y murciélagos. | 3.8 | 2739 |
-| `umgorr` | Umgorr, Yeti Ancestral | Mini-Boss Nv.47 | Escarcha | bípedo | Aggressive Berserker | 2.24 | **Avalancha**: Golpea la montaña y se viene abajo. | 4.6 | 1361 |
+| `umgorr` | Umgorr, Yeti Ancestral | Mini-Boss Nv.47 | Escarcha | bípedo | Aggressive Berserker | 2.47 | **Avalancha**: Golpea la montaña y se viene abajo. | 4.6 | 3759 |
 | `zahrakan` | Zahrakan, Cobra Real | Mini-Boss Nv.46 | Veneno | bípedo | Ambush Stalker | 2.26 | **Danza de las Hojas Gemelas**: Gira soltando medias lunas de veneno. | 4.6 | 2634 |
-| `glopp` | Glopp, Sapo del Pantano | Elite Nv.33 | Veneno | bípedo | Pack Alpha Predator | 2.13 | **Salto de Ciénaga**: Cae de panza y salpica ácido por todas partes. | 4 | 1282 |
+| `glopp` | Glopp, Sapo del Pantano | Elite Nv.33 | Veneno | bípedo | Pack Alpha Predator | 2.14 | **Salto de Ciénaga**: Cae de panza y salpica ácido por todas partes. | 4 | 2542 |
 | `brontes` | Brontes, Cíclope Forjador | Raid Boss Nv.51 | Fuego Solar | bípedo | Boss Multi-Phase | 2.52 | **Martillo del Rayo Olvidado**: Forja un relámpago contra el suelo. | 4.8 | 2569 |
 | `xylith` | Xylith, Mantis Segadora | Elite Nv.43 | Salvaje / Físico | bípedo | Ambush Stalker | 2.46 | **Siega Cruzada**: Dos tajos relámpago que cortan el aire. | 5.2 | 1313 |
 | `nivareth` | Nivareth, Espectro Glacial | Mini-Boss Nv.48 | Escarcha | bípedo | Arcane Artillery | 2.38 | **Lamento del Lago**: Un grito helado que congela el aliento. | 5 | 2325 |
@@ -47,13 +47,13 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `tatankar` | Tatankar, Bisonte del Trueno | Mini-Boss Nv.48 | Arcano | cuadrúpedo | Aggressive Berserker | 1.54 | **Estampida del Trueno**: Cada pisada llama un rayo. | 5.4 | 1268 |
 | `varn` | Varn, Tiburón Corsario | Mini-Boss Nv.46 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.16 | **Frenesí de la Marea Roja**: Una tromba de agua con dientes dentro. | 4.6 | 2504 |
 | `nekhemet` | Nekhemet, Momia del Faraón | Raid Boss Nv.51 | Arcano | bípedo | Boss Multi-Phase | 2.19 | **Maldición de las Arenas**: Una tormenta de arena sella la tumba. | 3 | 3028 |
-| `azgaroth` | Azgaroth, Demonio de las Brasas | Raid Boss Nv.58 | Fuego Solar | bípedo | Boss Multi-Phase | 2.62 | **Apocalipsis del Noveno Foso**: Parte la tierra y llueve fuego del cielo. | 5.2 | 1559 |
-| `skrit` | Skrit, Rata Pestilente | Elite Nv.31 | Veneno | bípedo | Ambush Stalker | 2.02 | **Cóctel de Cloaca**: Lanza sus frascos y deja una nube corrosiva. | 5.6 | 1567 |
+| `azgaroth` | Azgaroth, Demonio de las Brasas | Raid Boss Nv.58 | Fuego Solar | bípedo | Boss Multi-Phase | 2.96 | **Apocalipsis del Noveno Foso**: Parte la tierra y llueve fuego del cielo. | 5.2 | 3482 |
+| `skrit` | Skrit, Rata Pestilente | Elite Nv.31 | Veneno | bípedo | Ambush Stalker | 2.09 | **Cóctel de Cloaca**: Lanza sus frascos y deja una nube corrosiva. | 5.6 | 2995 |
 | `grumm` | Grumm, Erizo de Mil Púas | Elite Nv.40 | Salvaje / Físico | cuadrúpedo | Shield Wall Tank | 1.67 | **Estallido de Púas**: Se encoge y dispara todas las espinas. | 5 | 1460 |
 | `karasu` | Karasu, Tengu del Cuervo | Mini-Boss Nv.46 | Arcano | bípedo | Aerial Breath Sweeper | 2.65 | **Vendaval de la Montaña Negra**: Bate las alas y suelta un ciclón de plumas. | 5 | 2903 |
 | `xul_thaar` | Xul'thaar, Azotamentes | Raid Boss Nv.55 | Abisal | bípedo | Arcane Artillery | 2.23 | **Colapso Mental**: Ondas psíquicas y un orbe que devora la luz. | 5.4 | 2896 |
 | `kheprion` | Kheprion, Escarabajo Hércules | Mini-Boss Nv.44 | Salvaje / Físico | bípedo | Shield Wall Tank | 2.38 | **Ariete del Bosque**: Hinca el cuerno y vuelca el terreno. | 5 | 1135 |
-| `hollow` | Hollow, el Wendigo | Mini-Boss Nv.49 | Abisal | bípedo | Ambush Stalker | 2.9 | **Hambre Sin Fin**: Un aullido helado y garras que brotan de la nieve. | 5 | 1498 |
+| `hollow` | Hollow, el Wendigo | Mini-Boss Nv.49 | Abisal | bípedo | Ambush Stalker | 3.07 | **Hambre Sin Fin**: Un aullido helado y garras que brotan de la nieve. | 5 | 3181 |
 | `mammorak` | Mammorak, Mamut de Guerra | Raid Boss Nv.54 | Escarcha | cuadrúpedo | Shield Wall Tank | 1.93 | **Marcha de los Clanes**: Pisotón que congela la tierra en anillos. | 5.2 | 1289 |
 | `selenyx` | Selenyx, Polilla de la Luna | Elite Nv.42 | Arcano | bípedo | Arcane Artillery | 2.44 | **Lluvia de Polvo Lunar**: Sus alas sueltan un polvo que hipnotiza. | 4 | 1498 |
 | `drakmor` | Drakmor, Basilisco | Mini-Boss Nv.47 | Veneno | cuadrúpedo | Ambush Stalker | 1.15 | **Aliento Petrificante**: Un soplo esmeralda que cuaja en cristal. | 5 | 1664 |

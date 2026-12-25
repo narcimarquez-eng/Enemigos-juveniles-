@@ -71,6 +71,7 @@ def escribe(f,g,N,B,mallas,mats,imgs,nombre,esc=1.0):
         for i in range(4):
             for k in range(i+1,4):r=(J_[:,i]==J_[:,k])&(W_[:,k]>0);W_[r,i]+=W_[r,k];W_[r,k]=0
         J_[W_<=0]=0;q['J'],q['W']=J_,W_
+        nz=np.linalg.norm(q['N'],axis=1)<.5;q['N']=np.where(nz[:,None],[0.,1.,0.],q['N'])  # esquirlas sin área: normal válida
         at={'POSITION':A(q['V'].astype('f4'),5126,'VEC3',34962,mm=True),'NORMAL':A(q['N'].astype('f4'),5126,'VEC3',34962),'JOINTS_0':A(q['J'].astype('u1'),5121,'VEC4',34962)}
         w=np.round(q['W']*65535).astype('i8');w[:,0]+=65535-w.sum(1);at['WEIGHTS_0']=A(w.astype('u2'),5123,'VEC4',34962,norm=True)
         if q.get('UV') is not None:at['TEXCOORD_0']=A(q['UV'].astype('f4'),5126,'VEC2',34962)
