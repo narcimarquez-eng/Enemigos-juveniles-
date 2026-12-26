@@ -179,6 +179,8 @@ hero.play('Run');
 
 Las animaciones no mueven el personaje por el mundo: sube y avanza `hero.root` con tu física. Llama a `play` solo al cambiar de estado, no en cada fotograma con `once`.
 
+Son más detallados que los enemigos: el Medio tiene de 9.000 a 40.000 triángulos, el Móvil menos de 9.200, y cada uno descarga entre 2,8 y 4,7 MB. Carga solo el que se juega.
+
 `stats` es orientativo: vida, ataque y defensa en la escala de los juveniles; `velocidadMs` y `saltoM` (altura de un salto) están en unidades del mundo. Para saltar `saltoM` metros con gravedad `g`, la velocidad inicial es `Math.sqrt(2 * g * saltoM)`.
 
 ## 7. Cuidado con esto
@@ -187,7 +189,7 @@ Las animaciones no mueven el personaje por el mundo: sube y avanza `hero.root` c
 - `cuerpo` y `movimiento` son orientativos (la naga `ishara` figura como bípeda): manda la foto.
 - Las partículas brillan sumando luz: sobre fondos muy claros casi no se ven. Mejor escenarios medios u oscuros.
 - No clones `kind.files` ni `e.root` a mano: usa `spawn()`, que duplica bien el esqueleto.
-- No cargues todos a la vez: son unos 735 MB contando los clásicos. Sumando sus dos versiones, un realista pesa entre 1,5 y 4,1 MB, un juvenil entre 1 y 2,3 MB y un demonio entre 0,6 y 1,8 MB; los clásicos son más ligeros.
+- No cargues todos a la vez: son unos 845 MB contando los clásicos y los protagonistas. Sumando sus dos versiones, un realista pesa entre 1,5 y 4,1 MB, un juvenil entre 1 y 2,3 MB y un demonio entre 0,6 y 1,8 MB; los clásicos son más ligeros.
 - Los demonios parten de los animales de animaJS (MIT): si los usas, incluye `LICENCIA-animaJS.txt` en los créditos del juego.
 - Los 65 realistas de dos piernas con `blender: true` parten de una base de MakeHuman con licencia CC0: no hace falta citarla. Las 35 criaturas están modeladas desde cero.
 - El modelo Alto (20.000 triángulos) no está aquí, y en las apps los humanos conservan su aspecto anterior. Se descarga desde las apps: [realistas](https://narcimarquez-eng.github.io/Enemigo-rpg/) y [juveniles](https://narcimarquez-eng.github.io/Enemigos-juveniles-/), en "Versión para juegos (.GLB)".

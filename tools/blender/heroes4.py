@@ -125,7 +125,7 @@ def f_ulula():
     na=T('goma','#ffa42c','#e07c14',rug=.35);x=s.pie[0]
     for k in(1,-1):
         for a in(-.55,0,.55):G.append(tubo([(k*x+np.sin(a)*.02,.045,.02),(k*x+np.sin(a)*.10,.040,.02+np.cos(a)*.10),(k*x+np.sin(a)*.150,.022,.02+np.cos(a)*.165)],[.036,.030,.010],9,arr=(0,1,0)))
-        G.append(tubo([(k*x,.045,.0),(k*x,.028,-.095)],[.032,.010],9,arr=(0,1,0)));G.append(tubo([(k*x,.05,0),(k*x*1.0,.215,-.016)],[.054,.062],12))
+        G.append(tubo([(k*x,.045,.0),(k*x,.028,-.095)],[.032,.010],9,arr=(0,1,0)));G.append(tubo([(k*x,.05,0),(k*x*1.0,.215,-.016)],[.070,.078],12))
     s.pieza('patas',une(*G),na,lambda X:np.where((X[:,0]>0)[:,None],s.rig('foot_L')(X),s.rig('foot_R')(X)),900)
     # carcaj y ballesta
     s.pieza('carcaj',tubo([(-.10,.72,-.20),(.08,1.02,-.215)],[.048,.056],14,arr=(0,0,1)),cu,s.rig('body'),150);d=A_([.18,.30,-.015]);d/=np.linalg.norm(d);G=[];H=[]
@@ -152,7 +152,7 @@ def f_riff():
     s.pieza('pastillas',une(*[planta(caja_((0,0,0),.036,.007,.011,.4,14),c+d*(.02+y)+z*.034,tuple(z),tuple(d)) for y in(.36,.41,.48)]),cr,A,200);s.luz(une(*[tubo([c-d*.16+x*e*.7+z*.016,c+d*.54+x*e+z*.043],.0022,5,arr=tuple(z)) for e in(-.012,-.004,.004,.012)]),'hand_R','#8cf8ff',.8);s.pieza('trastes',une(*[tubo([c+d*y-x*.019+z*.013,c+d*y+x*.019+z*.013],.003,5,arr=tuple(z)) for y in(.08,.13,.18,.23)]),cr,A,70);s.fin()
 def f_retal():
     s=nuevo('retal','dagas','#f0e0c4');T=s.T;s.cuerpo_h(.98,.94,.94,.94,1.04,1.10);s.cy=1.40;W=s.rig('head');te=T('lana','#f4e4c8','#d8c09c','#ff9cac',rel=.7,rug=.9,esc=.05);s.cuerpo2(te);ro=T('lana','#f0787c','#d05460','#ffd0c8',rel=.6,rug=.9);az=T('lana','#6cacdc','#4888bc',rel=.6,rug=.9);am=T('lana','#ffcc5c','#e0a434',rel=.6,rug=.9);hi=T('laca','#6c3c30',rug=.6,rel=0)
-    ej=[(.120,1.600,-.02),(.165,1.780,-.03),(.200,1.960,-.03),(.290,2.060,.00),(.375,2.000,.05)]
+    ej=[(.120,1.600,-.02),(.165,1.780,-.03),(.195,1.910,-.03),(.275,1.990,.00),(.350,1.925,.05)]
     o,V=cabeza(s,[C_((0,1.05,0),(0,1.2,0),.07,.09,.05),E_((0,1.400,0),(.285,.245,.245),.10),E_((.10,1.315,.12),(.115,.085,.120),.07,1)],te,1700);mofletes(o,V,.190,1.335,.040,.028);cuentas(s,.105,1.430,.034,1.35)
     s.pieza('nariz',bola((0,1.362,s.zf(0,1.362)+.004),[.026,.018,.016],14,9),ro,W,90);s.trazo('boca1',[(0,1.346),(0,1.322)],.0045,hi,.003);s.trazo('boca2',[(-.050,1.312),(-.025,1.300),(0,1.316),(.025,1.300),(.050,1.312)],.0050,hi,.003)
     for k,m_ in((1,te),(-1,az)):  # orejas de trapo, cada una de una tela
@@ -207,7 +207,7 @@ def f_kai():
     st=TELA(s,'#fff6e4','#e8d8bc');s.concha('tirantes',st,s.L_('body','hips'),lambda V:np.minimum(np.minimum(V[:,1]-.60,.985+.6*np.clip(np.abs(V[:,0])-.05,0,.07)-V[:,1]),1),.012,.009,520)
     b=_bvh(s.L_('body','hips'))
     for a,y in((1.05,.92),(1.35,.76),(-1.0,.80),(-1.2,.98),(2.3,.95),(2.8,.78),(-2.4,.86),(-2.9,.99),(1.9,.70),(-1.75,.68)):
-        u=A_([np.sin(a),0,np.cos(a)]);r=s.radio(y,a)+.042;c=A_([0,y,0])+u*r;G.append(planta(une(*[bola((.022*np.sin(t),.022*np.cos(t),0),[.015,.015,.005],8,5) for t in CI(5)]),c,tuple(u)));H.append(planta(bola((0,0,.003),[.010,.010,.005],8,5),c,tuple(u)))
+        u=A_([np.sin(a),0,np.cos(a)]);r=s.radio(y,a)+.056;c=A_([0,y,0])+u*r;G.append(planta(une(*[bola((.022*np.sin(t),.022*np.cos(t),0),[.015,.015,.005],8,5) for t in CI(5)]),c,tuple(u)));H.append(planta(bola((0,0,.003),[.010,.010,.005],8,5),c,tuple(u)))
     s.pieza('flores',une(*G),bl,s.rig('body'),1000);s.pieza('centros',une(*H),am,s.rig('body'),160);G=[]
     for a in np.linspace(-1.05,1.05,9):y=1.035-.040*np.cos(a*1.3);r=s.radio(y,a)+.026;G.append(bola((r*np.sin(a),y,r*np.cos(a)),[.017,.020,.014],10,7))
     s.pieza('conchas',une(*G),bl,s.rig('body'),360);s.calzon(TELA(s,'#1c8ca0','#106c80','#fff0d0'),.31,.69,.022,ar=.003,hol=.010);s.pieza('cordon',une(*[tubo([(0,.665,s.radio(.665,0)+.040),(k*.022,.630,s.radio(.64,0)+.050),(k*.028,.590,s.radio(.64,0)+.046)],.0065,6,arr=(0,0,1)) for k in(1,-1)]),bl,s.rig('hips'),70)
@@ -221,7 +221,7 @@ def f_kai():
         for j,(a0,a1,co) in enumerate(((13,14.6,'#ff5c4c'),(16.5,18,'#fff4e0'),(20,21.6,'#1ca4b0'))):i=[np.array([np.interp(t,range(24),Q[:,m]) for m in range(3)])*[-k,1,1] for t in np.linspace(a0,a1,4)];s.pieza('raya%d'%j+q,planta(tubo(i,np.interp(np.linspace(a0,a1,4),range(24),ww)*1.05,12,arr=(0,0,1),plano=.37),c,tuple(z),tuple(d)),T('laca',co,rug=.3,rel=0),A,120)
     s.fin()
 def f_nara():
-    s=nuevo('nara','arco','#f4c8a4',rubor='#f08878');T=s.T;s.cuerpo_h(.96,.94,.92,.96,1.,.94);s.cara_j('#c8781c','#ffd86c','#a83c1c','pillo',pestaña=1,pecas=True,ojo=(.045,.062),cejas=(-.002,.013,.008),grueso=.009,barbi=.88)
+    es.PELO_D=-15;s=nuevo('nara','arco','#f4c8a4',rubor='#f08878');T=s.T;s.cuerpo_h(.96,.94,.92,.96,1.,.94);s.cara_j('#c8781c','#ffd86c','#a83c1c','pillo',pestaña=1,pecas=True,ojo=(.045,.062),cejas=(-.002,.013,.008),grueso=.009,barbi=.88)
     pe=T('pelaje','#d8542c','#b03c1c','#ffa45c',rel=.6,rug=.6);s.casquete(pe,1.60,1.20,lado=1.42);L=[]
     for az,x,l in zip(np.linspace(-.95,.95,9),(-.9,-.75,-.6,-.45,-.2,.35,.6,.8,.95),(.21,.20,.18,.16,.14,.16,.18,.20,.21)):L.append((az,.84,(x,-.7,.55),l,.054,.11))
     s.peina('flequillo',pe,L);s.peina('laterales',pe,[(k*1.25,.50,(k*.10,-1,.12),.34,.050,.02) for k in(1,-1)],caida=.2);L=[]
@@ -241,7 +241,7 @@ def f_nara():
             p,n=s.sup(k*(.95+.24*j),.62+.02*j);d=A_([-k*.15*0+np.sin(k*(.95+.24*j))*.2,.9,-.55]);G.append(tubo([p+n*.026,p+n*.055+d*.035,p+n*.050+d*.080],[.010,.026,.002],8,arr=tuple(n),plano=.35))
     s.pieza('hojas',une(*G),T('goma','#74d05c','#48a43c','#c8f88c',rug=.45),W,420)
     s.camisa(cr,.60,1.08,1.40,.012);s.concha('corpiño',ve,s.L_('body','hips'),lambda V:np.minimum(np.minimum(V[:,1]-.62,.985+.35*np.clip(np.abs(V[:,0])-.03,0,.1)-V[:,1]),1),.026,.010,640);s.faldon('faldon',ve,.675,.42,.105,8,.012,.028,640);s.calzon(TELA(s,'#6c5040','#503828'),.14,.69,.010,ar=.001);s.botas(cu,T('cuero','#3c2414','#24140c',rug=.7),.28,cr,.98,1.,.062);s.cinto_h(cu,or_)
-    s.banda_('bandolera',cu,[(.45,1.055),(.2,.98),(-.15,.86),(-.55,.76),(-1.2,.71),(-2.0,.76),(-2.8,.90),(-3.5,1.00),(-4.4,1.055),(-5.3,1.065)],.018,alza=.038);s.capa_h(TELA(s,'#247c5c','#185c44','#fcd45c'),1.04,.50,.13,1.25,TELA(s,'#fcd45c','#e0ac34'),6,.012,.030);s.aro_('cuello',ve,1.082,.034,.030,ondas=.10,h='body',tris=340)
+    s.banda_('bandolera',cu,[(.45,1.055),(.2,.98),(-.15,.86),(-.55,.76),(-1.2,.71),(-2.0,.76),(-2.8,.90),(-3.5,1.00),(-4.4,1.055),(-5.3,1.065)],.020,alza=.056);s.capa_h(TELA(s,'#247c5c','#185c44','#fcd45c'),1.04,.50,.13,1.25,TELA(s,'#fcd45c','#e0ac34'),6,.012,.030);s.aro_('cuello',ve,1.082,.034,.030,ondas=.10,h='body',tris=340)
     q=es.P['fore_L']*.45+es.P['hand_L']*.55
     for k,qq in((1,'L'),(-1,'R')):s.aro2_('brazal'+qq,cu,q,s.dm,.045,.026,'fore_'+qq,k,plano=1.6)
     s.pieza('carcaj',tubo([(.13,.76,-.215),(-.09,1.06,-.235)],[.046,.054],14,arr=(0,0,1)),cu,s.rig('body'),150);s.pieza('bocac',pon(aro(.055,.012),(-.09,1.06,-.235),(-.22,.30,-.02)),or_,s.rig('body'),110);d=A_([-.22,.30,-.02]);d/=np.linalg.norm(d);G=[];H=[]

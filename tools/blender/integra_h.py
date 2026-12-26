@@ -2,7 +2,7 @@
 import json,shutil,os
 from PIL import Image,ImageDraw,ImageFont
 from datos_h import D,K
-B=os.path.dirname(os.path.abspath(__file__))+'/kit/';c=json.load(open(K+'catalogo.json'));E=c['protagonistas'];C=6;F=-(-len(E)//C);T=240
+B=os.path.dirname(os.path.abspath(__file__))+'/kit/';c=json.load(open(K+'catalogo.json'));E=c['protagonistas'];assert not {e['id'] for e in E}&{e['id'] for e in c['enemigos']},'id repetido con un enemigo';C=6;F=-(-len(E)//C);T=240
 S={n:Image.new('RGB',(C*T,F*(T+28)),'#0b2b2a') for n in('hoja','habilidades')};fu=ImageFont.load_default(17)
 ANIM=['Idle','Walk','Run','Jump','Fall','Land','DoubleJump','Dash','Crouch','Climb','Attack','Attack2','Attack3','Block','SpecialSkill','Hit','Death','Victory','Interact'];md=[]
 for k,e in enumerate(E):
