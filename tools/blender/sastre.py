@@ -202,6 +202,7 @@ def losetas():
     return r
 def srgb(h):
     c=np.array([int(h[i:i+2],16) for i in(1,3,5)])/255;return tuple(np.where(c<.04045,c/12.92,((c+.055)/1.055)**2.4))+(1,)
+RUIDO=[1.,6]  # cuánto se nota el grano fino de los materiales y muestras del horneado; los protagonistas usan muy poco
 def material(n,tile,col,col2,rug,metal=0,esc=.05,rel=.5,borde=None,desgaste=.12,mugre=.4,img=None,hueco=1.,borde2=None,luz=None,borde3=None):
     """Colores y relieve de una tela. Todo sale por emisión en el horneado: color, rugosidad/metal y normal."""
     m=bpy.data.materials.new(n);m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;N.clear()
@@ -232,10 +233,10 @@ def material(n,tile,col,col2,rug,metal=0,esc=.05,rel=.5,borde=None,desgaste=.12,
     ao=nd('ShaderNodeAmbientOcclusion',samples=12);ao.inputs['Distance'].default_value=.07;aov=mr(ao.outputs['AO'],.1,.9,.42,1)
     pn=mr(geo.outputs['Pointiness'],.5,.56,0,1);dz=nd('ShaderNodeMath',operation='MULTIPLY');L.new(pn,dz.inputs[0]);L.new(mr(r2.outputs[0],.35,.65,0,1),dz.inputs[1]);dz2=nd('ShaderNodeMath',operation='MULTIPLY');L.new(dz.outputs[0],dz2.inputs[0]);dz2.inputs[1].default_value=desgaste;c=mez(dz2.outputs[0],c,(.62,.56,.46,1) if not metal else (.95,.93,.9,1))
     sep=nd('ShaderNodeSeparateXYZ');L.new(geo.outputs['Position'],sep.inputs[0]);mu=nd('ShaderNodeMath',operation='MULTIPLY');L.new(mr(sep.outputs[2],.75,.0,0,1),mu.inputs[0]);L.new(mr(r1.outputs[0],.3,.7,.2,1),mu.inputs[1]);mu2=nd('ShaderNodeMath',operation='MULTIPLY');L.new(mu.outputs[0],mu2.inputs[0]);mu2.inputs[1].default_value=mugre;c=mez(mu2.outputs[0],c,srgb('#4a3a28'))
-    c=mez(mr(r2.outputs[0],.3,.7,.14,0),c,(0,0,0,1));gr=nd('ShaderNodeCombineColor');[L.new(aov,gr.inputs[i]) for i in range(3)];c=mez(1.,c,gr.outputs[0],'MULTIPLY')
+    c=mez(mr(r2.outputs[0],.3,.7,.14*RUIDO[0],0),c,(0,0,0,1));gr=nd('ShaderNodeCombineColor');[L.new(aov,gr.inputs[i]) for i in range(3)];c=mez(1.,c,gr.outputs[0],'MULTIPLY')
     e=nd('ShaderNodeEmission');L.new(c,e.inputs[0]);e.name='ecolor'
-    ru=mr(r2.outputs[0],.3,.7,max(rug-.1,.05),min(rug+.1,1));cc=nd('ShaderNodeCombineColor');cc.inputs[0].default_value=1;L.new(ru,cc.inputs[1]);cc.inputs[2].default_value=metal;e2=nd('ShaderNodeEmission');L.new(cc.outputs[0],e2.inputs[0]);e2.name='eorm'
-    su=nd('ShaderNodeMath',operation='ADD');L.new(t.outputs[0],su.inputs[0]);x=nd('ShaderNodeMath',operation='MULTIPLY');L.new(r2.outputs[0],x.inputs[0]);x.inputs[1].default_value=.5;L.new(x.outputs[0],su.inputs[1]);bu=nd('ShaderNodeBump');bu.inputs['Strength'].default_value=rel;bu.inputs['Distance'].default_value=esc*.09;L.new(su.outputs[0],bu.inputs['Height']);bs=nd('ShaderNodeBsdfDiffuse');bs.name='bnor';L.new(bu.outputs[0],bs.inputs['Normal']);nd('ShaderNodeOutputMaterial',name='sal',is_active_output=True);return m
+    ru=mr(r2.outputs[0],.3,.7,max(rug-.1*RUIDO[0],.05),min(rug+.1*RUIDO[0],1));cc=nd('ShaderNodeCombineColor');cc.inputs[0].default_value=1;L.new(ru,cc.inputs[1]);cc.inputs[2].default_value=metal;e2=nd('ShaderNodeEmission');L.new(cc.outputs[0],e2.inputs[0]);e2.name='eorm'
+    su=nd('ShaderNodeMath',operation='ADD');L.new(t.outputs[0],su.inputs[0]);x=nd('ShaderNodeMath',operation='MULTIPLY');L.new(r2.outputs[0],x.inputs[0]);x.inputs[1].default_value=.5*RUIDO[0];L.new(x.outputs[0],su.inputs[1]);bu=nd('ShaderNodeBump');bu.inputs['Strength'].default_value=rel;bu.inputs['Distance'].default_value=esc*.09;L.new(su.outputs[0],bu.inputs['Height']);bs=nd('ShaderNodeBsdfDiffuse');bs.name='bnor';L.new(bu.outputs[0],bs.inputs['Normal']);nd('ShaderNodeOutputMaterial',name='sal',is_active_output=True);return m
 def usa(paso):
     for m in bpy.data.materials:
         if m.node_tree and m.node_tree.nodes.get('sal') and m.node_tree.nodes.get(paso):m.node_tree.links.new(m.node_tree.nodes[paso].outputs[0],m.node_tree.nodes['sal'].inputs[0])
@@ -285,7 +286,7 @@ def hornea(pares,S,archivo,extr=.012,muestras=6,grupos=None):
         if len(cs)>1:bpy.ops.object.join()
         cs[0].data.uv_layers.active=cs[0].data.uv_layers['final'];cs[0].hide_render=True;unidas.append((cs[0],[pares[i][0] for i in g]))
     for paso,tipo,cs in(('ecolor','EMIT','sRGB'),('eorm','EMIT','Non-Color'),('bnor','NORMAL','Non-Color'))+((('eluz','EMIT','sRGB'),) if LUZ else ()):
-        sc.cycles.samples=(2 if os.environ.get('RAPIDO') else muestras) if paso not in('eorm','eluz') else 1
+        sc.cycles.samples=(2 if os.environ.get('RAPIDO') else max(muestras,RUIDO[1]) if paso=='ecolor' else muestras) if paso not in('eorm','eluz') else 1
         usa(paso);im=bpy.data.images.new(paso,S,S,alpha=True);im.colorspace_settings.name=cs;im.generated_color=(0,0,0,0);nt.image=im
         for b,ks in unidas:
             tb=time.time()

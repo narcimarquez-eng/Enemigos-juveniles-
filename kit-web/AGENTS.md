@@ -1,6 +1,6 @@
-# Instrucciones para una IA: elegir enemigos y ponerlos en un juego web
+# Instrucciones para una IA: elegir enemigos y protagonista y ponerlos en un juego web
 
-Esta carpeta tiene **300 enemigos 3D listos para Three.js** (100 realistas, 100 juveniles y 100 demonios salidos de animales), con esqueleto, animaciones y una habilidad especial con partículas. No hace falta generar ni modelar nada: elige, copia y usa.
+Esta carpeta tiene **300 enemigos 3D listos para Three.js** (100 realistas, 100 juveniles y 100 demonios salidos de animales), con esqueleto, animaciones y una habilidad especial con partículas. También trae **27 protagonistas** para que los maneje el jugador (sección 6). No hace falta generar ni modelar nada: elige, copia y usa.
 
 ## 1. Qué hay
 
@@ -8,6 +8,7 @@ Esta carpeta tiene **300 enemigos 3D listos para Three.js** (100 realistas, 100 
 |---|---|
 | `fotos/hoja_realistas.jpg`, `fotos/hoja_juveniles.jpg`, `fotos/hoja_demonios.jpg` | Los 300 de un vistazo, con su `id` (en la hoja de demonios va sin el prefijo: `lobo` es `demonio_lobo`). **Empieza por aquí** si puedes ver imágenes |
 | `fotos/habilidades_realistas.jpg`, `fotos/habilidades_juveniles.jpg`, `fotos/habilidades_demonios.jpg` | La habilidad especial de cada uno en pleno efecto |
+| `fotos/hoja_protagonistas.jpg`, `fotos/habilidades_protagonistas.jpg` | Los 27 protagonistas y sus habilidades |
 | `fotos/<id>.jpg` | Foto de cada enemigo, hecha con el modelo Medio que usarás |
 | `CATALOGO.md` | Tabla legible de los 300 |
 | `catalogo.json` | Ficha completa de cada uno: medidas, stats, animaciones, archivos y habilidad |
@@ -154,7 +155,33 @@ Comprueba el pisotón **antes** que el daño por contacto: si se cumple, en ese 
 
 Reparte los efectos por el nivel: `trampolin` para llegar a sitios altos, `aplasta` para los comunes, y `rompe` o `caparazon` con varios golpes para los que cierran el paso. Los otros 70 juveniles no tienen `pisable`: atácalos de otra forma.
 
-## 6. Cuidado con esto
+## 6. Protagonistas
+
+27 personajes para el jugador, hechos con Blender: 6 humanos, 8 animales y 13 inventados (farol, robot, reloj, tetera, radiocasete, bote de pintura, gólem…). Casan con los `juvenil`. **No están en `catalog.enemies`**, sino en `catalog.heroes` (lista `protagonistas` de `catalogo.json`), para que no salgan por error en una horda.
+
+En su ficha, `juego` dice para qué se pensó cada uno (`rol` o `plataformas`), aunque todos traen las mismas animaciones y sirven para ambos. `arma` es `espada`, `baston`, `martillo`, `dagas`, `punos` o `arco`, y es el **estilo de sus animaciones**: lo que lleva en la mano puede ser otra cosa. Con `arco` disparan `pincho` (lanzapúas), `ulula` (ballesta) y `nara` (arco); con `martillo`, `kraki` lleva un ancla, `riff` una guitarra y `murci` una guadaña; con `espada`, `croa` un paraguas; con `dagas`, `kai` bumeranes y `retal` tijeras. El `titulo` lo cuenta.
+
+```js
+const hero = (await catalog.load('candil', { far: 1e3 })).spawn();  // far alto: siempre con el modelo Medio
+scene.add(hero.root);
+hero.play('Run');
+```
+
+| Animación | Cómo |
+|---|---|
+| `Idle`, `Walk`, `Run`, `Fall`, `Crouch`, `Climb`, `Block` | en bucle, mientras dure el estado |
+| `Jump` | `{ once: true, then: 'Fall' }`; al tocar suelo, `Land` |
+| `DoubleJump`, `Dash` | `once`; la voltereta y la postura van en la animación, el desplazamiento lo pones tú |
+| `Attack`, `Attack2`, `Attack3` | `once`; encadénalas si se pulsa otra vez antes de acabar |
+| `SpecialSkill` | `once`, `then: 'Idle'`: con partículas e impacto al 42 %, igual que los enemigos |
+| `Interact`, `Hit`, `Land`, `Victory` | `once`, `then: 'Idle'` |
+| `Death` | `{ once: true }`, sin `then` |
+
+Las animaciones no mueven el personaje por el mundo: sube y avanza `hero.root` con tu física. Llama a `play` solo al cambiar de estado, no en cada fotograma con `once`.
+
+`stats` es orientativo: vida, ataque y defensa en la escala de los juveniles; `velocidadMs` y `saltoM` (altura de un salto) están en unidades del mundo. Para saltar `saltoM` metros con gravedad `g`, la velocidad inicial es `Math.sqrt(2 * g * saltoM)`.
+
+## 7. Cuidado con esto
 
 - **Las stats no son comparables entre clases.** Los realistas y los demonios usan números de RPG (miles de puntos de vida) y los juveniles, escala de acción (vida en cientos, daño en corazones). Ajústalas al juego: no se han equilibrado jugando.
 - `cuerpo` y `movimiento` son orientativos (la naga `ishara` figura como bípeda): manda la foto.
@@ -165,7 +192,7 @@ Reparte los efectos por el nivel: `trampolin` para llegar a sitios altos, `aplas
 - Los 65 realistas de dos piernas con `blender: true` parten de una base de MakeHuman con licencia CC0: no hace falta citarla. Las 35 criaturas están modeladas desde cero.
 - El modelo Alto (20.000 triángulos) no está aquí, y en las apps los humanos conservan su aspecto anterior. Se descarga desde las apps: [realistas](https://narcimarquez-eng.github.io/Enemigo-rpg/) y [juveniles](https://narcimarquez-eng.github.io/Enemigos-juveniles-/), en "Versión para juegos (.GLB)".
 
-## 7. Antes de dar el trabajo por hecho
+## 8. Antes de dar el trabajo por hecho
 
 1. Abre el juego en un navegador y mira que no haya errores en la consola.
 2. Comprueba cada enemigo elegido caminando, atacando, usando `SpecialSkill` (con partículas) y muriendo.

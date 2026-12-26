@@ -13,6 +13,8 @@
 // Los realistas añaden JumpBite, StunCombo y Whirlwind; los demonios, Run; los juveniles
 // pisables, Stomped (para plataformas: mira stompedBy y stomp más abajo).
 //
+// Los protagonistas (`catalog.heroes`) se cargan igual y traen 19 animaciones para el jugador.
+//
 // Todas las copias de un enemigo comparten malla y texturas. De cerca se ve la versión
 // Medio (LOD1) y de lejos la Móvil (LOD2); al cambiar, la animación sigue por donde iba.
 import * as THREE from 'three';
@@ -31,18 +33,19 @@ loader.register((parser) => {
   return { name: 'texturas-como-imagen' };
 });
 
-/** Lee catalogo.json. `enemies` son las fichas; `load(id)` descarga un enemigo listo para usar. */
+/** Lee catalogo.json. `enemies` y `heroes` son las fichas; `load(id)` descarga un personaje listo para usar. */
 export async function loadCatalog(url = new URL('catalogo.json', import.meta.url).href) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`No se pudo leer ${url} (${res.status})`);
-  const { enemigos } = await res.json(), base = new URL('.', new URL(url, location.href)).href, cache = new Map();
+  const { enemigos, protagonistas = [] } = await res.json(), todos = [...enemigos, ...protagonistas], base = new URL('.', new URL(url, location.href)).href, cache = new Map();
   return {
     enemies: enemigos,
-    get: (id) => enemigos.find((x) => x.id === id),
+    heroes: protagonistas,
+    get: (id) => todos.find((x) => x.id === id),
     /** `version: 'clasico'` carga el diseño anterior de los que lo conservan (campo `clasico` de la ficha). */
     load(id, { version = null, ...options } = {}) {
-      let info = enemigos.find((x) => x.id === id);
-      if (!info) return Promise.reject(new Error(`No existe el enemigo ${id}`));
+      let info = todos.find((x) => x.id === id);
+      if (!info) return Promise.reject(new Error(`No existe el personaje ${id}`));
       if (version && !info[version]) return Promise.reject(new Error(`${id} no tiene versión ${version}`));
       const file = version ? `${id}_${version}` : id;
       if (!cache.has(file)) {
@@ -91,7 +94,7 @@ class Enemy {
   play(name, { once = false, then = null } = {}) {
     if (name === this.clip && !once) return;
     const body = this.bodies[this.level], from = body.actions[this.clip], to = body.actions[name];
-    if (!to) throw new Error(`Este enemigo no tiene la animación ${name}`);
+    if (!to) throw new Error(`Este personaje no tiene la animación ${name}`);
     this.clip = name; this.once = once; this.next = then; this.time = 0;
     to.reset().setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, once ? 1 : Infinity);
     to.clampWhenFinished = once;
