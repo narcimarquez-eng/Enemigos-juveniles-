@@ -166,9 +166,9 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `ululo` | Ululo, Búho Archimago | Minijefe | shadow | athletic | ranged | 2.39 | **Lección Magistral**: Lee el libro y bajan estrellas del techo. | 4.6 | 1761 |
 | `cupi` | Cupi, Cupcake Glotón | Común | physical | bounce | tactical | 1.85 | **Lluvia de Azúcar**: Estalla en crema y confeti de colores. | 2.8 | 1745 |
 | `nimbo` | Nimbo, Nube Gruñona | Élite | lightning | hover | ranged | 1.96 | **Berrinche Eléctrico**: Se enfada y descarga la tormenta entera. | 4.4 | 1416 |
-| `mordisca` | Mordisca, Planta Carnívora | Minijefe | physical | bounce | aggressive | 2.09 | **Jardín Hambriento**: Las raíces atrapan y la boca hace el resto. | 5.28 | 455 |
+| `mordisca` | Mordisca, Planta Carnívora | Minijefe | physical | bounce | aggressive | 2.21 | **Jardín Hambriento**: Las raíces atrapan y la boca hace el resto. | 5.28 | 1566 |
 | `mapachin` | Mapachín, Mapache Chatarrero | Élite | physical | athletic | tactical | 1.97 | **Avalancha de Trastos**: Vuelca la mochila y cae media chatarrería. | 4.62 | 1760 |
-| `medusina` | Medusina, Medusa Princesa | Jefe | ice | hover | ranged | 2.25 | **Vals de las Mareas**: Baila y el mar entero baila con ella. | 5.04 | 432 |
+| `medusina` | Medusina, Medusa Princesa | Jefe | ice | hover | ranged | 2.28 | **Vals de las Mareas**: Baila y el mar entero baila con ella. | 5.04 | 1490 |
 | `perezin` | Perezín, Perezoso Ninja | Élite | physical | athletic | ambush | 1.93 | **Siesta Relámpago**: Bosteza, desaparece y reaparece en mil cortes. | 4.83 | 1819 |
 | `castorin` | Castorín, Castor Constructor | Común | physical | heavy | tactical | 1.92 | **Presa Exprés**: Clava un dique de troncos en un golpe. | 5.25 | 1682 |
 | `hipolita` | Hipólita, Hipopótama Bailarina | Minijefe | physical | heavy | aggressive | 2.3 | **El Lago de los Golpes**: Gira de puntillas y tiembla el escenario. | 4.8 | 1899 |
@@ -179,19 +179,19 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `cangurin` | Cangurín, Canguro Boxeador | Élite | physical | athletic | aggressive | 2.53 | **Campanazo Final**: Salta hasta el techo y cae con los dos guantes. | 4.6 | 1691 |
 | `grifin` | Grifín, Grifo de la Guardia | Jefe | lightning | heavy | defensive | 2.32 | **Vendaval Dorado**: Bate las alas y levanta un ciclón de plumas. | 5.59 | 1967 |
 | `torete` | Torete, Minotauro Aprendiz | Jefe | fire | heavy | aggressive | 2.73 | **Laberinto de Fuego**: Embiste y deja muros ardiendo a su paso. | 7.56 | 1789 |
-| `tostin` | Tostín, Tostadora Chiflada | Común | fire | bounce | ranged | 1.68 | **Desayuno Explosivo**: Sube la palanca y salta todo el pan. | 4.62 | 567 |
-| `sandion` | Sandión, Sandía Samurái | Élite | physical | athletic | tactical | 1.78 | **Tajada Perfecta**: Un solo corte y vuelan las pepitas. | 5.72 | 434 |
-| `aguacatin` | Aguacatín, Aguacate Karateka | Común | physical | bounce | aggressive | 1.65 | **Puño del Guacamole**: Un golpe al suelo y todo resbala. | 3.89 | 408 |
-| `relojin` | Relojín, Despertador Gruñón | Élite | lightning | bounce | tactical | 1.64 | **Hora Punta**: Suena la alarma y el tiempo se para. | 4.62 | 426 |
-| `gomin` | Gomín, Osito de Goma | Común | physical | bounce | defensive | 1.81 | **Bote Gigante**: Rebota altísimo y salpica gelatina. | 3.7 | 451 |
+| `tostin` | Tostín, Tostadora Chiflada | Común | fire | bounce | ranged | 1.61 | **Desayuno Explosivo**: Sube la palanca y salta todo el pan. | 4.62 | 1300 |
+| `sandion` | Sandión, Sandía Samurái | Élite | physical | athletic | tactical | 1.85 | **Tajada Perfecta**: Un solo corte y vuelan las pepitas. | 5.72 | 1520 |
+| `aguacatin` | Aguacatín, Aguacate Karateka | Común | physical | bounce | aggressive | 1.59 | **Puño del Guacamole**: Un golpe al suelo y todo resbala. | 3.89 | 1481 |
+| `relojin` | Relojín, Despertador Gruñón | Élite | lightning | bounce | tactical | 1.69 | **Hora Punta**: Suena la alarma y el tiempo se para. | 4.62 | 1275 |
+| `gomin` | Gomín, Osito de Goma | Común | physical | bounce | defensive | 1.9 | **Bote Gigante**: Rebota altísimo y salpica gelatina. | 3.7 | 1579 |
 | `yetin` | Yetín, Yeti Heladero | Jefe | ice | heavy | aggressive | 2.88 | **Avalancha de Tres Sabores**: Ruge y baja media montaña de helado. | 6.16 | 2357 |
-| `farolin` | Farolín, Luciérnaga Farolero | Común | lightning | hover | ranged | 1.86 | **Noche de San Juan**: Apaga la luz y encienden mil luciérnagas. | 3.8 | 415 |
+| `farolin` | Farolín, Luciérnaga Farolero | Común | lightning | hover | ranged | 1.96 | **Noche de San Juan**: Apaga la luz y encienden mil luciérnagas. | 3.8 | 1625 |
 | `fenixin` | Fenixín, Polluelo de Fénix | Minijefe | fire | hover | ranged | 2.4 | **Renacer**: Se envuelve en llamas y estalla como nuevo. | 4.94 | 1675 |
-| `bombin` | Bombín, Bomba Nerviosa | Élite | fire | bounce | aggressive | 1.92 | **¡Bum!**: Tiembla, se hincha y explota sin despeinarse. | 5.28 | 425 |
+| `bombin` | Bombín, Bomba Nerviosa | Élite | fire | bounce | aggressive | 1.93 | **¡Bum!**: Tiembla, se hincha y explota sin despeinarse. | 5.28 | 1479 |
 | `espantin` | Espantín, Espantapájaros | Minijefe | shadow | athletic | ambush | 2.31 | **Cosecha de Medianoche**: Silba, y el campo entero echa a volar. | 4.83 | 2100 |
-| `mariquin` | Mariquín, Mariquita Tozuda | Común | physical | bounce | aggressive | 0.82 | Pisable (1). **Lluvia de Lunares**: Sacude el caparazón y los lunares salen volando. | 3.36 | 414 |
-| `bellotin` | Bellotín, Bellota Traviesa | Común | physical | bounce | aggressive | 0.98 | Pisable (1). **Otoño Repentino**: Salta y caen todas las bellotas del roble. | 2.8 | 408 |
-| `nuecin` | Nuecín, Nuez Dura | Élite | physical | heavy | defensive | 0.92 | Pisable (2). **Cascanueces**: Se golpea contra el suelo y lo parte en trozos. | 2.38 | 402 |
+| `mariquin` | Mariquín, Mariquita Tozuda | Común | physical | bounce | aggressive | 0.88 | Pisable (1). **Lluvia de Lunares**: Sacude el caparazón y los lunares salen volando. | 3.36 | 1257 |
+| `bellotin` | Bellotín, Bellota Traviesa | Común | physical | bounce | aggressive | 1.08 | Pisable (1). **Otoño Repentino**: Salta y caen todas las bellotas del roble. | 2.8 | 1697 |
+| `nuecin` | Nuecín, Nuez Dura | Élite | physical | heavy | defensive | 1.11 | Pisable (2). **Cascanueces**: Se golpea contra el suelo y lo parte en trozos. | 2.38 | 1822 |
 | `donutin` | Donutín, Rosquilla Glaseada | Común | physical | bounce | tactical | 0.69 | Pisable (1). **Glaseado Total**: Gira y lo deja todo pringado de azúcar. | 2.88 | 418 |
 | `hamburguin` | Hamburguín, Doble con Queso | Élite | fire | heavy | aggressive | 1.07 | Pisable (2). **Menú Gigante**: Cae del cielo con todos los ingredientes. | 3.61 | 1788 |
 | `quesin` | Quesín, Queso Disfrazado | Común | shadow | bounce | ambush | 0.98 | Pisable (1). **Fondue**: Se derrite un rato y el suelo burbujea. | 3.06 | 413 |
