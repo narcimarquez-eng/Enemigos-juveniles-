@@ -1,6 +1,7 @@
 # Esqueleto y animaciones de los protagonistas: pies y manos se colocan por cinemática inversa.
 #   python esqueleto.py id estilo [salida.glb]      estilos: espada, baston, arco, dagas, punos, martillo
 import json,struct,sys,numpy as np
+import golpes as gp
 from scipy.interpolate import PchipInterpolator
 A=lambda *x:np.array(x,float)
 P={'hips':A(0,.60,0),'body':A(0,.70,0),'head':A(0,1.12,0),'hair':A(0,1.46,-.24),'cape':A(0,1.02,-.13),'cape2':A(0,.68,-.20)}
@@ -9,6 +10,13 @@ for k,s in(('L',1),('R',-1)):
 PA={'hips':'root','body':'hips','head':'body','hair':'head','cape':'body','cape2':'cape'}
 for k in 'LR':PA.update({'arm_'+k:'body','fore_'+k:'arm_'+k,'hand_'+k:'fore_'+k,'leg_'+k:'hips','shin_'+k:'leg_'+k,'foot_'+k:'shin_'+k})
 HU=['hips','body','head','hair','cape','cape2','arm_L','fore_L','hand_L','arm_R','fore_R','hand_R','leg_L','shin_L','foot_L','leg_R','shin_R','foot_R']
+# huesos sueltos: el arma de cada mano, un proyectil y el centro de la cuerda. Solo se mueven en los golpes que los usan.
+_g=(P['hand_L']-P['fore_L']);_g=_g/np.linalg.norm(_g)
+for k,s in(('L',1),('R',-1)):P['arma_'+k]=(P['hand_L']+_g*.078)*[s,1,1];PA['arma_'+k]='hand_'+k
+P['tiro']=P['arma_R'].copy();P['cuerda']=P['arma_L'].copy();PA['tiro']='hand_R';PA['cuerda']='arma_L';HU+=['arma_L','arma_R','cuerda','tiro']
+SUELTOS=('arma_L','arma_R','cuerda','tiro');SUELTO=dict(tiro=1.,cuerda=1.)  # tamaño en reposo: .001 = escondido
+def lado_(d):x=np.cross(d,[0,1.,0]);return x/np.linalg.norm(x)
+EJE={'R':(A(.10,.55,.75),lado_(A(.10,.55,.75))),'L':(A(-.10,.55,.75),lado_(A(-.10,.55,.75)))};EJE0=dict(EJE);TIRO_D=[A(0,0,1),A(1,0,0)]  # eje y lado del arma en reposo
 def R(e):
     x,y,z=np.radians(e);cx,sx,cy,sy,cz,sz=np.cos(x),np.sin(x),np.cos(y),np.sin(y),np.cos(z),np.sin(z)
     return A([cy,0,sy],[0,1,0],[-sy,0,cy])@A([1,0,0],[0,cx,-sx],[0,sx,cx])@A([cz,-sz,0],[sz,cz,0],[0,0,1])
@@ -37,14 +45,16 @@ def cuat(M):
     return q/np.linalg.norm(q)
 # Postura: c desplazamiento de la cadera; h,b,t giros de cadera, tronco y cabeza; fl,fr tobillos y pl,pr giro del pie;
 # hl,hr muñecas (en coordenadas del pecho en reposo) y wl,wr giro de la mano; pe pelo, ca capa, cb su mitad de abajo.
-BASE=dict(c=(0,0,0),h=(0,0,0),b=(0,0,0),t=(0,0,0),fl=(.115,.095,-.01),fr=(-.115,.095,-.01),pl=(0,8,0),pr=(0,-8,0),hl=(.33,.70,.06),hr=(-.33,.70,.06),wl=(0,0,0),wr=(0,0,0),pe=(0,0,0),ca=(0,0,0),cb=(0,0,0),el=(.55,-.25,-.8),er=(-.55,-.25,-.8))
+BASE=dict(c=(0,0,0),h=(0,0,0),b=(0,0,0),t=(0,0,0),fl=(.115,.095,-.01),fr=(-.115,.095,-.01),pl=(0,8,0),pr=(0,-8,0),hl=(.33,.70,.06),hr=(-.33,.70,.06),wl=(0,0,0),wr=(0,0,0),pe=(0,0,0),ca=(0,0,0),cb=(0,0,0),**{a+b:(0,0,0) for a in 'HDSq' for b in 'lr'},el=(.55,-.25,-.8),er=(-.55,-.25,-.8))
 def calcula(q,aire):
-    H=R(q['h']);G={'hips':H};B=R(q['b']);o={'hips':H,'body':B,'head':R(q['t']),'hair':R(q['pe']),'cape':R(q['ca']),'cape2':R(q['cb'])};c=P['hips']+q['c']
+    H=R(q['h']);G={'hips':H};B=R(q['b']);o={'hips':H,'body':B,'head':R(q['t']),'hair':R(q['pe']),'cape':R(q['ca']),'cape2':R(q['cb'])};c=P['hips']+q['c'];HB=H@B;pb=c+H@(P['body']-P['hips'])
     for k in 'LR':
         l=k.lower();t=A(*q['f'+l]);pr=R(q['p'+l]);s=1 if k=='L' else -1
         if not aire:t=H.T@(t-c)+P['hips'];pr=H.T@pr
         a1,a2=dos(P['leg_'+k],P['shin_'+k],P['foot_'+k],t,A(s*.12+np.sin(np.radians(q['p'+l][1]))*.6,0,1.) if aire else H.T@A(s*.12+np.sin(np.radians(q['p'+l][1]))*.6,0,1.));o['leg_'+k]=a1;o['shin_'+k]=a1.T@a2;o['foot_'+k]=a2.T@pr
-        a1,a2=dos(P['arm_'+k],P['fore_'+k],P['hand_'+k],A(*q['h'+l]),A(*q['e'+l]));o['arm_'+k]=a1;o['fore_'+k]=a1.T@a2;o['hand_'+k]=R(q['w'+l])
+        w=float(np.clip(q['q'+l][0],0,1));m=A(*q['h'+l]);Rg=None
+        if w>.001:Rg=HB.T@gp.marco(q['D'+l],q['S'+l])@gp.marco(*EJE[k]).T;m=m*(1-w)+w*(HB.T@(A(*q['H'+l])-pb)+P['body']-Rg@(P['arma_'+k]-P['hand_'+k]))
+        a1,a2=dos(P['arm_'+k],P['fore_'+k],P['hand_'+k],m,A(*q['e'+l]));o['arm_'+k]=a1;o['fore_'+k]=a1.T@a2;o['hand_'+k]=R(q['w'+l]) if Rg is None else gp.mezcla(R(q['w'+l]),a2.T@Rg,w)
     return c,o
 PELO_D=30  # cuánto se abre el pelo al caer en Death; las trenzas largas, menos
 PISTOLA=0  # giro de la muñeca al disparar armas de cañón
@@ -58,6 +68,11 @@ def claves(K,dur,bucle=False,base=None,aire=False,f=30):
     b={**BASE,**(base or {})};L=[];act=dict(b)
     for t,d in K:act={**act,**d};L.append((t,dict(act)))
     if bucle:L.append((1.,dict(L[0][1])))
+    for k in BASE:  # lo que apunta el arma no se inventa antes de usarse: vale lo primero que se diga
+        if k[0] in 'HDS' and len(k)==2:
+            v=next((l[k] for _,l in L if any(l[k])),None)
+            for _,l in L:
+                if v is not None and not any(l[k]):l[k]=v
     n=int(round(dur*f))+1;T=np.linspace(0,1,n);ts=A(*[t for t,_ in L]);out={}
     for k in BASE:
         V=np.array([l[k] for _,l in L],float)
@@ -74,7 +89,7 @@ def paso(u,z,alto,apoyo,x,s,punta=38,talon=-22):
     if u<apoyo:
         v=u/apoyo;pit=talon*max(0,1-v*5)+punta*max(0,(v-.66)/.34)**1.5;return (s*x,.095+.075*max(0,(v-.66)/.34)**1.5,z*(1-2*v)),(pit,s*5,0)
     v=(u-apoyo)/(1-apoyo);e=v*v*(3-2*v);return (s*x,.095+.075*(1-v)**2+alto*np.sin(np.pi*v**.85),-z+2*z*e),(punta*(1-v)**1.2+talon*v**2+18*np.sin(np.pi*v),s*5,0)
-def clips(est,kv=1.):
+def clips(est,kv=1.,id=''):
     """Todas las animaciones, según el arma."""
     G=dict(espada=dict(hr=(-.35,.76,.15),hl=(.31,.80,.17),wr=(0,0,0),el=(.8,-.3,-.5)),
            baston=dict(hr=(-.37,.80,.15),hl=(.32,.70,.06)),arco=dict(hl=(.36,.76,.14),hr=(-.32,.70,.05)),
@@ -107,7 +122,7 @@ def clips(est,kv=1.):
     cub=dict(espada=dict(hl=(.12,1.00,.32),hr=(-.34,.82,.02),el=(1,-.3,.0)),baston=dict(hr=(-.14,.98,.32),hl=(.16,.88,.30)),arco=dict(hl=(.13,1.00,.31),hr=(-.15,.92,.28)),dagas=dict(hl=(.09,.98,.31),hr=(-.09,1.02,.31)),punos=dict(hl=(.10,1.03,.29),hr=(-.10,1.00,.30)),martillo=dict(hr=(-.12,.98,.32),hl=(.14,.88,.30)))[est]
     O['Block']=ciclo(1.2,lambda t:g(fl=(.15,.095,.12),fr=(-.14,.095,-.12),pl=(0,12,0),pr=(0,-38,0),c=(0,-.10-.004*S(t),0),h=(4,-24,0),b=(12+1*S(t),16,0),t=(-6,10,0),ca=(8,0,0),cb=(8,0,0),**{**cub,'hl':A(*cub['hl'])+[0,.006*S(t-.1),0],'hr':A(*cub['hr'])+[0,.006*S(t-.1),0]}))
     fin=(1,g(**pies,c=(0,-.02,0),h=(0,-5,0),b=(2,3,0),t=(-2,4,0),wl=(0,0,0),el=BASE['el'] if 'el' not in G else G['el'],er=BASE['er'],pe=(0,0,0),ca=(3,0,0),cb=(3,0,0)));ini=(0,g(**pies,c=(0,-.02,0),h=(0,-5,0),b=(2,3,0),t=(-2,4,0)))
-    fin[1].setdefault('wr',(0,0,0));z=lambda *K,d=.5:claves([ini,*K,fin],d)
+    fin[1].setdefault('wr',(0,0,0));fin[1].update(ql=(0,0,0),qr=(0,0,0));z=lambda *K,d=.5:claves([ini,*K,fin],d)
     adel=dict(fl=(.12,.095,.21),fr=(-.13,.125,-.16),pl=(0,4,0),pr=(34,-14,0));adeR=dict(fr=(-.12,.095,.21),fl=(.13,.125,-.16),pr=(0,-4,0),pl=(34,14,0))
     if est in('espada','martillo','dagas'):
         k2=dict(hl=(.30,.80,-.14)) if est!='espada' else dict(hl=(.30,.86,.10));m=1.25 if est=='martillo' else 1.
@@ -142,10 +157,10 @@ def clips(est,kv=1.):
     v=dict(fl=(.13,.21,.0),fr=(-.13,.24,.03),pl=(36,10,0),pr=(36,-10,0),c=(0,.115,0));a_=dict(hr=(-.28,1.32,.12),hl=(.30,1.30,.10),wr=(95,0,0),wl=(70,0,0) if est in('dagas','arco') else (0,0,0)) if est!='baston' else dict(hr=(-.40,1.12,.24),wr=(78,0,24),hl=(.30,1.30,.10))
     O['Victory']=claves([(0,g(**pies,c=(0,-.02,0),h=(0,-5,0),b=(2,3,0),t=(-2,4,0))),(.13,dict(c=(0,-.15,0),h=(14,0,0),b=(16,0,0),t=(-14,0,0),fl=(.13,.095,.02),fr=(-.13,.095,-.02),hl=(.32,.70,-.06),hr=(-.33,.72,-.06))),(.27,{**v,**a_,**co,**dict(h=(0,0,0),b=(-8,0,0),t=(-12,0,0),ca=(20,0,0),pe=(20,0,0))}),(.40,dict(c=(0,-.09,0),fl=(.15,.095,.02),fr=(-.15,.095,-.02),pl=(0,10,0),pr=(0,-10,0),h=(6,0,0),b=(4,0,0),ca=(6,0,0),pe=(-8,0,0))),(.54,{**v,'h':(0,0,0),'b':(-8,0,0),'ca':(20,0,0),'pe':(20,0,0)}),(.68,dict(c=(0,-.05,0),fl=(.15,.095,.02),fr=(-.15,.095,-.02),pl=(0,14,0),pr=(0,-14,0),b=(0,0,4),t=(-6,0,-6),wl=(0,0,0),hl=(.27,.80,.10),el=(1,-.3,-.4),ca=(4,0,0),pe=(0,0,0))),(.84,dict(c=(.02,-.02,0),b=(-3,0,5),t=(-6,0,-8))),(1,dict(c=(.02,-.022,0)))],1.9)
     O['Interact']=z((.34,dict(c=(0,-.10,.02),h=(12,8,0),b=(20,10,0),t=(-14,-8,0),fl=(.13,.095,.14),fr=(-.13,.095,-.10),hr=G.get('hr',(-.33,.72,.02)),hl=(.10,.84,.38),el=(1,-.5,-.2))),(.56,dict(hl=(.08,.88,.39),wl=(-20,0,0))),(.70,dict(hl=(.12,.82,.36))),d=.9)
-    return O
+    gp.golpes(id,O,z,g,claves,P,S);return O
 def escribe(id,est,sal,cola=False):
     """cola: los dos huesos de la capa pasan a ser una cola que nace en la cadera."""
-    P['cape'],P['cape2'],PA['cape']=(A(0,.61,-.10),A(0,.50,-.34),'hips') if cola else (A(0,1.02,-.13),A(0,.68,-.20),'body');O=clips(est)
+    P['cape'],P['cape2'],PA['cape']=(A(0,.61,-.10),A(0,.50,-.34),'hips') if cola else (A(0,1.02,-.13),A(0,.68,-.20),'body');EJE.update(gp.ejes(id,EJE,lado_));gp.LLANO.update({k:gp.marco((0,0,1),(-1 if k=='R' else 1,0,0))@gp.marco(*EJE[k]).T for k in 'LR'});O=clips(est,id=id)
     if cola:
         for n,o in O.items():
             T=o['T']/o['dur'];w=2 if n in('Idle','Crouch','Block') else 1;q=o['q'];q['ca']=q['ca']*.35+np.stack([0*T,16*S(w*T),0*T],1);q['cb']=q['cb']*.4+np.stack([0*T,20*S(w*T-.2),0*T],1)
@@ -155,7 +170,7 @@ def escribe(id,est,sal,cola=False):
         if mm:d.update(min=[float(a.min())],max=[float(a.max())])
         ac.append(d);return len(ac)-1
     nod=[dict(name=id,children=[1]),dict(name='root',children=[2])];ix={h:i+2 for i,h in enumerate(HU)};ix['root']=1
-    for h in HU:nod.append(dict(name=h,translation=(P[h]-P.get(PA[h],0)).tolist()))
+    for h in HU:nod.append(dict(name=h,translation=(P[h]-P.get(PA[h],0)).tolist(),**({'scale':[SUELTO[h]]*3} if SUELTO.get(h,1)!=1 else {})))
     for h in HU:
         if h!='hips':nod[ix[PA[h]]].setdefault('children',[]).append(ix[h])
     ib=np.stack([np.eye(4)]*len(HU))
@@ -165,11 +180,23 @@ def escribe(id,est,sal,cola=False):
         F=[calcula({k:v[i] for k,v in o['q'].items()},o['aire']) for i in range(len(o['T']))];t=add(o['T'].astype('f4'),5126,'SCALAR',True);sm=[];ch=[]
         def canal(h,path,v,ty):sm.append(dict(input=t,output=add(v.astype('f4'),5126,ty),interpolation='LINEAR'));ch.append(dict(sampler=len(sm)-1,target=dict(node=ix[h],path=path)))
         canal('hips','translation',np.stack([c for c,_ in F]),'VEC3')
-        for h in HU:
-            Q=np.stack([cuat(r[h]) for _,r in F])
+        def gira(h,L):
+            Q=np.stack([cuat(r) for r in L])
             for i in range(1,len(Q)):
                 if Q[i]@Q[i-1]<0:Q[i]*=-1
             canal(h,'rotation',Q,'VEC4')
+        for h in HU:
+            if h not in SUELTOS:gira(h,[r[h] for _,r in F])
+        if o.get('ex'):
+            U=o['T']/o['dur'];AN={h:[] for h in o['ex']};B_={**P,'EJL':EJE['L'],'MT':gp.marco(*TIRO_D)}
+            for u,(c,r) in zip(U,F):
+                G={}
+                for h in HU:
+                    if h=='hips':G[h]=(r[h],c);continue
+                    M,p=G[PA[h]];e=(M,p+M@(P[h]-P[PA[h]]),1.) if h in SUELTOS else (M@r[h],p+M@(P[h]-P[PA[h]]),1.)
+                    if h in o['ex']:e=o['ex'][h](u,G,B_);AN[h].append((M.T@e[0],M.T@(e[1]-p),e[2]))
+                    G[h]=e[:2]
+            for h,L in AN.items():gira(h,[x[0] for x in L]);canal(h,'translation',np.stack([x[1] for x in L]),'VEC3');canal(h,'scale',np.stack([[max(x[2],.001)]*3 for x in L]),'VEC3')
         an.append(dict(name=n,samplers=sm,channels=ch))
     B=b''.join(b);j=dict(asset=dict(version='2.0',generator='esqueleto'),scene=0,scenes=[dict(nodes=[0])],nodes=nod,skins=[dict(joints=[ix[h] for h in HU],inverseBindMatrices=sib)],animations=an,accessors=ac,bufferViews=vw,buffers=[dict(byteLength=len(B))])
     J=json.dumps(j,separators=(',',':')).encode();J+=b' '*(-len(J)%4);open(sal,'wb').write(struct.pack('<III',0x46546C67,2,28+len(J)+len(B))+struct.pack('<II',len(J),0x4E4F534A)+J+struct.pack('<II',len(B),0x004E4942)+B)

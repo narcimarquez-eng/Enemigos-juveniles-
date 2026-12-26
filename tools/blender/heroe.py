@@ -18,7 +18,7 @@ class Heroe(F8):
             i,j=s.N.index('hips'),s.N.index('body')
             def W(V):t=sua(np.asarray(V)[:,1],.64,.76);w=np.zeros((len(V),s.M));w[:,i]=1-t;w[:,j]=t;return w
             return W
-        return super().rig({'arm_L':'hand_L','arm_R':'hand_R'}.get(h,h))
+        return super().rig({'arm_L':'arma_L','arm_R':'arma_R','hand_L':'arma_L','hand_R':'arma_R'}.get(h,h))
     def pesa(s,V,tau=.028,quita=()):
         """Cada hueso por tramos: codos, muñecas, rodillas y cintura doblan con suavidad."""
         V=np.asarray(V,float);w=super().pesa(V,.030,quita);i=s.N.index
@@ -280,6 +280,14 @@ class Heroe(F8):
         for q,k in(('L',1),('R',-1)):
             c=es.P['arm_L']*[k,1,1]+[k*.020,.026,0];d=A_([k*.72,.70,0]);g=pon(torneado([(r*1.08,-.030),(r*1.10,-.018),(r*1.02,.004),(r*.82,.034),(r*.45,.056),(.001,.064)],22),c,d);W=lambda X,q=q:.5*s.rig('body_')(X) if 0 else (lambda w:w)(self_w(s,q,len(X)));s.pieza('hombrera'+q,g,mat,W,170);s.pieza('hombrerab'+q,pon(tubo([(r*1.10*np.sin(a),-.024,r*1.10*np.cos(a)) for a in np.linspace(0,2*pi,24,endpoint=False)],.011,7,True),c,d),met,W,170)
 def self_w(s,q,n):w=np.zeros((n,s.M));w[:,s.N.index('body')]=.45;w[:,s.N.index('arm_'+q)]=.55;return w
+PU=es.P['arma_L'];DM=es._g  # puño izquierdo y dirección del antebrazo en reposo
+def tiro_(pos,mano,eje=(0,0,1),lado=(1,0,0),oculto=True):
+    """Antes de nuevo(): dónde nace el proyectil y de qué mano cuelga."""
+    es.P['tiro']=A_(pos,float);es.PA['tiro']='hand_'+mano;es.SUELTO['tiro']=.001 if oculto else 1.;es.TIRO_D[:]=[A_(eje,float),A_(lado,float)]
+def orbe_(s,c1,c2,r=.055,n=0):
+    """Bola de magia que sale del bastón; está escondida hasta que ataca."""
+    p=es.P['tiro'];s.luz(bola(p,[r]*3,12,8),'tiro',c1,1.)
+    for k in(1,-1):s.luz(tubo([p+A_([r*1.45*np.cos(a)*k,r*1.45*np.sin(a)*.45*k,r*1.45*np.sin(a)]) for a in np.linspace(0,2*pi,16,endpoint=False)],.007,5,True),'tiro',c2,.9)
 def nuevo(id,est,piel='#f4c4a0',osc='#7c3c2c',cola=False,rubor='#ec8478'):
     s=Heroe(id,est,cola);s.piel(piel,rubor,osc,True)
     if not cola:s.pel=s.T('goma',piel,'#%02x%02x%02x'%tuple(int(x) for x in _hex(piel)*[.97,.93,.90]),rubor,borde2='#4c1018',borde3=osc,rel=.10,rug=.50)

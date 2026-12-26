@@ -16,7 +16,7 @@ def f_nico():
     s.aro_('cuello',ro,1.085,.028,.034,ondas=.08,h='body',tris=300,plano=1.2)
     s.espada('R',.44,(.10,.55,.75),.036);s.rodela(az,or_,.165,(.80,.05,.60),(.045,.0,.030));s.fin()
 def f_luna():
-    s=nuevo('luna','baston','#f8d4bc',rubor='#f08c98');T=s.T;s.cuerpo_h(.94,.92,.92,.94,1.02,.92);s.cara_j('#8c44e0','#e0a0ff','#8c5cd0','dulce',ojo=(.047,.066),pestaña=2,cejas=(.002,.012,.0),grueso=.008,barbi=.85,cara=.97)
+    tiro_(PU*[-1,1,1]+A_([0.06, 0.97, 0.2])*0.62,'R');s=nuevo('luna','baston','#f8d4bc',rubor='#f08c98');T=s.T;s.cuerpo_h(.94,.92,.92,.94,1.02,.92);s.cara_j('#8c44e0','#e0a0ff','#8c5cd0','dulce',ojo=(.047,.066),pestaña=2,cejas=(.002,.012,.0),grueso=.008,barbi=.85,cara=.97)
     pe=T('pelaje','#b48cf4','#9468dc','#e8d0ff',rel=.55,rug=.6);s.casquete(pe,1.58,1.14,lado=1.38);L=[]
     for az,x in zip(np.linspace(-.92,.92,9),(-.45,-.3,-.18,-.06,.08,.18,.28,.38,.5)):L.append((az,.72,(x,-1,.45),.185-.035*abs(np.sin(az*9)),.046,.12))
     s.peina('flequillo',pe,L);L=[]
@@ -34,7 +34,7 @@ def f_luna():
     G=[]
     for t,a in((.16,.5),(.22,-.45),(.34,.1),(.18,2.2),(.30,3.4),(.2,4.6)):r=.262*1.04*(1-t)**.85;q=A_(c)+[.16*t**2.4,.44*(t-.22*t**3),-.14*t**2.2];n=A_([np.sin(a),.45,np.cos(a)]);G.append(estrella(q+A_([np.sin(a),0,np.cos(a)])*(r+.004),n,.026))
     s.pieza('estrellas',une(*G),or_,s.rig('head'),420)
-    p,d=s.palo('R',T('madera' if 0 else 'cuero','#8c5c34','#6c4020',rug=.6),(.50,.46),.0165,(.06,.97,.20),'baston');x=A_([1.,0,0]);x-=d*(x@d);x/=np.linalg.norm(x);cc=p+d*.095;s.pieza('luna',tubo([cc+(x*np.sin(a)+d*np.cos(a))*.088 for a in np.linspace(.75,2*pi-.35,22)],np.interp(np.linspace(0,1,22),[0,.5,1],[.003,.030,.003]),10,arr=tuple(np.cross(x,d))),or_,s.rig('arm_R'),260);s.pieza('anillob',une(bola(p,[.026]*3,10,8),bola(p-d*.06,[.021]*3,10,8)),or_,s.rig('arm_R'),120);s.luz(bola(cc+x*.012,[.040]*3,14,10),'hand_R','#c8a0ff',.9);s.fin()
+    p,d=s.palo('R',T('madera' if 0 else 'cuero','#8c5c34','#6c4020',rug=.6),(.50,.46),.0165,(.06,.97,.20),'baston');x=A_([1.,0,0]);x-=d*(x@d);x/=np.linalg.norm(x);cc=p+d*.095;s.pieza('luna',tubo([cc+(x*np.sin(a)+d*np.cos(a))*.088 for a in np.linspace(.75,2*pi-.35,22)],np.interp(np.linspace(0,1,22),[0,.5,1],[.003,.030,.003]),10,arr=tuple(np.cross(x,d))),or_,s.rig('arm_R'),260);s.pieza('anillob',une(bola(p,[.026]*3,10,8),bola(p-d*.06,[.021]*3,10,8)),or_,s.rig('arm_R'),120);s.luz(bola(cc+x*.012,[.040]*3,14,10),'hand_R','#c8a0ff',.9);orbe_(s,'#ffe88a','#c89cff');s.fin()
 def f_max():
     s=nuevo('max','punos','#f0b88c');T=s.T;s.cuerpo_h(1.04,1.02,1.05,1.02);s.cara_j('#3c9c34','#b8f068','#c8541c','risa',pecas=True,cara=1.05)
     pe=T('pelaje','#f0742c','#d0541c','#ffb060',rel=.6,rug=.65);cu=CUERO(s,'#8c5428','#6c3c18');or_=DOR(s);bo=T('lana','#fdf2dc','#e8d8b8',rel=.7,esc=.06,rug=.95)

@@ -9,7 +9,7 @@ import * as THREE from 'three';
  */
 
 export type SkillPose = 'roar' | 'slam' | 'cast' | 'charge' | 'spin' | 'leap';
-export type SolidShape = 'rock' | 'ice' | 'root' | 'bone' | 'leaf' | 'bubble' | 'gem' | 'feather';
+export type SolidShape = 'rock' | 'ice' | 'root' | 'bone' | 'leaf' | 'bubble' | 'gem' | 'feather' | 'arrow';
 
 export interface SkillLayer {
   k: 'ring' | 'disc' | 'jet' | 'burst' | 'rain' | 'spikes' | 'orbit' | 'vortex' | 'beam' | 'bolt' | 'dome' | 'wave';
@@ -67,6 +67,8 @@ function solidGeometry(s: SolidShape): THREE.BufferGeometry {
   }
   if (s === 'bubble') return new THREE.SphereGeometry(0.5, 16, 12);
   if (s === 'leaf') return new THREE.OctahedronGeometry(0.5).scale(0.45, 1, 0.1);
+  // Flecha con la punta hacia abajo
+  if (s === 'arrow') return new THREE.LatheGeometry([[0, -0.6], [0.09, -0.36], [0.022, -0.34], [0.022, 0.4], [0.1, 0.48], [0.1, 0.66], [0, 0.6]].map(([x, y]) => new THREE.Vector2(x, y)), 6);
   if (s === 'feather') return new THREE.ConeGeometry(0.16, 1.2, 4).scale(1, 1, 0.25).rotateX(Math.PI);
   const g = new THREE.ConeGeometry(0.17, 1, 7, 8).translate(0, 0.5, 0); // raíz retorcida
   const p = g.getAttribute('position');
@@ -384,7 +386,7 @@ export class SkillFx {
           const t0 = rnd(i, 1) * 0.55, q = (v - t0) / 0.42, a = rnd(i, 2) * 6.283, R = Math.sqrt(rnd(i, 3)) * r;
           const x = Math.sin(a) * R, z = Math.cos(a) * R + (L.lay === 'fan' ? r * 0.9 : 0), fall = sat(q / 0.6), y = h * (1 - fall * fall) + 0.12, S = w * (0.6 + 0.7 * rnd(i, 4));
           const live = q > 0 && q < 1 ? 1 : 0, out = q > 0.6 ? 1 - (q - 0.6) / 0.4 : 1;
-          s.put(i, [x + (soft ? Math.sin(q * 9 + i) * 0.2 : 0), y, z], L.shape === 'feather' ? [0, i, 0.1] : [q * 6 + i, i, q * 4], [S * live * out, S * live * out, S * live * out]);
+          s.put(i, [x + (soft ? Math.sin(q * 9 + i) * 0.2 : 0), y, z], L.shape === 'feather' || L.shape === 'arrow' ? [0, i, 0.1] : [q * 6 + i, i, q * 4], [S * live * out, S * live * out, S * live * out]);
           for (let k = 0; k < 6; k++) {
             const j = i * 6 + k, hit = sat((q - 0.6) / 0.4), g = (k / 6) * 6.283;
             if (q < 0.6) light.put(j, x, y + 0.2 + k * 0.16, z, live * S * (0.9 - k * 0.12), K.copy(A).lerp(B, k / 5), 0.55);

@@ -331,7 +331,7 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 
 ## Protagonistas
 
-No son enemigos: son 27 personajes para que los maneje el jugador, con 19 animaciones cada uno.
+No son enemigos: son 35 personajes para que los maneje el jugador, con 19 animaciones cada uno.
 
 ![Los protagonistas](fotos/hoja_protagonistas.jpg)
 
@@ -339,30 +339,38 @@ No son enemigos: son 27 personajes para que los maneje el jugador, con 19 animac
 
 | id | Nombre | Juego | Arma | Elemento | Alto (m) | Habilidad | Alcance (m) | KB |
 |---|---|---|---|---|---|---|---|---|
-| `nico` | Nico, Escudero del Alba | rol | espada | Luz | 1.76 | **Tajo del Alba**: Levanta la espada y descarga una onda de luz. | 3.6 | 4800 |
-| `luna` | Luna, Aprendiz de Estrellas | rol | baston | Arcano | 1.95 | **Lluvia de Estrellas**: Llama al cielo y caen estrellas a su alrededor. | 3.8 | 4667 |
+| `nico` | Nico, Escudero del Alba | rol | espada | Luz | 1.76 | **Tajo del Alba**: Levanta la espada y descarga una onda de luz. | 3.6 | 4801 |
+| `luna` | Luna, Aprendiz de Estrellas | rol | baston | Arcano | 1.95 | **Lluvia de Estrellas**: Llama al cielo y caen estrellas a su alrededor. | 3.8 | 4770 |
 | `max` | Max, Aviador de Bolsillo | plataformas | punos | Viento | 1.72 | **Hélice Humana**: Gira tan rápido que levanta un remolino. | 3.2 | 4024 |
-| `miko` | Miko, Gato Callejero | plataformas | punos | Rayo | 1.87 | **Siete Zarpazos**: Salta chispas y araña todo lo que tiene cerca. | 3.0 | 3804 |
-| `zuri` | Zuri, Forjadora de Chispas | rol | martillo | Fuego | 1.71 | **Golpe de Yunque**: Un martillazo que abre el suelo y lo llena de chispas. | 3.6 | 3797 |
-| `candil` | Candil, Caballero Farol | rol | espada | Fuego | 1.93 | **Llama Guía**: La llama crece y prende un círculo a su alrededor. | 3.6 | 4617 |
-| `pixel` | Píxel, Robot de Recados | plataformas | punos | Tecnología | 1.88 | **Pulso de Señal**: Emite una onda que apaga lo que toca. | 3.8 | 3761 |
-| `boleta` | Boleta, Seta Sabia | rol | baston | Naturaleza | 1.84 | **Esporas de Luz**: Suelta una nube de esporas y brotan raíces. | 3.6 | 4132 |
+| `miko` | Miko, Gato Callejero | plataformas | punos | Rayo | 1.87 | **Siete Zarpazos**: Salta chispas y araña todo lo que tiene cerca. | 3.0 | 3806 |
+| `zuri` | Zuri, Forjadora de Chispas | rol | martillo | Fuego | 1.71 | **Golpe de Yunque**: Un martillazo que abre el suelo y lo llena de chispas. | 3.6 | 3798 |
+| `candil` | Candil, Caballero Farol | rol | espada | Fuego | 1.93 | **Llama Guía**: La llama crece y prende un círculo a su alrededor. | 3.6 | 4618 |
+| `pixel` | Píxel, Robot de Recados | plataformas | punos | Tecnología | 1.88 | **Pulso de Señal**: Emite una onda que apaga lo que toca. | 3.8 | 3763 |
+| `boleta` | Boleta, Seta Sabia | rol | baston | Naturaleza | 1.84 | **Esporas de Luz**: Suelta una nube de esporas y brotan raíces. | 3.6 | 4236 |
 | `nox` | Nox, Sombra de Medianoche | plataformas | dagas | Sombra | 1.88 | **Paso de Sombra**: Se funde en un pozo oscuro y salen cuchillas de luna. | 3.4 | 3922 |
-| `axo` | Axo, Ajolote Buzo | plataformas | baston | Agua | 1.71 | **Marea de Bolsillo**: Clava el tridente y el agua salta en corro. | 3.6 | 4270 |
-| `pli` | Pli, Caballero de Papel | rol | espada | Viento | 1.88 | **Mil Dobleces**: Un corte que levanta una ventolera de hojas. | 3.6 | 2840 |
-| `burbu` | Burbu, Pez Astronauta | plataformas | punos | Agua | 1.69 | **Escape de Burbujas**: El traje se presuriza y suelta un anillo de burbujas. | 3.4 | 4018 |
+| `axo` | Axo, Ajolote Buzo | plataformas | tridente | Agua | 1.71 | **Marea de Bolsillo**: Clava el tridente y el agua salta en corro. | 3.6 | 4275 |
+| `pli` | Pli, Caballero de Papel | rol | espada | Viento | 1.88 | **Mil Dobleces**: Un corte que levanta una ventolera de hojas. | 3.6 | 2842 |
+| `burbu` | Burbu, Pez Astronauta | plataformas | punos | Agua | 1.69 | **Escape de Burbujas**: El traje se presuriza y suelta un anillo de burbujas. | 3.4 | 4020 |
 | `pedrusco` | Pedrusco, Gólem Jardinero | rol | martillo | Tierra | 1.79 | **Jardín de Roca**: Golpea el suelo y salen piedras en corro. | 3.8 | 4235 |
-| `trueno` | Trueno, Nube con Botas | plataformas | punos | Rayo | 1.88 | **Chaparrón Eléctrico**: Truena y caen rayos a su alrededor. | 3.6 | 3491 |
-| `pincho` | Pincho, Pistolero del Desierto | plataformas | arco | Naturaleza | 1.89 | **Tormenta de Púas**: Dispara al aire y brotan púas por todas partes. | 3.8 | 4477 |
-| `tila` | Tila, Tetera Encantada | rol | baston | Arcano | 1.89 | **Hora del Té**: Hierve, echa vapor y sirve magia para todos. | 3.6 | 4761 |
-| `calabo` | Calabo, Guardián del Huerto | rol | martillo | Fuego | 1.88 | **Mazazo de Cosecha**: Un mazazo que levanta raíces y chispas. | 3.6 | 4633 |
-| `kraki` | Kraki, Pulpo Capitán | rol | martillo | Agua | 1.81 | **Ancla al Fondo**: Clava el ancla y el mar sube a buscarla. | 3.8 | 4222 |
-| `croa` | Croa, Rana Trotacharcos | plataformas | espada | Agua | 1.64 | **Aguacero**: Abre la lluvia con un tajo de paraguas. | 3.5 | 3869 |
-| `brocho` | Brocho, Bote de Pintura | plataformas | baston | Tierra | 1.87 | **Brochazo Arcoíris**: Un brochazo y todo se llena de color. | 3.7 | 3955 |
-| `tictac` | Don Tictac, Relojero Puntual | rol | baston | Tiempo | 1.89 | **Hora en Punto**: Da la hora y el tiempo se para a su alrededor. | 3.8 | 3952 |
-| `ulula` | Ulula, Vigía del Bosque | rol | arco | Viento | 1.79 | **Vuelo de Plumas**: Dispara y las plumas giran como un vendaval. | 3.8 | 3883 |
-| `riff` | Riff, Radio Rockera | plataformas | martillo | Rayo | 1.94 | **Solo Demoledor**: Un acorde y los altavoces lo tumban todo. | 3.9 | 3776 |
-| `retal` | Retal, Conejo Remendado | plataformas | dagas | Arcano | 2.1 | **Corte y Confección**: Tijeretazo doble y vuelan los retales. | 3.3 | 3953 |
-| `murci` | Murci, Murciélago Lunero | rol | martillo | Sombra | 1.84 | **Media Luna**: Siega la noche y deja una luna en el suelo. | 3.6 | 3644 |
-| `kai` | Kai, Surfista del Viento | plataformas | dagas | Viento | 1.77 | **Ida y Vuelta**: Los bumeranes dan la vuelta y levantan un remolino. | 3.5 | 4521 |
-| `nara` | Nara, Arquera del Claro | rol | arco | Naturaleza | 1.71 | **Raíz y Flecha**: La flecha cae y el bosque despierta. | 3.8 | 4532 |
+| `trueno` | Trueno, Nube con Botas | plataformas | punos | Rayo | 1.88 | **Chaparrón Eléctrico**: Truena y caen rayos a su alrededor. | 3.6 | 3492 |
+| `pincho` | Pincho, Pistolero del Desierto | plataformas | lanzapúas | Naturaleza | 1.89 | **Tormenta de Púas**: Dispara al aire y brotan púas por todas partes. | 3.8 | 4518 |
+| `tila` | Tila, Tetera Encantada | rol | cuchara | Arcano | 1.89 | **Hora del Té**: Hierve, echa vapor y sirve magia para todos. | 3.6 | 4865 |
+| `calabo` | Calabo, Guardián del Huerto | rol | maza | Fuego | 1.88 | **Mazazo de Cosecha**: Un mazazo que levanta raíces y chispas. | 3.6 | 4635 |
+| `kraki` | Kraki, Pulpo Capitán | rol | ancla | Agua | 1.81 | **Ancla al Fondo**: Clava el ancla y el mar sube a buscarla. | 3.8 | 4223 |
+| `croa` | Croa, Rana Trotacharcos | plataformas | paraguas | Agua | 1.64 | **Aguacero**: Abre la lluvia con un tajo de paraguas. | 3.5 | 3871 |
+| `brocho` | Brocho, Bote de Pintura | plataformas | brocha | Tierra | 1.87 | **Brochazo Arcoíris**: Un brochazo y todo se llena de color. | 3.7 | 4035 |
+| `tictac` | Don Tictac, Relojero Puntual | rol | lanza | Tiempo | 1.89 | **Hora en Punto**: Da la hora y el tiempo se para a su alrededor. | 3.8 | 3956 |
+| `ulula` | Ulula, Vigía del Bosque | rol | ballesta | Viento | 1.79 | **Vuelo de Plumas**: Dispara y las plumas giran como un vendaval. | 3.8 | 3867 |
+| `riff` | Riff, Radio Rockera | plataformas | guitarra | Rayo | 1.94 | **Solo Demoledor**: Un acorde y los altavoces lo tumban todo. | 3.9 | 3776 |
+| `retal` | Retal, Conejo Remendado | plataformas | tijeras | Arcano | 2.1 | **Corte y Confección**: Tijeretazo doble y vuelan los retales. | 3.3 | 3959 |
+| `murci` | Murci, Murciélago Lunero | rol | guadaña | Sombra | 1.84 | **Media Luna**: Siega la noche y deja una luna en el suelo. | 3.6 | 3650 |
+| `kai` | Kai, Surfista del Viento | plataformas | bumeranes | Viento | 1.77 | **Ida y Vuelta**: Los bumeranes dan la vuelta y levantan un remolino. | 3.5 | 4562 |
+| `nara` | Nara, Arquera del Claro | rol | arco | Naturaleza | 1.71 | **Lluvia de Flechas**: Dispara al cielo: caen flechas y el bosque despierta. | 3.8 | 4623 |
+| `vera` | Vera, Exploradora sin Mapa | rol | látigo | Tierra | 1.88 | **Tornado de Cuero**: Gira el látigo sobre la cabeza y lo descarga contra el suelo. | 3.8 | 4198 |
+| `quela` | Quela, Tortuga Guardiana | rol | escudo | Luz | 1.93 | **Muralla**: Cae con el escudo por delante y levanta una cúpula. | 3.9 | 3683 |
+| `gigi` | Gigi, Campeona de Yoyó | plataformas | yoyó | Arcano | 1.75 | **La Vuelta al Mundo**: El yoyó da vueltas a su alrededor y remata en el suelo. | 3.7 | 4419 |
+| `confi` | Confi, Piñata de Fiesta | plataformas | cañón | Viento | 1.94 | **¡Sorpresa!**: Dispara al cielo y llueve confeti por todas partes. | 3.8 | 5158 |
+| `nuez` | Nuez, Ardilla Tirachinas | plataformas | tirachinas | Naturaleza | 1.8 | **Lluvia de Bellotas**: Dispara arriba y cae la cosecha entera. | 3.6 | 3912 |
+| `mapi` | Mapi, Mapache Cocinero | plataformas | sartén | Fuego | 1.89 | **Flambeado**: Un sartenazo al suelo y la cocina arde. | 3.6 | 3796 |
+| `nevo` | Nevo, Pingüino Pescador | rol | caña | Hielo | 1.86 | **Pesca en el Hielo**: Lanza el anzuelo, rompe el hielo y sube la marea. | 3.8 | 4282 |
+| `hana` | Hana, Zorra de los Abanicos | rol | abanicos | Viento | 1.78 | **Danza de Pétalos**: Suelta los abanicos y un remolino de pétalos la rodea. | 3.6 | 4354 |

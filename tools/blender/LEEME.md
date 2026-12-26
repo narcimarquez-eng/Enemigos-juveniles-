@@ -19,7 +19,7 @@ Genera los 100 realistas del kit: 18 humanos, 47 monstruos y 35 criaturas que no
 | `sastre.py`, `vestidor.py`, `pelos.py` | Simulación de tela, materiales, horneado de texturas y pelo |
 | `glb.py`, `salida.py`, `boca.py` | Escriben el GLB con el esqueleto y las animaciones del modelo original |
 | `juvenil.py`, `chicos.py`, `fauna.py` a `fauna8.py` | Los 100 juveniles: motor de juguete y una función por personaje (`v/bin/python fauna8.py regalin`) |
-| `heroes1.py`, `heroes2.py`, `heroes3.py`, `heroes4.py` | Los 27 protagonistas, una función por personaje. `heroe.py` es su motor (cuerpo con codos y rodillas, cara dibujada, ropa con ribete) y `esqueleto.py` crea el esqueleto y las 19 animaciones |
+| `heroes1.py`, `heroes2.py`, `heroes3.py`, `heroes4.py`, `heroes5.py` | Los 35 protagonistas, una función por personaje. `heroe.py` es su motor (cuerpo con codos y rodillas, cara dibujada, ropa con ribete) y `esqueleto.py` crea el esqueleto y las 19 animaciones. `golpes.py` tiene los ataques de cada arma (`ESTILO` dice cuál usa cada uno) y mueve los huesos sueltos `arma_L`, `arma_R`, `cuerda` y `tiro` |
 | `golpe.py`, `datos_h.py`, `integra_h.py` | Para los protagonistas: ajusta el golpe de la habilidad a las partículas, escribe sus fichas y los pasa al kit |
 | `cola.py`, `huesos.py` | Para los juveniles, después de generar: levanta la cola en la muerte y corrige la altura de los pies (`python3 huesos.py --arregla n_regalin.glb n_regalin_2.glb`) |
 | `muerte.py` | Sube la animación de muerte de las criaturas lo que su cuerpo se hundiría en el suelo |
@@ -43,7 +43,7 @@ Los protagonistas no necesitan los modelos originales (sí el paquete `ara3d-dat
 v/bin/python datos_h.py                            # fichas, si has añadido o cambiado alguno
 v/bin/python heroes2.py candil                     # con RAPIDO=1, borrador
 v/bin/python huesos.py n_candil.glb n_candil_2.glb && v/bin/python golpe.py n_candil.glb n_candil_2.glb
-node integra.cjs candil && v/bin/python integra_h.py   # integra_h.py necesita los 27 medidos en kit/
+node integra.cjs candil && v/bin/python integra_h.py   # integra_h.py necesita los 35 medidos en kit/
 ```
 
 Los protagonistas del kit se generaron con Blender 5.3.1 (`bpy==5.3.1`, Python 3.13); con la 4.5.18 también funcionan.

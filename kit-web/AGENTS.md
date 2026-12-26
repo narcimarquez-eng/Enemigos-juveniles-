@@ -1,6 +1,6 @@
 # Instrucciones para una IA: elegir enemigos y protagonista y ponerlos en un juego web
 
-Esta carpeta tiene **300 enemigos 3D listos para Three.js** (100 realistas, 100 juveniles y 100 demonios salidos de animales), con esqueleto, animaciones y una habilidad especial con partículas. También trae **27 protagonistas** para que los maneje el jugador (sección 6). No hace falta generar ni modelar nada: elige, copia y usa.
+Esta carpeta tiene **300 enemigos 3D listos para Three.js** (100 realistas, 100 juveniles y 100 demonios salidos de animales), con esqueleto, animaciones y una habilidad especial con partículas. También trae **35 protagonistas** para que los maneje el jugador (sección 6). No hace falta generar ni modelar nada: elige, copia y usa.
 
 ## 1. Qué hay
 
@@ -8,7 +8,7 @@ Esta carpeta tiene **300 enemigos 3D listos para Three.js** (100 realistas, 100 
 |---|---|
 | `fotos/hoja_realistas.jpg`, `fotos/hoja_juveniles.jpg`, `fotos/hoja_demonios.jpg` | Los 300 de un vistazo, con su `id` (en la hoja de demonios va sin el prefijo: `lobo` es `demonio_lobo`). **Empieza por aquí** si puedes ver imágenes |
 | `fotos/habilidades_realistas.jpg`, `fotos/habilidades_juveniles.jpg`, `fotos/habilidades_demonios.jpg` | La habilidad especial de cada uno en pleno efecto |
-| `fotos/hoja_protagonistas.jpg`, `fotos/habilidades_protagonistas.jpg` | Los 27 protagonistas y sus habilidades |
+| `fotos/hoja_protagonistas.jpg`, `fotos/habilidades_protagonistas.jpg` | Los 35 protagonistas y sus habilidades |
 | `fotos/<id>.jpg` | Foto de cada enemigo, hecha con el modelo Medio que usarás |
 | `CATALOGO.md` | Tabla legible de los 300 |
 | `catalogo.json` | Ficha completa de cada uno: medidas, stats, animaciones, archivos y habilidad |
@@ -116,7 +116,7 @@ Un efecto es una lista de capas. Cada capa: `k` tipo, `t` [inicio, fin] entre 0 
 | `dome` | Cúpula | |
 | `wave` | Ondas de sonido o aire hacia delante | |
 
-`shape`: `rock`, `ice`, `root`, `bone`, `leaf`, `bubble`, `gem`, `feather`.
+`shape`: `rock`, `ice`, `root`, `bone`, `leaf`, `bubble`, `gem`, `feather`, `arrow`.
 
 ```js
 // Cambiar la habilidad de un enemigo antes de cargarlo
@@ -157,9 +157,9 @@ Reparte los efectos por el nivel: `trampolin` para llegar a sitios altos, `aplas
 
 ## 6. Protagonistas
 
-27 personajes para el jugador, hechos con Blender: 6 humanos, 8 animales y 13 inventados (farol, robot, reloj, tetera, radiocasete, bote de pintura, gólem…). Casan con los `juvenil`. **No están en `catalog.enemies`**, sino en `catalog.heroes` (lista `protagonistas` de `catalogo.json`), para que no salgan por error en una horda.
+35 personajes para el jugador, hechos con Blender: 8 humanos, 13 animales y 14 inventados (farol, robot, reloj, tetera, radiocasete, piñata, gólem…). Casan con los `juvenil`. **No están en `catalog.enemies`**, sino en `catalog.heroes` (lista `protagonistas` de `catalogo.json`), para que no salgan por error en una horda.
 
-En su ficha, `juego` dice para qué se pensó cada uno (`rol` o `plataformas`), aunque todos traen las mismas animaciones y sirven para ambos. `arma` es `espada`, `baston`, `martillo`, `dagas`, `punos` o `arco`, y es el **estilo de sus animaciones**: lo que lleva en la mano puede ser otra cosa. Con `arco` disparan `pincho` (lanzapúas), `ulula` (ballesta) y `nara` (arco); con `martillo`, `kraki` lleva un ancla, `riff` una guitarra y `murci` una guadaña; con `espada`, `croa` un paraguas; con `dagas`, `kai` bumeranes y `retal` tijeras. El `titulo` lo cuenta.
+En su ficha, `juego` dice para qué se pensó cada uno (`rol` o `plataformas`), aunque todos traen las mismas animaciones y sirven para ambos. `arma` dice lo que lleva y **sus golpes van con ella**: `nara` tensa el arco y suelta la flecha, `kai` lanza los bumeranes y los recoge, `vera` chasquea el látigo, `riff` toca la guitarra en su especial... Con proyectil: `nara` (arco), `ulula` (ballesta), `pincho` (lanzapúas), `nuez` (tirachinas), `confi` (cañón), `luna`, `boleta` y `tila` (orbes mágicos), `brocho` (pintura) y `mapi` (un huevo frito en `Attack3`).
 
 ```js
 const hero = (await catalog.load('candil', { far: 1e3 })).spawn();  // far alto: siempre con el modelo Medio
@@ -179,9 +179,34 @@ hero.play('Run');
 
 Las animaciones no mueven el personaje por el mundo: sube y avanza `hero.root` con tu física. Llama a `play` solo al cambiar de estado, no en cada fotograma con `once`.
 
-Son más detallados que los enemigos: el Medio tiene de 9.000 a 40.000 triángulos, el Móvil menos de 9.200, y cada uno descarga entre 2,8 y 4,7 MB. Carga solo el que se juega.
+Son más detallados que los enemigos: el Medio tiene de 9.000 a 40.000 triángulos, el Móvil menos de 10.000, y cada uno descarga entre 2,8 y 5,2 MB. Carga solo el que se juega.
 
 `stats` es orientativo: vida, ataque y defensa en la escala de los juveniles; `velocidadMs` y `saltoM` (altura de un salto) están en unidades del mundo. Para saltar `saltoM` metros con gravedad `g`, la velocidad inicial es `Math.sqrt(2 * g * saltoM)`.
+
+### Armas que se lanzan o disparan
+
+Flechas, púas, bumeranes, látigo, yoyó, anzuelo, orbes... **ya van dentro de la animación**: salen, vuelan y vuelven solos, sin que dibujes nada. Lo que pone tu juego es el daño. La ficha trae en `proyectiles` cuándo y hasta dónde:
+
+```json
+"proyectiles": { "Attack": { "sale": [0.48], "alcanceM": 5.3, "vuelve": false } }
+```
+
+- `sale`: momento en que sale, de 0 a 1 de la animación (varios números si es una ráfaga). En el látigo y la caña puede incluir el impulso hacia atrás.
+- `llega`: solo en las armas que vuelven; momento en que alcanza su punto más lejano por delante. **Es cuando debe hacer daño.**
+- `alcanceM`: hasta dónde llega el arma dibujada, en metros. Ahí desaparece o da la vuelta. En las especiales que disparan al cielo es poco: usa `habilidad.alcanceVisualM`.
+- `vuelve`: `true` si regresa a la mano (bumeranes, yoyó, látigo, anzuelo, escudo, abanicos).
+
+Los golpes cuerpo a cuerpo no aparecen en `proyectiles`: su impacto cae hacia el 45 % de la animación.
+
+```js
+const id = 'nara', golpe = 'Attack', hero = (await catalog.load(id, { far: 1e3 })).spawn();
+const p = catalog.heroes.find(h => h.id === id).proyectiles?.[golpe];
+hero.play(golpe, { once: true, then: 'Idle' });
+const momentos = !p ? [0.45] : p.vuelve ? [p.llega] : p.sale;
+for (const u of momentos) setTimeout(() => golpea(hero.root, p?.alcanceM ?? 1.3), u * hero.duration * 1000);  // golpea(): tu comprobación de daño
+```
+
+Si quieres que la flecha llegue más lejos que `alcanceM`, crea tu propio proyectil desde ese punto. No cortes la animación con otra mientras el arma está en el aire, o volverá de golpe a la mano.
 
 ## 7. Cuidado con esto
 
@@ -189,7 +214,7 @@ Son más detallados que los enemigos: el Medio tiene de 9.000 a 40.000 triángul
 - `cuerpo` y `movimiento` son orientativos (la naga `ishara` figura como bípeda): manda la foto.
 - Las partículas brillan sumando luz: sobre fondos muy claros casi no se ven. Mejor escenarios medios u oscuros.
 - No clones `kind.files` ni `e.root` a mano: usa `spawn()`, que duplica bien el esqueleto.
-- No cargues todos a la vez: son unos 845 MB contando los clásicos y los protagonistas. Sumando sus dos versiones, un realista pesa entre 1,5 y 4,1 MB, un juvenil entre 1 y 2,3 MB y un demonio entre 0,6 y 1,8 MB; los clásicos son más ligeros.
+- No cargues todos a la vez: son unos 890 MB contando los clásicos y los protagonistas. Sumando sus dos versiones, un realista pesa entre 1,5 y 4,1 MB, un juvenil entre 1 y 2,3 MB y un demonio entre 0,6 y 1,8 MB; los clásicos son más ligeros.
 - Los demonios parten de los animales de animaJS (MIT): si los usas, incluye `LICENCIA-animaJS.txt` en los créditos del juego.
 - Los 65 realistas de dos piernas con `blender: true` parten de una base de MakeHuman con licencia CC0: no hace falta citarla. Las 35 criaturas están modeladas desde cero.
 - El modelo Alto (20.000 triángulos) no está aquí, y en las apps los humanos conservan su aspecto anterior. Se descarga desde las apps: [realistas](https://narcimarquez-eng.github.io/Enemigo-rpg/) y [juveniles](https://narcimarquez-eng.github.io/Enemigos-juveniles-/), en "Versión para juegos (.GLB)".

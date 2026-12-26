@@ -8,7 +8,7 @@ ANIM=['Idle','Walk','Run','Jump','Fall','Land','DoubleJump','Dash','Crouch','Cli
 for k,e in enumerate(E):
     id=e['id'];x=json.load(open(B+id+'.json'));assert x['fx'] and set(x['clips'])==set(ANIM) and not x['pr'],(id,x['pr'])
     for s in('_LOD1','_LOD2'):shutil.copy(B+id+s+'.glb',K+'glb/')
-    shutil.copy(B+id+'_foto.jpg',K+'fotos/'+id+'.jpg');e['medidasM']=x['med'];e['animaciones']=ANIM;e['habilidad']['segundos']=x['seg']
+    shutil.copy(B+id+'_foto.jpg',K+'fotos/'+id+'.jpg');e['medidasM']=x['med'];e.pop('proyectiles',0);x.get('vuelo') and e.update(proyectiles=x['vuelo']);e['animaciones']=ANIM;e['habilidad']['segundos']=x['seg']
     e['archivos']=dict(medio=f'glb/{id}_LOD1.glb',movil=f'glb/{id}_LOD2.glb',foto=f'fotos/{id}.jpg',kb=[os.path.getsize(B+id+s+'.glb')>>10 for s in('_LOD1','_LOD2')],triangulos=x['tri'],dibujos=x['dib'])
     p=(k%C*T,k//C*(T+28))
     for n,f in(('hoja','_foto'),('habilidades','_hab')):S[n].paste(Image.open(B+id+f+'.jpg').resize((T,T),Image.LANCZOS),p);ImageDraw.Draw(S[n]).text((p[0]+T/2,p[1]+T+14),id,fill='#f2efe6',font=fu,anchor='mm')
