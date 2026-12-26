@@ -119,7 +119,7 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 
 | id | Nombre | Rango | Elemento | Movimiento | Comportamiento | Alto (m) | Habilidad | Alcance (m) | KB |
 |---|---|---|---|---|---|---|---|---|---|
-| `brasko` | Brasko, Dragonzuelo de Brasa | Élite | fire | bounce | aggressive | 2.59 | **Cometa de Brasa**: Salta, gira en el aire y cae como un cometa. | 3.74 | 2025 |
+| `brasko` | Brasko, Dragonzuelo de Brasa | Élite | fire | bounce | aggressive | 2.59 | **Cometa de Brasa**: Salta, gira en el aire y cae como un cometa. | 3.74 | 2024 |
 | `musgo` | Musgo, Gruñón del Bosque | Minijefe | physical | heavy | defensive | 2.85 | **Bosque Furioso**: Aporrea el suelo y brotan raíces en abanico. | 5 | 2224 |
 | `chispin` | Chispín, Ardilla Relámpago | Élite | lightning | athletic | aggressive | 2.23 | **Tormenta de Bellotas**: Carga la cola y descarga rayos a su alrededor. | 3.36 | 1886 |
 | `tundrin` | Tundrín, Mamut de Nieve | Minijefe | ice | heavy | defensive | 2.22 | **Ventisca de Trompa**: Barrita y sopla una ventisca que levanta hielo. | 5.16 | 1982 |
@@ -138,7 +138,7 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `champi` | Champi, Seta Encantada | Común | shadow | bounce | ranged | 1.78 | **Corro de Hadas**: Un anillo de setas suelta esporas que marean. | 2.6 | 426 |
 | `zumbi` | Zumbi, Abeja Reina | Élite | lightning | hover | aggressive | 1.73 | **Enjambre Real**: Llama a su enjambre y pica desde todos lados. | 4.4 | 430 |
 | `croak` | Croak, Rana Maga | Minijefe | shadow | bounce | ranged | 2.17 | **Charca Hechizada**: Salta y convierte el suelo en un pantano mágico. | 3.33 | 1600 |
-| `zorrin` | Zorrín, Zorro Ladrón | Élite | physical | athletic | ambush | 2.11 | **Golpe y Fuga**: Cruza como un rayo y las monedas vuelan. | 5.67 | 2264 |
+| `zorrin` | Zorrín, Zorro Ladrón | Élite | physical | athletic | ambush | 2.11 | **Golpe y Fuga**: Cruza como un rayo y las monedas vuelan. | 5.67 | 2263 |
 | `leonzo` | Leonzo, León Rey | Jefe | fire | heavy | aggressive | 2.47 | **Rugido del Sol**: Un rugido en llamas que hace temblar la sabana. | 7.02 | 2188 |
 | `saltarin` | Saltarín, Conejo Karateka | Élite | physical | athletic | aggressive | 2.28 | **Patada Luna Llena**: Salta hasta la luna y cae con el pie por delante. | 4 | 1840 |
 | `melosin` | Melosín, Oso Mielero | Minijefe | physical | heavy | defensive | 2.53 | **Marea de Miel**: Derrama la olla: todo queda pegado. | 4.75 | 1744 |
@@ -146,7 +146,7 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `tocino` | Tocino, Cerdo Vikingo | Minijefe | physical | heavy | aggressive | 2.5 | **Martillo del Norte**: Clava el hacha y responde el trueno. | 4.8 | 2201 |
 | `dentin` | Dentín, Tiburón Socorrista | Élite | ice | athletic | aggressive | 1.79 | **Ola Gigante**: Surfea una ola que arrastra a todos. | 5.98 | 1534 |
 | `brillo` | Brillo, Unicornio Arcoíris | Minijefe | lightning | athletic | ranged | 2.09 | **Rayo Arcoíris**: El cuerno dispara todos los colores a la vez. | 6.6 | 1607 |
-| `siestin` | Siestín, Koala Dormilón | Común | shadow | heavy | defensive | 2.22 | **Siesta Contagiosa**: Bosteza tan fuerte que duerme al que mira. | 4.62 | 1854 |
+| `siestin` | Siestín, Koala Dormilón | Común | shadow | heavy | defensive | 2.22 | **Siesta Contagiosa**: Bosteza tan fuerte que duerme al que mira. | 4.62 | 1853 |
 | `bolita` | Bolita, Hámster Escudero | Común | physical | bounce | tactical | 1.35 | **Rueda Girasol**: Rueda como una bola y dispara pipas. | 4.4 | 1635 |
 | `pinchin` | Pinchín, Erizo Punk | Élite | lightning | athletic | ambush | 2.17 | **Solo de Púas**: Se hace bola y las púas salen disparadas. | 5.04 | 2081 |
 | `tornilin` | Tornilín, Robot Manitas | Élite | lightning | athletic | ranged | 2.07 | **Sobrecarga**: Abre el pecho y suelta un cañón de energía. | 6.82 | 413 |
@@ -158,7 +158,7 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `zorp` | Zorp, Alien del Platillo | Minijefe | lightning | hover | ranged | 2.22 | **Abducción**: Un cono de luz levanta todo lo que pilla. | 4.37 | 399 |
 | `ojon` | Ojón, Cíclope Peludo | Jefe | physical | heavy | aggressive | 2.07 | **Superojo**: Abre el ojo del todo y lanza un rayo enorme. | 8.64 | 1902 |
 | `rexito` | Rexito, Tiranosaurio Bebé | Minijefe | fire | heavy | aggressive | 2.45 | **Pisotón Jurásico**: Un pisotón y despierta un volcán en miniatura. | 3.6 | 1608 |
-| `tricornio` | Tricornio, Triceratops | Jefe | physical | heavy | defensive | 2.19 | **Estampida**: Baja los cuernos y arrasa en línea recta. | 7.28 | 1530 |
+| `tricornio` | Tricornio, Triceratops | Jefe | physical | heavy | defensive | 2.19 | **Estampida**: Baja los cuernos y arrasa en línea recta. | 7.28 | 1529 |
 | `foquin` | Foquín, Foca Malabarista | Común | ice | bounce | ranged | 2.02 | **Gran Circo Polar**: Hace llover pelotas de colores. | 3.99 | 418 |
 | `caracolo` | Caracolo, Caracol Lancero | Élite | physical | heavy | defensive | 1.95 | **Espiral Infinita**: Se mete en la concha y gira como una peonza. | 4.37 | 427 |
 | `cornelio` | Cornelio, Escarabajo Rinoceronte | Minijefe | fire | heavy | aggressive | 2.46 | **Aterrizaje Forzoso**: Vuela, cierra las alas y cae a plomo. | 4.83 | 417 |
@@ -171,14 +171,14 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `medusina` | Medusina, Medusa Princesa | Jefe | ice | hover | ranged | 2.25 | **Vals de las Mareas**: Baila y el mar entero baila con ella. | 5.04 | 432 |
 | `perezin` | Perezín, Perezoso Ninja | Élite | physical | athletic | ambush | 1.93 | **Siesta Relámpago**: Bosteza, desaparece y reaparece en mil cortes. | 4.83 | 1819 |
 | `castorin` | Castorín, Castor Constructor | Común | physical | heavy | tactical | 1.92 | **Presa Exprés**: Clava un dique de troncos en un golpe. | 5.25 | 1682 |
-| `hipolita` | Hipólita, Hipopótama Bailarina | Minijefe | physical | heavy | aggressive | 2.3 | **El Lago de los Golpes**: Gira de puntillas y tiembla el escenario. | 4.8 | 1900 |
+| `hipolita` | Hipólita, Hipopótama Bailarina | Minijefe | physical | heavy | aggressive | 2.3 | **El Lago de los Golpes**: Gira de puntillas y tiembla el escenario. | 4.8 | 1899 |
 | `jirafon` | Jirafón, Jirafa Bombera | Élite | ice | athletic | ranged | 2.76 | **Manguera al Máximo**: Abre la boca de riego y barre todo el patio. | 6.44 | 1768 |
 | `topin` | Topín, Topo Minero | Común | physical | heavy | ambush | 1.89 | **Túnel Sorpresa**: Excava, y las gemas revientan el suelo. | 4.09 | 1779 |
 | `ajolin` | Ajolín, Ajolote Mago | Élite | ice | athletic | ranged | 2.02 | **Canal de Xochimilco**: Inunda el campo y se llena de flores. | 4 | 1779 |
 | `pavonio` | Pavonio, Pavo Real Príncipe | Minijefe | lightning | athletic | tactical | 2.23 | **Mil Ojos**: Abre la cola y cada pluma dispara un destello. | 6 | 446 |
 | `cangurin` | Cangurín, Canguro Boxeador | Élite | physical | athletic | aggressive | 2.53 | **Campanazo Final**: Salta hasta el techo y cae con los dos guantes. | 4.6 | 1691 |
 | `grifin` | Grifín, Grifo de la Guardia | Jefe | lightning | heavy | defensive | 1.98 | **Vendaval Dorado**: Bate las alas y levanta un ciclón de plumas. | 5.59 | 476 |
-| `torete` | Torete, Minotauro Aprendiz | Jefe | fire | heavy | aggressive | 2.73 | **Laberinto de Fuego**: Embiste y deja muros ardiendo a su paso. | 7.56 | 1790 |
+| `torete` | Torete, Minotauro Aprendiz | Jefe | fire | heavy | aggressive | 2.73 | **Laberinto de Fuego**: Embiste y deja muros ardiendo a su paso. | 7.56 | 1789 |
 | `tostin` | Tostín, Tostadora Chiflada | Común | fire | bounce | ranged | 1.68 | **Desayuno Explosivo**: Sube la palanca y salta todo el pan. | 4.62 | 567 |
 | `sandion` | Sandión, Sandía Samurái | Élite | physical | athletic | tactical | 1.78 | **Tajada Perfecta**: Un solo corte y vuelan las pepitas. | 5.72 | 434 |
 | `aguacatin` | Aguacatín, Aguacate Karateka | Común | physical | bounce | aggressive | 1.65 | **Puño del Guacamole**: Un golpe al suelo y todo resbala. | 3.89 | 408 |

@@ -69,11 +69,11 @@ class Juve(Fiera):
         Q,W=perfil(P,w,18);T=np.gradient(Q,axis=0);L=[]
         for i,(p,t) in enumerate(zip(Q,T)):t=t/np.linalg.norm(t);x=A_(arr,float);x-=t*(x@t);x/=np.linalg.norm(x);n=np.cross(t,x);L.append([p+x*W[i]*u+n*onda*np.sin(u*2.6+i*.35)*i/17 for u in np.linspace(-1,1,9)])
         o=s.pieza(nom,anillos(L,False),mat,s.rig(h),tris);u=np.tile(np.abs(np.linspace(-1,1,9)),18);t=np.repeat(np.linspace(0,1,18),9);bordea(o,((u>.85)|(t>1-borde))*1.);modif(o,'SOLIDIFY',thickness=gros,offset=0);aplica(o)
-    def mechones(s,nom,L,mat,h,tris=None,plano=.45,n=8,pinta=None):
+    def mechones(s,nom,L,mat,h,tris=None,plano=.45,n=8,pinta=None,perf=(.55,.85,1,1,.92,.75,.52,.27,.03)):
         """Mechones gordos de escultura: L de (punto, dirección, largo, ancho, caída)."""
         G=[]
         for p,d,l,w,c in L:
-            p=A_(p,float);d=A_(d,float);d/=np.linalg.norm(d);Q=corta([p-d*l*.18,p+d*l*.35,p+d*l*.75+[0,-c*l*.4,0],p+d*l+[0,-c*l,0]],9);u=np.cross(d,[0,1,0]) if abs(d[1])<.92 else A_([1.,0,0]);G.append(tubo(Q,w*A_([.55,.85,1,1,.92,.75,.52,.27,.03]),n,arr=np.cross(u,d),plano=plano))
+            p=A_(p,float);d=A_(d,float);d/=np.linalg.norm(d);Q=corta([p-d*l*.18,p+d*l*.35,p+d*l*.75+[0,-c*l*.4,0],p+d*l+[0,-c*l,0]],9);u=np.cross(d,[0,1,0]) if abs(d[1])<.92 else A_([1.,0,0]);G.append(tubo(Q,w*A_(perf),n,arr=np.cross(u,d),plano=plano))
         g=une(*G);W=None if h is None else s.rig(h)
         if h is None:  # repartidos por el cuerpo: cada mechón sigue entero a la piel de su raíz
             W0=s.pesa(A_([p for p,*_ in L]));m=len(G[0][0]);kv=KDTree(len(g[0]));[kv.insert(Vector(x),j) for j,x in enumerate(g[0])];kv.balance();W=lambda X:W0[[kv.find(Vector(x))[1]//m for x in X]]
