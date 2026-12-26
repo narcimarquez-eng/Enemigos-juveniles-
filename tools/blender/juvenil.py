@@ -8,7 +8,7 @@ A_=np.array
 def perfil(P,R,n=14):Q=corta(P,n);return Q,np.interp(np.linspace(0,1,n),np.linspace(0,1,len(R)),R)
 class Juve(Fiera):
     def __init__(s,id):super().__init__(id);s.hd='head';s.yc=0;fi.YK[0]=9.
-    kab=1.;hunde=0.
+    kab=1.;hunde=0.;avanza=0.
     def rig(s,h):
         f=super().rig('head' if h=='body' and 'body' not in s.N else h)
         if h=='head':f.cab=True
@@ -74,7 +74,10 @@ class Juve(Fiera):
         G=[]
         for p,d,l,w,c in L:
             p=A_(p,float);d=A_(d,float);d/=np.linalg.norm(d);Q=corta([p-d*l*.18,p+d*l*.35,p+d*l*.75+[0,-c*l*.4,0],p+d*l+[0,-c*l,0]],9);u=np.cross(d,[0,1,0]) if abs(d[1])<.92 else A_([1.,0,0]);G.append(tubo(Q,w*A_([.55,.85,1,1,.92,.75,.52,.27,.03]),n,arr=np.cross(u,d),plano=plano))
-        g=une(*G);o=s.pieza(nom,g,mat,s.rig(h),tris or 62*len(G),1.1);k=len(G[0][0]);t=np.tile(np.repeat(np.linspace(0,1,k//n),n),len(G));bordea(o,np.clip((t-.55)*3,0,1));return o
+        g=une(*G);W=None if h is None else s.rig(h)
+        if h is None:  # repartidos por el cuerpo: cada mechón sigue entero a la piel de su raíz
+            W0=s.pesa(A_([p for p,*_ in L]));m=len(G[0][0]);kv=KDTree(len(g[0]));[kv.insert(Vector(x),j) for j,x in enumerate(g[0])];kv.balance();W=lambda X:W0[[kv.find(Vector(x))[1]//m for x in X]]
+        o=s.pieza(nom,g,mat,W,tris or 62*len(G),1.1);k=len(G[0][0]);t=np.tile(np.repeat(np.linspace(0,1,k//n),n),len(G));bordea(o,np.clip((t-.55)*3,0,1));return o
     def ojo_(s,c,r,d,color,lid,hue='r',ab=.35,ira=.3,abajo=.72,sube=(-.30,.34),ne='#0c0a10',claro=None,iris=.70,pup=.40,h='head',lados=(1,-1)):
         """Ojo grande: blanco, aro oscuro, iris con luna clara, pupila, dos brillos y párpados inclinados."""
         W=s.rig(h);la=lambda x,**k:s.T('laca',x,rug=.08,desgaste=0,hueco=0,rel=0.,**k)
@@ -93,8 +96,8 @@ class Juve(Fiera):
         """L de (base, punta, radio)."""
         s.pieza('dientes%d'%len(s.pr),une(*[tubo([a,(A_(a)*.45+A_(b)*.55),b],[r,r*.80,r*.12],8,arr=(0,0,1)) for a,b,r in L]),mat,s.rig(h),tris*len(L),1.2)
     def acaba(s,S=1024,extr=.012):
-        if s.kab!=1 or s.hunde:  # cabezón: agranda todo lo atado a la cabeza desde la base del cuello
-            c=s.J['head']+[0,.06,0];b=A_([0,-s.hunde,0])
+        if s.kab!=1 or s.hunde or s.avanza:  # cabezón: agranda todo lo atado a la cabeza desde la base del cuello
+            c=s.J['head']+[0,.06,0];b=A_([0,-s.hunde,s.avanza])
             for o,W,_ in s.pr:
                 if getattr(W,'cab',0):V=c+b+(verts(o)-c)*s.kab;o.data.vertices.foreach_set('co',b2(V).ravel());o.data.update()
             i=s.N.index('head')

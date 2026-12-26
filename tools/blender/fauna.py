@@ -6,9 +6,10 @@ GESTO=dict( # párpado, inclinación, párpado de abajo, cejas (dentro, medio, f
  gruñon=(.44,.52,.80,(-.012,.045,.070),-.045),fiero=(.44,.60,.80,(-.012,.055,.120),.030),serio=(.52,.22,.84,(.022,.048,.040),.012),dormido=(.12,.0,.86,(.055,.070,.045),.030),sorpresa=(.95,.0,.97,(.105,.125,.085),.0))
 def _bvh(L,p=.02):v,q=_malla(L,p);return BVHTree.FromPolygons([Vector(x) for x in v],q.tolist())
 class Fauna(Juve):
+    cb=1.02
     def craneo_(s,r=(.335,.295,.305),y=1.46,mej=(.205,1.32,.06,.165,.140,.17),hoc=(1.30,.13,.095,.19,.20),jaw=True,cuello=.11,mas=()):
         """Cráneo, carrillos, hocico (y, ancho, alto, fondo, z) y mandíbula."""
-        L=[C_((0,1.02,0),(0,1.2,0),cuello,cuello,.06),E_((0,y,-.01),r,.10)]
+        L=[C_((0,s.cb,0),(0,1.2,0),cuello,cuello,.06),E_((0,y,-.01),r,.10)]
         if mej:L.append(E_(mej[:3],mej[3:],.10,1))
         if hoc:
             hy,hw,hh,hz,z=hoc;L.append(E_((0,hy,z),(hw,hh,hz),.07));s.hoc=hoc
