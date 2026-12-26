@@ -18,7 +18,7 @@ def hunde(f,t):
         for p in me['primitives']:
             at=p['attributes'];V=g.acc(at['POSITION']);J=g.acc(at['JOINTS_0']).astype(int);w_=g.acc(at['WEIGHTS_0']);w_=w_/w_.sum(1,keepdims=True);y=np.einsum('nk,nkj,nj->n',w_,M[J][:,:,1,:],np.c_[V,np.ones(len(V))]);Y.append(y[(w_*ok[J]).sum(1)>.6])
     return np.percentile(np.concatenate(Y),4)
-for id in sys.argv[1:]:
+for id in sys.argv[1:] if __name__=="__main__" else []:
     f=f'n_{id}.glb';h=min(hunde(f,t) for t in(.35,.65,.98));dy=max(0,-.03-h);print(id,round(float(h),2),'sube',round(float(dy),2))
     if dy<.02:continue
     for f in(f,f'n_{id}_2.glb'):

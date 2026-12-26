@@ -8,7 +8,7 @@ A_=np.array
 def perfil(P,R,n=14):Q=corta(P,n);return Q,np.interp(np.linspace(0,1,n),np.linspace(0,1,len(R)),R)
 class Juve(Fiera):
     def __init__(s,id):super().__init__(id);s.hd='head';s.yc=0;fi.YK[0]=9.
-    kab=1.
+    kab=1.;hunde=0.
     def rig(s,h):
         f=super().rig('head' if h=='body' and 'body' not in s.N else h)
         if h=='head':f.cab=True
@@ -40,9 +40,12 @@ class Juve(Fiera):
             for x,y,z,w in zip(i,j,t,better):
                 if z<ka[x]:ka[x]=z;M[x]=V[y]+(V[x]-V[y])*z
         ok=~((v[F]<0)&(ka[F]>8)).any(1);F=F[ok];n=np.cross(M[F[:,1]]-M[F[:,0]],M[F[:,2]]-M[F[:,0]]);F=F[np.linalg.norm(n,axis=1)>1e-9]
-        bo=np.clip(1-np.maximum(v,0)/.022,0,1);o=s.pieza(nom,(M,F.tolist(),_caja(M,F)),mat,s.rig(h) if h else (lambda X:s.pesa(X,.03)),tris,esc);bordea(o,(bo>.01)*1.);s.pinta(o,M,**fp)
+        bo=np.clip(1-np.maximum(v,0)/.022,0,1);o=s.pieza(nom,(M,F.tolist(),_caja(M,F)),mat,s.rig(h) if h else s.pesa_ropa,tris,esc);bordea(o,(bo>.01)*1.);s.pinta(o,M,**fp)
         if gros:modif(o,'SOLIDIFY',thickness=gros,offset=1);aplica(o)
         return o
+    def pesa_ropa(s,X):
+        """Por debajo del pecho la ropa no sigue a las manos aunque las roce."""
+        t=np.clip((X[:,1]-.56)/.14,0,1)[:,None];return s.pesa(X,.03)*t+s.pesa(X,.03,('arm_',))*(1-t)
     def radio(s,y,a,b=None,z0=0.):
         d=Vector((math.sin(a),0,math.cos(a)));r=(b or s.bt).ray_cast(Vector((0,y,z0))+d*2,-d);return 2-r[3] if r[0] is not None else .10
     def aro_(s,nom,mat,y,r=.02,off=.0,h=None,b=None,tris=220,inc=0.,plano=1.,ondas=0.,z0=0.,k=16,m=1):
@@ -87,13 +90,13 @@ class Juve(Fiera):
         """L de (base, punta, radio)."""
         s.pieza('dientes%d'%len(s.pr),une(*[tubo([a,(A_(a)*.45+A_(b)*.55),b],[r,r*.80,r*.12],8,arr=(0,0,1)) for a,b,r in L]),mat,s.rig(h),tris*len(L),1.2)
     def acaba(s,S=1024,extr=.012):
-        if s.kab!=1:  # cabezón: agranda todo lo atado a la cabeza desde la base del cuello
-            c=s.J['head']+[0,.06,0]
+        if s.kab!=1 or s.hunde:  # cabezón: agranda todo lo atado a la cabeza desde la base del cuello
+            c=s.J['head']+[0,.06,0];b=A_([0,-s.hunde,0])
             for o,W,_ in s.pr:
-                if getattr(W,'cab',0):V=c+(verts(o)-c)*s.kab;o.data.vertices.foreach_set('co',b2(V).ravel());o.data.update()
+                if getattr(W,'cab',0):V=c+b+(verts(o)-c)*s.kab;o.data.vertices.foreach_set('co',b2(V).ravel());o.data.update()
             i=s.N.index('head')
             for g,_,_ in s.luces:
-                if g['J'][0,0]==i:g['V'][:]=c+(g['V']-c)*s.kab
+                if g['J'][0,0]==i:g['V'][:]=c+b+(g['V']-c)*s.kab
         super().acaba(S,extr)
     def fin(s,S=1024):
         s.J.setdefault(HD,s.J['head']);s.O=getattr(s,'O',s.J['head']);super().fin(S)
