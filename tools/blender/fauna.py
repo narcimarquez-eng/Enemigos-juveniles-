@@ -6,14 +6,14 @@ GESTO=dict( # párpado, inclinación, párpado de abajo, cejas (dentro, medio, f
  gruñon=(.44,.52,.80,(-.012,.045,.070),-.045),fiero=(.44,.60,.80,(-.012,.055,.120),.030),serio=(.52,.22,.84,(.022,.048,.040),.012),dormido=(.12,.0,.86,(.055,.070,.045),.030),sorpresa=(.95,.0,.97,(.105,.125,.085),.0))
 def _bvh(L,p=.02):v,q=_malla(L,p);return BVHTree.FromPolygons([Vector(x) for x in v],q.tolist())
 class Fauna(Juve):
-    def craneo_(s,r=(.335,.295,.305),y=1.46,mej=(.205,1.32,.06,.165,.140,.17),hoc=(1.30,.13,.095,.19,.20),jaw=True,cuello=.11):
+    def craneo_(s,r=(.335,.295,.305),y=1.46,mej=(.205,1.32,.06,.165,.140,.17),hoc=(1.30,.13,.095,.19,.20),jaw=True,cuello=.11,mas=()):
         """Cráneo, carrillos, hocico (y, ancho, alto, fondo, z) y mandíbula."""
         L=[C_((0,1.02,0),(0,1.2,0),cuello,cuello,.06),E_((0,y,-.01),r,.10)]
         if mej:L.append(E_(mej[:3],mej[3:],.10,1))
         if hoc:
             hy,hw,hh,hz,z=hoc;L.append(E_((0,hy,z),(hw,hh,hz),.07));s.hoc=hoc
             if jaw:L.append(E_((0,hy-hh*.78,z-.03),(hw*.92,hh*.72,hz*.88),.05))
-        s.sk=L;s.mus('head',*L);s.bk=_bvh(L);return L
+        L+=list(mas);s.sk=L;s.mus('head',*L);s.bk=_bvh(L);return L
     def zf(s,x,y,b=None):
         r=(b or s.bk).ray_cast(Vector((x,y,3)),Vector((0,0,-1)));return r[0][2] if r[0] is not None else 0.
     def orejas(s,t='redonda',p=None,k=1.):
@@ -95,6 +95,32 @@ class Fauna(Juve):
             for t in((0,.25,.6,1) if sg>0 else (1,.6,.25,0)):hh=.045+(h-.045)*u**1.3;L.append(np.stack([(R+.012*sg+.035*t)*np.sin(a),y+hh*t,(R+.012*sg+.035*t)*np.cos(a)],1))
         L.append(L[0]);g=anillos(L);c=np.cross(g[0][len(a)]-g[0][0],g[0][1]-g[0][0]);s.pieza('corona',g if c[2]>0 else gira(g),met,H,620);s.pieza('coronab',une(tubo([((R+.010)*np.sin(x),y+.008,(R+.010)*np.cos(x)) for x in np.linspace(0,2*pi,32,endpoint=False)],.020,8,True),*[bola(((R+.040)*np.sin(x),y+h+.012,(R+.040)*np.cos(x)),[.020]*3,10,7) for x in np.arange(n)*2*pi/n]),met,H,430);s.pieza('gemas',une(*[bola(((R+.026)*np.sin(x),y+.045,(R+.026)*np.cos(x)),[.020,.024,.014],10,7) for x in (np.arange(n)+.5)*2*pi/n]),s.T('laca',gema,rug=.08),H,200)
     def garrap(s,mat,r=.020,L=.040):s.uñas(mat,r,L)
+    def mago(s,mat,banda,y=1.68,R=.20,ala=.34,h=.42,dobla=(.10,0,-.16),c=(0,0,-.02)):
+        """Sombrero de mago con la punta caída."""
+        n=36;A=np.linspace(0,2*pi,n,endpoint=False);L=[];c=A_([c[0],y,c[2]])
+        for r_,yy in((R*.92,-.01),(ala*.97,-.022),(ala,-.010),(ala*.95,.006),(R*1.12,.018)):L.append([c+[r_*np.sin(a),yy+.020*np.cos(2*a)*(r_/ala)**2,r_*np.cos(a)] for a in A])
+        for t in np.linspace(0,1,14)[1:]:q=c+[dobla[0]*t**2.4,h*(t-.22*t**3),dobla[2]*t**2.2];r_=max(.004,R*1.04*(1-t)**.85);L.append([q+[r_*np.sin(a)*(1+.05*np.sin(t*22)),.018*np.sin(t*20+a)*(1-t),r_*np.cos(a)*(1+.05*np.sin(t*22))] for a in A])
+        g=anillos(L);k=n*8;q=np.cross(g[0][k+n]-g[0][k],g[0][k+1]-g[0][k]);o=s.pieza('sombrero',g if q[2]>0 else gira(g),mat,s.rig('head'),620);t=np.repeat(np.arange(len(L)),n);bordea(o,((t>=1)&(t<=2))*1.);s.pieza('cintas',tubo([c+[R*1.05*np.sin(a),.050,R*1.05*np.cos(a)] for a in np.linspace(0,2*pi,32,endpoint=False)],.030,8,True),banda,s.rig('head'),200);return c
+    def puas_(s,nom,sel,n,L,w,mat,h='head',sep=.06,dir_=(0,.1,-.5),tris=16,V=None,N=None):
+        V=s.Vh if V is None else V;N=s.Nh if N is None else N;I=np.where(sel(V,N))[0];s.rg.shuffle(I);K=[]
+        for i in I:
+            if len(K)>=n:break
+            if all((V[i]-V[j])@(V[i]-V[j])>sep*sep for j in K):K.append(i)
+        G=[tubo([V[i]-N[i]*.015,V[i]+(d:=(N[i]+A_(dir_))/np.linalg.norm(N[i]+A_(dir_)))*l*.4,V[i]+d*l],[w,w*.8,.001],7,arr=(.3,1,.1)) for i in K for l in [s.rg.uniform(*L)]];g=une(*G);o=s.pieza(nom,g,mat,s.rig(h),tris*len(G),1.1);k=len(G[0][0]);bordea(o,np.tile(np.linspace(0,1,k)**2,len(G)));return o
+    def guantes(s,mat,puño,r=.125):
+        for q,k in(('L',1),('R',-1)):
+            K=A_([k,1,1]);c=s.m+s.dm*.105;P=[E_(tuple((c+[0,-.01,.012])*K),(r*.98,r,r*1.08),.02),E_(tuple((c+A_([-.045,.030,r*.80]))*K),(r*.40,r*.52,r*.40),.03)];s.masa('guante'+q,'arm_'+q,P,mat,420,.009);s.aro2('puñog'+q,puño,s.m-s.dm*.025,s.dm,.094,.045,'arm_'+q,k)
+    def orbe(s,q,mat,met,col,L=(.36,.44),d=(.12,.88,.38),r=.060):
+        p,d=s.palo(q,mat,L,.020,d,'baston');W=s.rig('arm_'+q);g=[pon(torneado([(.020,-.03),(.036,.0),(.040,.03),(.030,.05)],16),p,d)]+[pon(tubo([(.030*np.sin(a),.03,.030*np.cos(a)),(r*1.35*np.sin(a),.05+r*.6,r*1.35*np.cos(a)),(r*1.10*np.sin(a),.05+r*1.75,r*1.10*np.cos(a))],[.014,.013,.004],6,arr=(np.cos(a),0,-np.sin(a))),p,d) for a in np.arange(3)*2*pi/3];s.pieza('garrab'+q,une(*g),met,W,260);s.luz(bola(p+d*(.055+r*.8),[r]*3,14,10),'arm_'+q,col,.8)
+    def porra(s,q,d=(.12,.60,.75),L=.44,pu=True):
+        c,k=s.mano_(q);d=A_(d,float)*[k,1,1];d/=np.linalg.norm(d);W=s.rig('arm_'+q);t=np.linspace(0,1,12);s.pieza('porra',tubo([c+d*(-.13+(L+.13)*x) for x in t],np.interp(t,[0,.05,.35,.8,1],[.040,.030,.044,.085,.070])*(1+.04*np.sin(t*17)),14,arr=(1,0,0)),MAD(s),W,260)
+        if pu:x=np.cross(d,[1.,0,0]);x/=np.linalg.norm(x);s.pieza('clavos',une(*[tubo([(p:=c+d*z*L)+(e:=A_([1.,0,0])*np.cos(a)+x*np.sin(a))*.060,p+e*.135],[.018,.001],7,arr=tuple(d)) for z in(.62,.86) for a in np.arange(5)*1.257+z*7]),ACE(s),W,150)
+    def peto(s,mat,y0=.22,y1=.60,yt=.88,met=None):
+        """Mono de tirantes."""
+        s.pantalon(mat,y0,y1);s.concha('peto',mat,s.Lt_(),lambda V:np.minimum(np.minimum(yt-V[:,1],V[:,1]-y1+.05),np.minimum(.125-np.abs(V[:,0]),V[:,2])),.020,.012,240)
+        for k in(1,-1):
+            P=[(k*.100,yt-.05),(k*.125,yt+.04),(k*.130,.985)];Q=[A_([x,y,s.zf(x,y,s.bt)+.026]) for x,y in P]+[A_([k*.125,1.035,.0]),A_([k*.10,.95,-.145]),A_([k*.05,.75,-.205]),A_([k*.03,.60,-.235])];s.pieza('tirante%d'%k,tubo(corta(Q,18),.022,7,arr=(1,0,0),plano=.6),mat,s.rig('body'),150)
+            if met:s.pieza('boton%d'%k,bola(Q[0]+[0,0,.016],(.026,.026,.014),10,7),met,s.rig('body'),50)
 def torneado(L,n=36):
     """Pieza de revolución alrededor de Y: L de (radio, y)."""
     g=anillos([[(r*np.sin(a),y,r*np.cos(a)) for a in np.linspace(0,2*pi,n,endpoint=False)] for r,y in L]);k=n*(len(L)//2);c=np.cross(g[0][k+n]-g[0][k],g[0][k+1]-g[0][k]);return g if c[2]>0 or abs(c[2])<1e-9 and c[1]>0 else gira(g)

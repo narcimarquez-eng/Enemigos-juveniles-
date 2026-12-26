@@ -40,9 +40,12 @@ class Juve(Fiera):
             for x,y,z,w in zip(i,j,t,better):
                 if z<ka[x]:ka[x]=z;M[x]=V[y]+(V[x]-V[y])*z
         ok=~((v[F]<0)&(ka[F]>8)).any(1);F=F[ok];n=np.cross(M[F[:,1]]-M[F[:,0]],M[F[:,2]]-M[F[:,0]]);F=F[np.linalg.norm(n,axis=1)>1e-9]
-        bo=np.clip(1-np.maximum(v,0)/.022,0,1);o=s.pieza(nom,(M,F.tolist(),_caja(M,F)),mat,s.rig(h) if h else s.pesa_ropa,tris,esc);bordea(o,(bo>.01)*1.);s.pinta(o,M,**fp)
+        bo=np.clip(1-np.maximum(v,0)/.022,0,1);o=s.pieza(nom,(M,F.tolist(),_caja(M,F)),mat,s.rig(h) if h else (s.pesa_manga if any(p is q for p in L for w,q in s.q if w=='arm_') else s.pesa_ropa),tris,esc);bordea(o,(bo>.01)*1.);s.pinta(o,M,**fp)
         if gros:modif(o,'SOLIDIFY',thickness=gros,offset=1);aplica(o)
         return o
+    def pesa_manga(s,X):
+        """La ropa con mangas toma el peso de la piel que cubre, para que esta no asome al doblar."""
+        v,q=_malla(s.Lb,.014);t=BVHTree.FromPolygons([Vector(x) for x in v],q.tolist());return s.pesa(A_([t.find_nearest(Vector(x))[0] for x in X]))
     def pesa_ropa(s,X):
         """Por debajo del pecho la ropa no sigue a las manos aunque las roce."""
         t=np.clip((X[:,1]-.56)/.14,0,1)[:,None];return s.pesa(X,.03)*t+s.pesa(X,.03,('arm_',))*(1-t)
