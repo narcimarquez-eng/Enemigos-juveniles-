@@ -192,19 +192,19 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `mariquin` | Mariquín, Mariquita Tozuda | Común | physical | bounce | aggressive | 0.88 | Pisable (1). **Lluvia de Lunares**: Sacude el caparazón y los lunares salen volando. | 3.36 | 1257 |
 | `bellotin` | Bellotín, Bellota Traviesa | Común | physical | bounce | aggressive | 1.08 | Pisable (1). **Otoño Repentino**: Salta y caen todas las bellotas del roble. | 2.8 | 1697 |
 | `nuecin` | Nuecín, Nuez Dura | Élite | physical | heavy | defensive | 1.11 | Pisable (2). **Cascanueces**: Se golpea contra el suelo y lo parte en trozos. | 2.38 | 1822 |
-| `donutin` | Donutín, Rosquilla Glaseada | Común | physical | bounce | tactical | 0.69 | Pisable (1). **Glaseado Total**: Gira y lo deja todo pringado de azúcar. | 2.88 | 418 |
+| `donutin` | Donutín, Rosquilla Glaseada | Común | physical | bounce | tactical | 0.9 | Pisable (1). **Glaseado Total**: Gira y lo deja todo pringado de azúcar. | 2.88 | 1309 |
 | `hamburguin` | Hamburguín, Doble con Queso | Élite | fire | heavy | aggressive | 1.07 | Pisable (2). **Menú Gigante**: Cae del cielo con todos los ingredientes. | 3.61 | 1788 |
-| `quesin` | Quesín, Queso Disfrazado | Común | shadow | bounce | ambush | 0.98 | Pisable (1). **Fondue**: Se derrite un rato y el suelo burbujea. | 3.06 | 413 |
-| `tamborin` | Tamborín, Tambor de Feria | Común | lightning | bounce | tactical | 0.84 | Pisable (3). **Solo de Tambor**: Un redoble que se nota en los pies. | 3.74 | 418 |
-| `cojinin` | Cojinín, Cojín Dormilón | Común | physical | bounce | defensive | 1.07 | Pisable (3). **Guerra de Almohadas**: Se sacude y todo se llena de plumas. | 2.98 | 396 |
-| `muellin` | Muellín, Caja de Sorpresas | Élite | lightning | bounce | ambush | 1.01 | Pisable (3). **¡Sorpresa!**: Se encoge del todo y sale disparado. | 3.23 | 411 |
-| `cajin` | Cajín, Caja Mordedora | Común | physical | heavy | ambush | 0.92 | Pisable (1). **Carga Mal Estibada**: Vuelca el almacén entero encima. | 3.78 | 427 |
-| `barrilin` | Barrilín, Barril Corsario | Élite | fire | heavy | aggressive | 1.02 | Pisable (2). **Rueda, Barril, Rueda**: Se tumba y pasa por encima de todo. | 4.94 | 410 |
-| `teterin` | Teterín, Tetera Estirada | Común | fire | bounce | ranged | 1.08 | Pisable (1). **La Hora del Té**: Hierve, silba y suelta el vapor. | 3.91 | 408 |
-| `macaronin` | Macaronín, Macarrón Coqueto | Común | physical | bounce | ranged | 0.84 | Pisable (1). **Caja Surtida**: Lanza una docena de todos los colores. | 3.3 | 407 |
-| `flanin` | Flanín, Flan Tembloroso | Común | physical | bounce | defensive | 0.96 | Pisable (2). **Terremoto de Flan**: Tiembla tanto que contagia al suelo. | 3.15 | 407 |
-| `escarabin` | Escarabín, Escarabajo Faraón | Minijefe | fire | heavy | defensive | 1.03 | Pisable (3). **Rueda del Sol**: Empuja un sol ardiente por encima de la arena. | 5.67 | 416 |
-| `cochinin` | Cochinín, Bichobola | Común | physical | heavy | defensive | 0.73 | Pisable (1). **Partida de Bolos**: Se hace bola y rueda sin mirar. | 4.42 | 409 |
+| `quesin` | Quesín, Queso Disfrazado | Común | shadow | bounce | ambush | 1.12 | Pisable (1). **Fondue**: Se derrite un rato y el suelo burbujea. | 3.06 | 1390 |
+| `tamborin` | Tamborín, Tambor de Feria | Común | lightning | bounce | tactical | 1.26 | Pisable (3). **Solo de Tambor**: Un redoble que se nota en los pies. | 3.74 | 1493 |
+| `cojinin` | Cojinín, Cojín Dormilón | Común | physical | bounce | defensive | 1.23 | Pisable (3). **Guerra de Almohadas**: Se sacude y todo se llena de plumas. | 2.98 | 1766 |
+| `muellin` | Muellín, Caja de Sorpresas | Élite | lightning | bounce | ambush | 1.48 | Pisable (3). **¡Sorpresa!**: Se encoge del todo y sale disparado. | 3.23 | 1574 |
+| `cajin` | Cajín, Caja Mordedora | Común | physical | heavy | ambush | 1.18 | Pisable (1). **Carga Mal Estibada**: Vuelca el almacén entero encima. | 3.78 | 1592 |
+| `barrilin` | Barrilín, Barril Corsario | Élite | fire | heavy | aggressive | 1.18 | Pisable (2). **Rueda, Barril, Rueda**: Se tumba y pasa por encima de todo. | 4.94 | 1772 |
+| `teterin` | Teterín, Tetera Estirada | Común | fire | bounce | ranged | 1.22 | Pisable (1). **La Hora del Té**: Hierve, silba y suelta el vapor. | 3.91 | 1191 |
+| `macaronin` | Macaronín, Macarrón Coqueto | Común | physical | bounce | ranged | 0.87 | Pisable (1). **Caja Surtida**: Lanza una docena de todos los colores. | 3.3 | 1393 |
+| `flanin` | Flanín, Flan Tembloroso | Común | physical | bounce | defensive | 1.23 | Pisable (2). **Terremoto de Flan**: Tiembla tanto que contagia al suelo. | 3.15 | 1416 |
+| `escarabin` | Escarabín, Escarabajo Faraón | Minijefe | fire | heavy | defensive | 1.22 | Pisable (3). **Rueda del Sol**: Empuja un sol ardiente por encima de la arena. | 5.67 | 1331 |
+| `cochinin` | Cochinín, Bichobola | Común | physical | heavy | defensive | 0.73 | Pisable (1). **Partida de Bolos**: Se hace bola y rueda sin mirar. | 4.42 | 1310 |
 | `orugin` | Orugín, Oruga Tragona | Común | physical | crawl | aggressive | 0.84 | Pisable (2). **Merienda de Hojas**: Se come el jardín y lo que sobra lo escupe. | 2.98 | 387 |
 | `almejin` | Almejín, Almeja Tímida | Élite | ice | bounce | defensive | 0.88 | Pisable (2). **Marea Baja**: Abre la concha y se escapa el mar. | 4.08 | 392 |
 | `zumbon` | Zumbón, Abejorro Gruñón | Común | lightning | hover | aggressive | 1.12 | Pisable (1). **Vuelo Rasante**: Da mil vueltas y suelta polen eléctrico. | 3.15 | 421 |
