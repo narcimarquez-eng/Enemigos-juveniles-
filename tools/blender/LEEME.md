@@ -1,4 +1,4 @@
-# Realistas hechos con Blender
+# Realistas y juveniles hechos con Blender
 
 Genera los 100 realistas del kit: 18 humanos, 47 monstruos y 35 criaturas que no andan como una persona (`"blender": true` en `kit-web/catalogo.json`): cuerpo, rostro, ropa cosida y simulada como tela, armaduras, pelo y armas. No hace falta para usar los modelos: solo para cambiarlos o añadir más.
 
@@ -18,6 +18,8 @@ Genera los 100 realistas del kit: 18 humanos, 47 monstruos y 35 criaturas que no
 | `humano.py`, `cuerpos.py`, `pack.py` | Cuerpo humano, rasgos de la cara, proporciones de monstruo y pose |
 | `sastre.py`, `vestidor.py`, `pelos.py` | Simulación de tela, materiales, horneado de texturas y pelo |
 | `glb.py`, `salida.py`, `boca.py` | Escriben el GLB con el esqueleto y las animaciones del modelo original |
+| `juvenil.py`, `chicos.py`, `fauna.py` a `fauna8.py` | Los 100 juveniles: motor de juguete y una función por personaje (`v/bin/python fauna8.py regalin`) |
+| `cola.py`, `huesos.py` | Para los juveniles, después de generar: levanta la cola en la muerte y corrige la altura de los pies (`python3 huesos.py --arregla n_regalin.glb n_regalin_2.glb`) |
 | `muerte.py` | Sube la animación de muerte de las criaturas lo que su cuerpo se hundiría en el suelo |
 | `integra.cjs`, `integra.py` | Miden el resultado con el cargador del kit, sacan las fotos y actualizan el catálogo |
 

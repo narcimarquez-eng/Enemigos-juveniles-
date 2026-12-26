@@ -205,20 +205,20 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `flanin` | Flanín, Flan Tembloroso | Común | physical | bounce | defensive | 1.23 | Pisable (2). **Terremoto de Flan**: Tiembla tanto que contagia al suelo. | 3.15 | 1416 |
 | `escarabin` | Escarabín, Escarabajo Faraón | Minijefe | fire | heavy | defensive | 1.22 | Pisable (3). **Rueda del Sol**: Empuja un sol ardiente por encima de la arena. | 5.67 | 1331 |
 | `cochinin` | Cochinín, Bichobola | Común | physical | heavy | defensive | 0.73 | Pisable (1). **Partida de Bolos**: Se hace bola y rueda sin mirar. | 4.42 | 1310 |
-| `orugin` | Orugín, Oruga Tragona | Común | physical | crawl | aggressive | 0.84 | Pisable (2). **Merienda de Hojas**: Se come el jardín y lo que sobra lo escupe. | 2.98 | 387 |
-| `almejin` | Almejín, Almeja Tímida | Élite | ice | bounce | defensive | 0.88 | Pisable (2). **Marea Baja**: Abre la concha y se escapa el mar. | 4.08 | 392 |
-| `zumbon` | Zumbón, Abejorro Gruñón | Común | lightning | hover | aggressive | 1.12 | Pisable (1). **Vuelo Rasante**: Da mil vueltas y suelta polen eléctrico. | 3.15 | 421 |
-| `globin` | Globín, Globo Asustadizo | Común | physical | hover | ranged | 1.22 | Pisable (1). **Aire a Presión**: Se desinfla dando tumbos por todas partes. | 3.74 | 399 |
-| `platillin` | Platillín, Platillo Volante | Élite | lightning | hover | ranged | 0.95 | Pisable (2). **Abducción**: Baja un haz de luz y se lleva las vacas. | 4.68 | 389 |
-| `sushin` | Sushín, Nigiri Sereno | Común | ice | bounce | tactical | 0.78 | Pisable (1). **Barra Libre**: Un bol de wasabi para toda la mesa. | 2.8 | 407 |
-| `latoncin` | Latoncín, Lata Agitada | Élite | ice | bounce | ranged | 1.21 | Pisable (2). **Agítese Antes de Abrir**: Se sacude, tira de la anilla y fuuush. | 3.51 | 406 |
-| `armadin` | Armadín, Armadillo Bolita | Élite | physical | heavy | defensive | 0.95 | Pisable (2). **Bola Rápida**: Se enrosca y bota contra las paredes. | 5.13 | 414 |
-| `patatin` | Patatín, Patata Perezosa | Común | physical | heavy | defensive | 0.97 | Pisable (2). **Patatas Bravas**: Se enfada, y pica más de lo que parece. | 3.06 | 403 |
-| `tomatin` | Tomatín, Tomate Furioso | Común | fire | bounce | aggressive | 0.89 | Pisable (1). **Tomatina**: Revienta de rabia y salpica a todos. | 3.52 | 411 |
-| `babosin` | Babosín, Babosa Resbalona | Común | shadow | crawl | tactical | 0.81 | Pisable (1). **Pista de Patinaje**: Deja el suelo tan baboso que nadie se tiene. | 4.25 | 377 |
-| `huchin` | Huchín, Hucha Avariciosa | Élite | physical | bounce | defensive | 1.05 | Pisable (3). **Lluvia de Monedas**: Sacude el lomo y cae el ahorro de un año. | 3.61 | 423 |
-| `dadin` | Dadín, Dado Tramposo | Élite | lightning | bounce | tactical | 0.9 | Pisable (2). **Seis Seguidos**: Rueda por el aire y siempre sale seis. | 4.14 | 409 |
-| `regalin` | Regalín, Regalo Envenenado | Minijefe | shadow | bounce | ambush | 1.21 | Pisable (3). **Fiesta Sorpresa**: Abre la tapa y sale todo lo que no pediste. | 4.2 | 408 |
+| `orugin` | Orugín, Oruga Tragona | Común | physical | crawl | aggressive | 1 | Pisable (2). **Merienda de Hojas**: Se come el jardín y lo que sobra lo escupe. | 2.98 | 1191 |
+| `almejin` | Almejín, Almeja Tímida | Élite | ice | bounce | defensive | 1.07 | Pisable (2). **Marea Baja**: Abre la concha y se escapa el mar. | 4.08 | 1392 |
+| `zumbon` | Zumbón, Abejorro Gruñón | Común | lightning | hover | aggressive | 1.47 | Pisable (1). **Vuelo Rasante**: Da mil vueltas y suelta polen eléctrico. | 3.15 | 1631 |
+| `globin` | Globín, Globo Asustadizo | Común | physical | hover | ranged | 1.58 | Pisable (1). **Aire a Presión**: Se desinfla dando tumbos por todas partes. | 3.74 | 999 |
+| `platillin` | Platillín, Platillo Volante | Élite | lightning | hover | ranged | 1.38 | Pisable (2). **Abducción**: Baja un haz de luz y se lleva las vacas. | 4.68 | 1406 |
+| `sushin` | Sushín, Nigiri Sereno | Común | ice | bounce | tactical | 0.9 | Pisable (1). **Barra Libre**: Un bol de wasabi para toda la mesa. | 2.8 | 1502 |
+| `latoncin` | Latoncín, Lata Agitada | Élite | ice | bounce | ranged | 1.51 | Pisable (2). **Agítese Antes de Abrir**: Se sacude, tira de la anilla y fuuush. | 3.51 | 1245 |
+| `armadin` | Armadín, Armadillo Bolita | Élite | physical | heavy | defensive | 0.96 | Pisable (2). **Bola Rápida**: Se enrosca y bota contra las paredes. | 5.13 | 1396 |
+| `patatin` | Patatín, Patata Perezosa | Común | physical | heavy | defensive | 1.22 | Pisable (2). **Patatas Bravas**: Se enfada, y pica más de lo que parece. | 3.06 | 1558 |
+| `tomatin` | Tomatín, Tomate Furioso | Común | fire | bounce | aggressive | 1.06 | Pisable (1). **Tomatina**: Revienta de rabia y salpica a todos. | 3.52 | 1259 |
+| `babosin` | Babosín, Babosa Resbalona | Común | shadow | crawl | tactical | 0.97 | Pisable (1). **Pista de Patinaje**: Deja el suelo tan baboso que nadie se tiene. | 4.25 | 1036 |
+| `huchin` | Huchín, Hucha Avariciosa | Élite | physical | bounce | defensive | 1.16 | Pisable (3). **Lluvia de Monedas**: Sacude el lomo y cae el ahorro de un año. | 3.61 | 1021 |
+| `dadin` | Dadín, Dado Tramposo | Élite | lightning | bounce | tactical | 1.25 | Pisable (2). **Seis Seguidos**: Rueda por el aire y siempre sale seis. | 4.14 | 1228 |
+| `regalin` | Regalín, Regalo Envenenado | Minijefe | shadow | bounce | ambush | 1.29 | Pisable (3). **Fiesta Sorpresa**: Abre la tapa y sale todo lo que no pediste. | 4.2 | 1337 |
 
 ## Demonios
 
