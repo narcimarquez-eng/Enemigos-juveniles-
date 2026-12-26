@@ -123,19 +123,19 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `musgo` | Musgo, Gruñón del Bosque | Minijefe | physical | heavy | defensive | 2.85 | **Bosque Furioso**: Aporrea el suelo y brotan raíces en abanico. | 5 | 2224 |
 | `chispin` | Chispín, Ardilla Relámpago | Élite | lightning | athletic | aggressive | 2.23 | **Tormenta de Bellotas**: Carga la cola y descarga rayos a su alrededor. | 3.36 | 1886 |
 | `tundrin` | Tundrín, Mamut de Nieve | Minijefe | ice | heavy | defensive | 2.22 | **Ventisca de Trompa**: Barrita y sopla una ventisca que levanta hielo. | 5.16 | 1982 |
-| `pufo` | Pufo, Pez Globo Gruñón | Común | ice | hover | tactical | 2.18 | **Súper Burbujón**: Se hincha dentro de una burbuja y estalla en agua. | 3.36 | 425 |
+| `pufo` | Pufo, Pez Globo Gruñón | Común | ice | hover | tactical | 1.99 | **Súper Burbujón**: Se hincha dentro de una burbuja y estalla en agua. | 3.36 | 1519 |
 | `noctul` | Noctul, Murciélago Travieso | Élite | shadow | hover | ambush | 1.79 | **Grito de Medianoche**: Un chillido en ondas que marea a quien lo oye. | 4.84 | 1562 |
-| `petrin` | Petrín, Gólem de Cristal | Minijefe | physical | heavy | defensive | 2.26 | **Jardín de Cristal**: Golpea la tierra y crece un anillo de gemas. | 4.32 | 439 |
-| `gelino_i` | Gelino I, Rey Slime | Minijefe | shadow | bounce | aggressive | 1.93 | **Decreto Real**: Bota y aplasta: el charco del rey lo pega todo. | 4.08 | 412 |
+| `petrin` | Petrín, Gólem de Cristal | Minijefe | physical | heavy | defensive | 2.37 | **Jardín de Cristal**: Golpea la tierra y crece un anillo de gemas. | 4.32 | 1931 |
+| `gelino_i` | Gelino I, Rey Slime | Minijefe | shadow | bounce | aggressive | 1.66 | **Decreto Real**: Bota y aplasta: el charco del rey lo pega todo. | 4.08 | 1381 |
 | `tortugo` | Tortugo, Campeón del Ring | Élite | physical | bounce | aggressive | 1.87 | **Trompo de Acero**: Gira sobre el caparazón con los guantes por delante. | 3.3 | 1677 |
 | `kuro` | Kuro, Tigre Ninja | Élite | fire | athletic | ambush | 2.03 | **Mil Garras Carmesí**: Desaparece en humo y cruza el patio a zarpazos. | 4.97 | 2037 |
 | `capitan_tenazas` | Capitán Tenazas, Cangrejo Pirata | Minijefe | physical | crawl | tactical | 1.47 | **¡Al Abordaje!**: Una ola gigante arrastra perlas y doblones. | 5.4 | 1426 |
 | `calabrujo` | Calabrujo, Hechicera Calabaza | Jefe | fire | hover | ranged | 2.51 | **Noche de Calabazas**: Invoca una lluvia de fuegos fatuos sobre el patio. | 5.52 | 1770 |
 | `bandu` | Bandú, Panda Luchador | Élite | physical | athletic | aggressive | 2.13 | **Danza del Bambú**: Gira con la caña y brota un cañaveral a su alrededor. | 4.14 | 1784 |
 | `pingo` | Pingo, Pingüino Caballero | Élite | ice | athletic | defensive | 2.15 | **Tobogán de Hielo**: Se lanza de barriga y deja una pista de cristales. | 5.67 | 1641 |
-| `octavio` | Octavio, Pulpo Chef | Minijefe | fire | bounce | tactical | 2.29 | **Flambeado Maestro**: Prende la sartén y sirve un incendio al punto. | 5.64 | 404 |
+| `octavio` | Octavio, Pulpo Chef | Minijefe | fire | bounce | tactical | 2.13 | **Flambeado Maestro**: Prende la sartén y sirve un incendio al punto. | 5.64 | 1618 |
 | `pancho` | Pancho, Cactus Mariachi | Élite | physical | bounce | ranged | 2.25 | **Serenata Espinosa**: Agita las maracas y dispara notas y púas. | 5.29 | 1874 |
-| `champi` | Champi, Seta Encantada | Común | shadow | bounce | ranged | 1.78 | **Corro de Hadas**: Un anillo de setas suelta esporas que marean. | 2.6 | 426 |
+| `champi` | Champi, Seta Encantada | Común | shadow | bounce | ranged | 1.91 | **Corro de Hadas**: Un anillo de setas suelta esporas que marean. | 2.6 | 1778 |
 | `zumbi` | Zumbi, Abeja Reina | Élite | lightning | hover | aggressive | 1.88 | **Enjambre Real**: Llama a su enjambre y pica desde todos lados. | 4.4 | 1699 |
 | `croak` | Croak, Rana Maga | Minijefe | shadow | bounce | ranged | 2.17 | **Charca Hechizada**: Salta y convierte el suelo en un pantano mágico. | 3.33 | 1600 |
 | `zorrin` | Zorrín, Zorro Ladrón | Élite | physical | athletic | ambush | 2.11 | **Golpe y Fuga**: Cruza como un rayo y las monedas vuelan. | 5.67 | 2263 |
@@ -150,22 +150,22 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `bolita` | Bolita, Hámster Escudero | Común | physical | bounce | tactical | 1.35 | **Rueda Girasol**: Rueda como una bola y dispara pipas. | 4.4 | 1635 |
 | `pinchin` | Pinchín, Erizo Punk | Élite | lightning | athletic | ambush | 2.17 | **Solo de Púas**: Se hace bola y las púas salen disparadas. | 5.04 | 2081 |
 | `tornilin` | Tornilín, Robot Manitas | Élite | lightning | athletic | ranged | 2.21 | **Sobrecarga**: Abre el pecho y suelta un cañón de energía. | 6.82 | 1298 |
-| `buuno` | Buuno, Fantasma Elegante | Común | shadow | hover | ambush | 1.95 | **¡BUUU!**: Desaparece en un remolino y asusta por sorpresa. | 4.41 | 401 |
-| `nevadin` | Nevadín, Muñeco de Nieve | Élite | ice | bounce | ranged | 2.31 | **Nevada de Bolazos**: El cielo se llena de bolas de nieve. | 3.68 | 420 |
+| `buuno` | Buuno, Fantasma Elegante | Común | shadow | hover | ambush | 1.86 | **¡BUUU!**: Desaparece en un remolino y asusta por sorpresa. | 4.41 | 1279 |
+| `nevadin` | Nevadín, Muñeco de Nieve | Élite | ice | bounce | ranged | 2.27 | **Nevada de Bolazos**: El cielo se llena de bolas de nieve. | 3.68 | 1722 |
 | `vendi` | Vendi, Momia Faraona | Élite | shadow | heavy | tactical | 2.08 | **Tormenta de Vendas**: Se desenrolla en un remolino de arena. | 4.18 | 1927 |
 | `colmillin` | Colmillín, Vampirito Conde | Minijefe | shadow | athletic | ambush | 1.93 | **Capa de Murciélagos**: Abre la capa y sale una bandada entera. | 4.83 | 1919 |
 | `huesin` | Huesín, Esqueleto Pirata | Común | physical | athletic | aggressive | 1.96 | **Fiesta de Huesos**: Los huesos brotan y bailan a su son. | 3.78 | 1836 |
-| `zorp` | Zorp, Alien del Platillo | Minijefe | lightning | hover | ranged | 2.22 | **Abducción**: Un cono de luz levanta todo lo que pilla. | 4.37 | 399 |
+| `zorp` | Zorp, Alien del Platillo | Minijefe | lightning | hover | ranged | 2.41 | **Abducción**: Un cono de luz levanta todo lo que pilla. | 4.37 | 1903 |
 | `ojon` | Ojón, Cíclope Peludo | Jefe | physical | heavy | aggressive | 2.07 | **Superojo**: Abre el ojo del todo y lanza un rayo enorme. | 8.64 | 1902 |
 | `rexito` | Rexito, Tiranosaurio Bebé | Minijefe | fire | heavy | aggressive | 2.45 | **Pisotón Jurásico**: Un pisotón y despierta un volcán en miniatura. | 3.6 | 1608 |
 | `tricornio` | Tricornio, Triceratops | Jefe | physical | heavy | defensive | 2.19 | **Estampida**: Baja los cuernos y arrasa en línea recta. | 7.28 | 1529 |
-| `foquin` | Foquín, Foca Malabarista | Común | ice | bounce | ranged | 2.02 | **Gran Circo Polar**: Hace llover pelotas de colores. | 3.99 | 418 |
-| `caracolo` | Caracolo, Caracol Lancero | Élite | physical | heavy | defensive | 1.95 | **Espiral Infinita**: Se mete en la concha y gira como una peonza. | 4.37 | 427 |
+| `foquin` | Foquín, Foca Malabarista | Común | ice | bounce | ranged | 1.86 | **Gran Circo Polar**: Hace llover pelotas de colores. | 3.99 | 1324 |
+| `caracolo` | Caracolo, Caracol Lancero | Élite | physical | heavy | defensive | 1.93 | **Espiral Infinita**: Se mete en la concha y gira como una peonza. | 4.37 | 1487 |
 | `cornelio` | Cornelio, Escarabajo Rinoceronte | Minijefe | fire | heavy | aggressive | 2.75 | **Aterrizaje Forzoso**: Vuela, cierra las alas y cae a plomo. | 4.83 | 1379 |
 | `bananin` | Bananín, Mono Bromista | Común | physical | athletic | ambush | 1.82 | **Bananas para Todos**: Lanza el cesto al aire y llueve fruta. | 3.6 | 1761 |
 | `ululo` | Ululo, Búho Archimago | Minijefe | shadow | athletic | ranged | 2.39 | **Lección Magistral**: Lee el libro y bajan estrellas del techo. | 4.6 | 1761 |
-| `cupi` | Cupi, Cupcake Glotón | Común | physical | bounce | tactical | 1.96 | **Lluvia de Azúcar**: Estalla en crema y confeti de colores. | 2.8 | 411 |
-| `nimbo` | Nimbo, Nube Gruñona | Élite | lightning | hover | ranged | 2.08 | **Berrinche Eléctrico**: Se enfada y descarga la tormenta entera. | 4.4 | 456 |
+| `cupi` | Cupi, Cupcake Glotón | Común | physical | bounce | tactical | 1.85 | **Lluvia de Azúcar**: Estalla en crema y confeti de colores. | 2.8 | 1745 |
+| `nimbo` | Nimbo, Nube Gruñona | Élite | lightning | hover | ranged | 1.96 | **Berrinche Eléctrico**: Se enfada y descarga la tormenta entera. | 4.4 | 1416 |
 | `mordisca` | Mordisca, Planta Carnívora | Minijefe | physical | bounce | aggressive | 2.09 | **Jardín Hambriento**: Las raíces atrapan y la boca hace el resto. | 5.28 | 455 |
 | `mapachin` | Mapachín, Mapache Chatarrero | Élite | physical | athletic | tactical | 1.97 | **Avalancha de Trastos**: Vuelca la mochila y cae media chatarrería. | 4.62 | 1760 |
 | `medusina` | Medusina, Medusa Princesa | Jefe | ice | hover | ranged | 2.25 | **Vals de las Mareas**: Baila y el mar entero baila con ella. | 5.04 | 432 |
