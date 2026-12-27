@@ -33,14 +33,20 @@ loader.register((parser) => {
   return { name: 'texturas-como-imagen' };
 });
 
-/** Lee catalogo.json. `enemies` y `heroes` son las fichas; `load(id)` descarga un personaje listo para usar. */
-export async function loadCatalog(url = new URL('catalogo.json', import.meta.url).href) {
+/**
+ * Lee catalogo.json. `enemies` y `heroes` son las fichas; `load(id)` descarga un personaje listo para usar.
+ * Algunos personajes viven en otro repositorio (campo `repositorio`): se descargan de su web, sin hacer nada.
+ * Si has copiado los GLB a tu juego, pasa `{ local: true }` y los buscará todos en `glb/`, junto al catálogo.
+ */
+export async function loadCatalog(url = new URL('catalogo.json', import.meta.url).href, { local = false } = {}) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`No se pudo leer ${url} (${res.status})`);
-  const { enemigos, protagonistas = [] } = await res.json(), todos = [...enemigos, ...protagonistas], base = new URL('.', new URL(url, location.href)).href, cache = new Map();
+  const { enemigos, protagonistas = [], repositorios = {} } = await res.json(), todos = [...enemigos, ...protagonistas], base = new URL('.', new URL(url, location.href)).href, cache = new Map();
   return {
     enemies: enemigos,
     heroes: protagonistas,
+    /** Dónde vive cada personaje: `repositories[ficha.repositorio]` da su GitHub y su web. */
+    repositories: repositorios,
     get: (id) => todos.find((x) => x.id === id),
     /** `version: 'clasico'` carga el diseño anterior de los que lo conservan (campo `clasico` de la ficha). */
     load(id, { version = null, ...options } = {}) {
@@ -53,7 +59,8 @@ export async function loadCatalog(url = new URL('catalogo.json', import.meta.url
           const { origen, ...rest } = info[version];
           info = { ...info, ...rest, habilidad: { ...info.habilidad, origen } };
         }
-        const job = loadEnemy(`${base}glb/${file}`, { skill: info.habilidad, info, ...options });
+        const path = local ? `${base}glb/${file}` : new URL(info.archivos.medio, base).href.replace('_LOD1.glb', '');
+        const job = loadEnemy(path, { skill: info.habilidad, info, ...options });
         cache.set(file, job);
         job.catch(() => cache.delete(file)); // permite reintentar si falló la red
       }

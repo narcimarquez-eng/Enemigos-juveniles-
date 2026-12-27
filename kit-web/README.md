@@ -2,6 +2,8 @@
 
 300 enemigos para juegos con Three.js: 100 realistas, 100 juveniles (30 de ellos pisables, para plataformas) y 100 demonios, con animaciones, dos niveles de detalle y habilidades con partículas. Además, 35 protagonistas para el jugador, con 19 animaciones cada uno.
 
+> Los demonios están en el repositorio [`enemigos-demonios`](https://github.com/narcimarquez-eng/enemigos-demonios); el resto, en esta carpeta. `catalogo.json`, `CATALOGO.md` y la galería incluyen a todos e indican dónde está cada uno.
+
 - **Elegir y usar:** [`AGENTS.md`](AGENTS.md) (sirve igual para personas y para una IA).
 - **Ver los 300:** [`CATALOGO.md`](CATALOGO.md) o la [galería 3D](https://narcimarquez-eng.github.io/Enemigos-juveniles-/kit-web/galeria.html).
 - **Probar:** `npx vite kit-web` desde la raíz del repositorio, o la [versión en línea](https://narcimarquez-eng.github.io/Enemigos-juveniles-/kit-web/).

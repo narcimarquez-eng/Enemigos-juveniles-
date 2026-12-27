@@ -1,5 +1,7 @@
 # Enemigos juveniles y kit de 300 enemigos para juegos web
 
+> **Los 100 demonios viven en otro repositorio:** [`enemigos-demonios`](https://github.com/narcimarquez-eng/enemigos-demonios). El catálogo y la galería de aquí siguen mostrando a todos y dicen dónde está cada uno.
+
 - **App:** https://narcimarquez-eng.github.io/Enemigos-juveniles-/
 - **Galería 3D (realistas, juveniles, demonios y protagonistas):** https://narcimarquez-eng.github.io/Enemigos-juveniles-/kit-web/galeria.html
 - **Prueba de rendimiento:** https://narcimarquez-eng.github.io/Enemigos-juveniles-/kit-web/

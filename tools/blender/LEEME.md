@@ -20,6 +20,7 @@ Genera los 100 realistas del kit: 18 humanos, 47 monstruos y 35 criaturas que no
 | `glb.py`, `salida.py`, `boca.py` | Escriben el GLB con el esqueleto y las animaciones del modelo original |
 | `juvenil.py`, `chicos.py`, `fauna.py` a `fauna8.py` | Los 100 juveniles: motor de juguete y una función por personaje (`v/bin/python fauna8.py regalin`) |
 | `heroes1.py`, `heroes2.py`, `heroes3.py`, `heroes4.py`, `heroes5.py` | Los 35 protagonistas, una función por personaje. `heroe.py` es su motor (cuerpo con codos y rodillas, cara dibujada, ropa con ribete) y `esqueleto.py` crea el esqueleto y las 19 animaciones. `golpes.py` tiene los ataques de cada arma (`ESTILO` dice cuál usa cada uno) y mueve los huesos sueltos `arma_L`, `arma_R`, `cuerda` y `tiro` |
+| `averno.py`, `legion.py`, `demonios.py` | Los 100 demonios, que viven en el repositorio `enemigos-demonios`: `averno.py` es el motor (el animal real con pelaje, plumas, calaveras, cuernos, llamas y grietas de luz) y `legion.py` dice qué lleva cada uno. Parten del volcado de `tools/demonios/vuelca.mjs` y se pasan al kit con `integra_d.py` |
 | `golpe.py`, `datos_h.py`, `integra_h.py` | Para los protagonistas: ajusta el golpe de la habilidad a las partículas, escribe sus fichas y los pasa al kit |
 | `cola.py`, `huesos.py` | Para los juveniles, después de generar: levanta la cola en la muerte y corrige la altura de los pies (`python3 huesos.py --arregla n_regalin.glb n_regalin_2.glb`) |
 | `muerte.py` | Sube la animación de muerte de las criaturas lo que su cuerpo se hundiría en el suelo |

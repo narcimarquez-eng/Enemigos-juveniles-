@@ -1,5 +1,7 @@
 # Instrucciones para una IA: elegir enemigos y protagonista y ponerlos en un juego web
 
+> **Los 100 demonios están en otro repositorio:** [`enemigos-demonios`](https://github.com/narcimarquez-eng/enemigos-demonios) ([sus instrucciones](https://github.com/narcimarquez-eng/enemigos-demonios/blob/main/AGENTS.md)). Ve allí si el juego necesita bestias infernales, animales corrompidos, aves o reptiles demoníacos. `catalogo.json`, `CATALOGO.md` y la galería siguen listando a **todos** (300 enemigos y 35 protagonistas): el campo `repositorio` (columna «Dónde») dice en cuál vive cada uno.
+
 Esta carpeta tiene **300 enemigos 3D listos para Three.js** (100 realistas, 100 juveniles y 100 demonios salidos de animales), con esqueleto, animaciones y una habilidad especial con partículas. También trae **35 protagonistas** para que los maneje el jugador (sección 6). No hace falta generar ni modelar nada: elige, copia y usa.
 
 ## 1. Qué hay
@@ -62,6 +64,14 @@ e.dispose();
 Los modelos miran hacia **+Z**, con los pies en `y = 0` y medidas en metros. Mueve y gira `e.root`; no toques lo que hay dentro. Para que mire al jugador: `e.root.rotation.y = Math.atan2(dx, dz)`.
 
 Las escenas necesitan luz: al menos una `DirectionalLight` y un entorno (`RoomEnvironment` sirve). Sin entorno, las armaduras metálicas se ven negras.
+
+### Personajes de los dos repositorios en el mismo juego
+
+Con el `catalogo.json` de cualquiera de los dos, `catalog.load(id)` ya descarga cada personaje de donde esté, por internet. Para que el juego lleve sus propios archivos (recomendado al publicarlo), copia los GLB elegidos de ambos repositorios a una sola carpeta `glb/` y carga el catálogo así:
+
+```js
+const catalog = await loadCatalog(undefined, { local: true });   // busca todos en glb/, junto a catalogo.json
+```
 
 ### Animaciones
 
