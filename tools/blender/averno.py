@@ -138,7 +138,7 @@ class Bestia(Demonio):
             for k in(1,-1):G_+=[tubo([s.P(k*x,y,z),s.P(k*x*1.02,y-h,z+.02)],[r*U,.003],6) for x,y,z,h,r in((.17,-.26,1.28,.42+colm,.075),(.27,-.28,1.02,.16,.06),(.31,-.27,.82,.20,.07),(.34,-.25,.60,.16,.07))];J_+=[tubo([s.P(k*x,y,z),s.P(k*x*1.02,y+h,z+.02)],[r*U,.003],6) for x,y,z,h,r in((.15,-.54,1.14,.32,.065),(.24,-.53,.90,.14,.055),(.30,-.52,.66,.16,.06))]
             G_+=[tubo([s.P(x*.06,-.30,1.42),s.P(x*.06,-.42,1.44)],[.03*U,.004],5) for x in(-1,1)]
         elif tipo=='craneo_r':
-            for k in(1,-1):G_.append(tubo([s.P(k*.055,-.20,1.36),s.P(k*.06,-.46,1.48),s.P(k*.05,-.74-colm,1.36)],np.array([.075,.07,.02])*U,8,plano=.7,arr=(1,0,0)));J_.append(tubo([s.P(k*.05,-.50,1.0),s.P(k*.05,-.30,1.16),s.P(k*.045,-.16,1.18)],np.array([.06,.055,.015])*U,7))
+            for k in(1,-1):G_.append(tubo([s.P(k*.055,-.20,1.36),s.P(k*.06,-.36,1.45),s.P(k*.05,-.50,1.38) if s.nom=='castor' else s.P(k*.05,-.74-colm,1.36)],np.array([.075,.07,.02])*U,8,plano=.7,arr=(1,0,0)));J_.append(tubo([s.P(k*.05,-.50,1.0),s.P(k*.05,-.30,1.16),s.P(k*.045,-.16,1.18)],np.array([.06,.055,.015])*U,7))
         if G_:s.pieza('dsup',une(*G_),di,s.rig(HD),len(G_)*22)
         if J_:s.pieza('dinf',une(*J_),di,s.rig(MAND),len(J_)*22)
         if abre and s.qj:s.muerde(s.P(.0,-.12,-.05),**MORDE)
@@ -148,15 +148,22 @@ class Bestia(Demonio):
         ps=[(E_[0]*[0,1,1]+[abs(E_[0][0]),0,0],1.)]
         for e in range(1,n//2):p0=ps[0][0];ps.append((p0+np.array([-p0[0]*.13*e,hc*(.06+.17*e if e%2 else -.02-.13*e),hc*(.20-.17*e)]),.70-.04*e))
         for p,w in ps:
+            dos={}
             for k in(1,-1):
                 q,nn=s.toca(p*[k,1,1]+np.array([k*hc*1.5,hc*.04,hc*.10]),[-k,-.02,-.06])
                 if q is None or abs(q[0])<abs(p[0])*.35 or np.linalg.norm(q-p*[k,1,1])>hc*.3:h_=s.b.find_nearest(Vector(p*[k,1,1]));q,nn=np.array(h_[0]),np.array(h_[1]);nn=nn*(1 if nn@(q-s.a['head'])>0 else -1)
-                nn=nn*(1 if nn[0]*k>=-.05 else -1);R=r*w;c_=q-nn*R*.66
+                dos[k]=(q,nn*(1 if nn[0]*k>=-.05 else -1))
+            if np.abs(dos[1][1]-dos[-1][1]*[-1,1,1]).max()>.25:  # un lado mal medido: se copia el otro en espejo
+                k=1 if dos[1][1][2]>dos[-1][1][2] else -1;dos[-k]=tuple(v*[-1,1,1] for v in dos[k])
+            for k in(1,-1):
+                q,nn=dos[k];R=r*w;c_=q-nn*R*.66
+                hu=HD
+                if s.nom in('babosa','caracol') and w==1.:c0=np.array([k*.209,.49,1.025 if s.nom=='babosa' else .759])*s.H;hu=s.fijo(c0);nn=np.array([k*.30,.12,.94]);R=.046*s.H;c_=c0+[0,.008*s.H,.008*s.H];q=c_+nn*R  # en la punta de la antena, y se mueve con ella
                 if s.nom in PICOS and w==1.:c_=p*[k,1,1];q=c_+nn*R
-                s.luz(bola(c_,[R]*3,12,8),HD,luz,.95);gz=nn*.75+np.array([0,-.10,.70]);gz/=np.linalg.norm(gz);s.luz(bola(c_+gz*R*.80,[R*.20 if s.gato else R*.36,R*.70 if s.gato else R*.36,R*.32],8,6),HD,'#140406',.05)
+                s.luz(bola(c_,[R]*3,12,8),hu,luz,.95);gz=nn*.75+np.array([0,-.10,.70]);gz/=np.linalg.norm(gz);s.luz(bola(c_+gz*R*.80,[R*.20 if s.gato else R*.36,R*.70 if s.gato else R*.36,R*.32],8,6),hu,'#140406',.05)
                 f=np.array([0,0,1.])-nn*nn[2];f/=np.linalg.norm(f)+1e-9;u=np.cross(nn,f)*(1 if np.cross(nn,f)[1]>0 else -1)
                 for sg,g_,mt in((1,.62,ceja),(-1,.40,ceja)):
-                    P_=[c_+f*R*1.25*np.cos(t)*(1.12)+u*sg*R*(.92*np.sin(t)+(.12 if sg<0 else -.10))+u*sg*R*(-.42*np.cos(t) if sg>0 else 0)+nn*R*(.62+.30*np.sin(t)) for t in np.linspace(.0,pi,9)];s.pieza('parp%d'%len(s.pr),tubo(P_,np.interp(np.linspace(0,1,9),[0,.5,1],[.12,.30,.12])*R*(1.2 if sg>0 else .7),7),mt or s.mat_,s.rig(HD),90,1.3)
+                    P_=[c_+f*R*1.25*np.cos(t)*(1.12)+u*sg*R*(.92*np.sin(t)+(.12 if sg<0 else -.10))+u*sg*R*(-.42*np.cos(t) if sg>0 else 0)+nn*R*(.62+.30*np.sin(t)) for t in np.linspace(.0,pi,9)];s.pieza('parp%d'%len(s.pr),tubo(P_,np.interp(np.linspace(0,1,9),[0,.5,1],[.12,.30,.12])*R*(1.2 if sg>0 else .7),7),mt or s.mat_,s.rig(hu),90,1.3)
         if n%2:
             p=s.lomo(E_[0][2]*.8+s.a['head'][2]*.2)
             if p is not None:q,nn=s.toca(p+[0,hc,hc*.5],[0,-1,-.5]);q,nn=(p,np.array([0,1,.2])) if q is None else (q,nn);s.luz(bola(q,[r*1.25,r*.8,r*.8],12,8),HD,luz,1.);s.pieza('aro3',tubo([q+nn*r*.12+np.array([np.cos(t)*r*1.5,0,0])+np.cross(nn,[1,0,0])*np.sin(t)*r*1.05 for t in np.linspace(0,2*pi,14,endpoint=False)],r*.32,6,True),ceja or s.mat_,s.rig(HD),120)
@@ -382,7 +389,10 @@ class Bestia(Demonio):
         for p in P_:h=s.rg.uniform(.05,.11)*s.H;r=.016*s.H;G_.append(anillos([[p+np.array([np.cos(a)*q,y,np.sin(a)*q]) for a in np.linspace(0,2*pi,10,endpoint=False)] for y,q in((h,.001),(h,r*.8),(h*.9,r),(h*.3,r*1.15),(.01*s.H,r*1.7),(-.02*s.H,r*1.9))]));s.llama(p+[0,h,0],None,1,(.05*s.H,.07*s.H),.011*s.H,luz,.001,d=(0,1,0))
         s.pieza('velas',une(*G_),ce,lambda V:s.pesa(V),70*len(G_))
     def corona(s,or_,luz=None,g=1.):
-        O_=(s.sienes(1)+s.sienes(-1))/2;r=min(abs(s.sienes(1)[0])*1.35*g+.012*s.H,.16*s.H);c=O_+[0,.02*s.H,0];n=30;F_=[[c+np.array([np.sin(a)*r*(1+.1*t),t*(.05+.055*(.5+.5*np.cos(a*5)))*s.H*g*1.2,np.cos(a)*r*(1+.1*t)]) for a in np.linspace(0,2*pi,n,endpoint=False)] for t in np.linspace(1,0,5)];o=s.pieza('corona',anillos(F_),or_,s.rig(HD),320);modif(o,'SOLIDIFY',thickness=.010*s.H,offset=0);aplica(o)
+        O_=(s.sienes(1)+s.sienes(-1))/2;r=min(abs(s.sienes(1)[0])*1.35*g+.012*s.H,.16*s.H);c=O_+[0,.02*s.H,0];n=30
+        if s.nom=='rana':  # cabeza plana: el aro se apoya en el punto más bajo de su contorno
+            y=[q[1] for q in(s.toca([np.sin(t)*r,9.,c[2]+np.cos(t)*r],[0,-1,0])[0] for t in np.linspace(0,2*pi,12)) if q is not None];c[1]=min(y)+.004*s.H
+        F_=[[c+np.array([np.sin(a)*r*(1+.1*t),t*(.05+.055*(.5+.5*np.cos(a*5)))*s.H*g*1.2,np.cos(a)*r*(1+.1*t)]) for a in np.linspace(0,2*pi,n,endpoint=False)] for t in np.linspace(1,0,5)];o=s.pieza('corona',anillos(F_),or_,s.rig(HD),320);modif(o,'SOLIDIFY',thickness=.010*s.H,offset=0);aplica(o)
         if luz:s.luz(une(*[bola(c+[np.sin(a)*r*1.06,.022*s.H,np.cos(a)*r*1.06],[.012*s.H]*3,7,5) for a in np.linspace(0,2*pi,5,endpoint=False)]),HD,luz,.9)
     def placas(s,mat,n=120,L=.10,sel=None):H=s.H;s.escudos(sel or (lambda V,N:(N[:,1]>-.1)&(V[:,1]>.52*H*s.alt)&(V[:,2]<s.a['nape'][2]-.05*H)&(~s.Cb)),mat,L*H,L*.62*H,L*.80*H,.16,.22,n=n,tris=12)
     def fluye(s,mat,z0,z1,ang=1.1,off=.016,nom='manta',borde=None):s.manta(nom,mat,z0,z1,ang,off*s.H,480,ondas=.006*s.H,vuelo=.06*s.H,borde=.05,gros=.009*s.H)
@@ -449,7 +459,9 @@ class Bestia(Demonio):
         H=s.H;c=(s.a['hips']+s.a['chest'])/2;y0=.02*H;R=max(1.02*H,(s.up-y0)*.60);c=np.array([0,y0+R,c[2]]);w=max(np.abs(s.V[:,0]).max()*1.25,.3*H);an=np.linspace(0,2*pi,40,endpoint=False);W=s.fijo((s.a['hips']+s.a['chest'])/2);an_=lambda k,r,g:tubo([c+[k*w,np.cos(a)*r,np.sin(a)*r] for a in an],g,7,True,arr=(1,0,0));s.pieza('rueda',une(*[an_(k,R,.022*H) for k in(1,-1)],*[tubo([c+[-w,np.cos(a)*R,np.sin(a)*R],c+[w,np.cos(a)*R,np.sin(a)*R]],[.012*H]*2,6,arr=(0,1,.1)) for a in an[::2]]),hi,W,1300)
         for k in(1,-1):s.llama(c+[k*w,-R*.0,-R],W,3,(.10*H,.18*H),.02*H,luz)
     def sombrero(s,pa,g=1.):
-        H=s.H;c=(s.sienes(1)+s.sienes(-1))/2+[0,.015*H,-s.hc*.05];r=s.hc*.62*g;s.pieza('sombrero',anillos([[c+np.array([np.sin(a)*q,y,np.cos(a)*q])*r for a in np.linspace(0,2*pi,26,endpoint=False)] for y,q in((.62,.02),(.52,.22),(.22,.70),(-.04,1.12),(-.08,1.12),(.10,.66),(.35,.2))]),pa,s.rig(HD),420)
+        H=s.H;c=(s.sienes(1)+s.sienes(-1))/2+[0,.015*H,-s.hc*.05];r=s.hc*.62*g
+        if s.nom=='tanuki':c=s.P(0,.62,-.10);r=s.U*1.05
+        s.pieza('sombrero',anillos([[c+np.array([np.sin(a)*q,y,np.cos(a)*q])*r for a in np.linspace(0,2*pi,26,endpoint=False)] for y,q in((.62,.02),(.52,.22),(.22,.70),(-.04,1.12),(-.08,1.12),(.10,.66),(.35,.2))]),pa,s.rig(HD),420)
     def alforjas(s,cu,hi,oro):
         H=s.H;z=(s.a['hips'][2]+s.a['chest'][2])/2
         for k in(1,-1):
