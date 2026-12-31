@@ -68,7 +68,7 @@ Las escenas necesitan luz: al menos una `DirectionalLight` y un entorno (`RoomEn
 | Nombre | Uso | Cómo |
 |---|---|---|
 | `Idle`, `Walk` | Reposo y avance | en bucle: `e.play('Walk')` |
-| `Run` | Carrera, **solo demonios** (`velocidadMs` en la ficha) | en bucle |
+| `Run` | Carrera, **solo demonios y `drogath`** (`velocidadMs` en la ficha) | en bucle |
 | `Attack` | Ataque básico | `e.play('Attack', { once: true, then: 'Idle' })` |
 | `Hit` | Recibe daño | `once`, `then: 'Idle'` |
 | `Death` | Muere | `{ once: true }`, sin `then`: se queda en el suelo |

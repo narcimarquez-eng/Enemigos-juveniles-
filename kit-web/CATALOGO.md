@@ -79,7 +79,7 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `vespara` | Vespara, Reina Avispa | Mini-Boss Nv.44 | Veneno | cuadrúpedo | Aerial Breath Sweeper | 1.84 | **Enjambre Real**: Una orden, y el aire se llena de aguijones. | 5.2 | 2131 |
 | `brack` | Brack, Marinero Ahogado | Elite Nv.43 | Abisal | bípedo | Shield Wall Tank | 2.22 | **Llamada de la Fosa**: Hunde el ancla y el mar sube por las grietas. | 5 | 2998 |
 | `celaeno` | Celaeno, Arpía de los Riscos | Elite Nv.42 | Arcano | bípedo | Aerial Breath Sweeper | 2.83 | **Canto del Precipicio**: Un canto agudo que arranca las rocas del risco. | 5.4 | 3280 |
-| `drogath` | Drogath, Orco de Guerra | Mini-Boss Nv.45 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.48 | **Grito de la Horda**: Alza el hacha y la tierra jura con él. | 5 | 2908 |
+| `drogath` | Drogath, Orco de Guerra | Mini-Boss Nv.45 | Salvaje / Físico | bípedo | Aggressive Berserker | 2.37 | **Grito de la Horda**: Alza el hacha y la tierra jura con él. | 5 | 3525 |
 | `sabrak` | Sabrak, Tigre Dientes de Sable | Elite Nv.40 | Salvaje / Físico | cuadrúpedo | Ambush Stalker | 1.37 | **Mordisco del Hielo Viejo**: Cae con los sables por delante y el suelo salta en astillas. | 4.6 | 2301 |
 | `ankor` | Ankor, Anquilosaurio Acorazado | Mini-Boss Nv.43 | Salvaje / Físico | cuadrúpedo | Shield Wall Tank | 1 | **Maza Sísmica**: La cola golpea y las rocas suben en círculo. | 4.8 | 1935 |
 | `tyrakh` | Tyrakh, Rey Tirano | Raid Boss Nv.56 | Salvaje / Físico | cuadrúpedo | Boss Multi-Phase | 2.18 | **Rugido del Valle**: Un bramido que dobla los árboles y abre la tierra. | 6 | 1942 |

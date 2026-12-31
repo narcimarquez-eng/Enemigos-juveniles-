@@ -49,3 +49,5 @@ node integra.cjs candil && v/bin/python integra_h.py   # integra_h.py necesita l
 Los protagonistas del kit se generaron con Blender 5.3.1 (`bpy==5.3.1`, Python 3.13); con la 4.5.18 también funcionan.
 
 La base humana sale de [MakeHuman](http://www.makehumancommunity.org) a través del paquete `ara3d-data`, con licencia CC0 1.0: uso libre, también comercial y sin citar.
+
+Las animaciones de `drogath` ya no son las del modelo original: se rehacen con `sh ../drogath/hacer.sh` (pies apoyados, muñecas, hacha, escudo y taparrabos con hueso propio, y una carrera `Run`). Si regeneras su modelo con `monstruos.py`, vuelve a pasarlo por ahí: `hacer.sh` lee los GLB del commit que lleva escrito.
