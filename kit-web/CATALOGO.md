@@ -242,7 +242,7 @@ Datos completos en `catalogo.json`. Cómo elegir y usar: `AGENTS.md`. El peso es
 | `demonio_liebre` | Wolper, Liebre Quimera | Elite Nv.30 | Tormenta | cuadrúpedo alado | Trickster | 2.28 | **Aleteo de Tormenta**: Bate las alas y los rayos le obedecen. | 2.66 | 1312 |
 | `demonio_ardilla` | Pavesa, Ardilla Incendiaria | Comun Nv.18 | Fuego Infernal | cuadrúpedo | Kiter | 2.32 | **Lluvia de Nueces**: Lanza al cielo su despensa en llamas. | 2.45 | 1374 |
 | `demonio_tejon` | Excavor, Tejón Sepulturero | Comun Nv.27 | Muerte | cuadrúpedo | Ambusher | 1.61 | **Fosa Común**: Golpea el suelo y asoman los huesos. | 2.59 | 1376 |
-| `demonio_nutria` | Abisal, Nutria de las Simas | Comun Nv.26 | Agua Maldita | cuadrúpedo | Skirmisher | 1.43 | **Remolino de la Sima**: Gira y arrastra a todos al fondo. | 2.73 | 1122 |
+| `demonio_nutria` | Abisal, Nutria de las Simas | Comun Nv.26 | Agua Maldita | cuadrúpedo | Skirmisher | 1.43 | **Remolino de la Sima**: Gira y arrastra a todos al fondo. | 2.73 | 1382 |
 | `demonio_rebeco` | Riscal, Rebeco Petrificado | Elite Nv.32 | Piedra | cuadrúpedo | Territorial Guard | 2.26 | **Alud**: Patea la ladera y se viene abajo. | 3.94 | 991 |
 | `demonio_ibice` | Runacorno, Íbice del Sello | Mini-Boss Nv.43 | Arcano | cuadrúpedo | Spellcaster | 3.29 | **Sello Roto**: Las runas de los cuernos se liberan. | 6.18 | 1231 |
 | `demonio_reno` | Krampal, Reno del Largo Invierno | Mini-Boss Nv.45 | Hielo Oscuro | cuadrúpedo | Relentless Charger | 4.89 | **Noche Sin Fin**: Brama y el invierno entero responde. | 5.66 | 1384 |
